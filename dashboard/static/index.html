@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Assistant — Quản lý Kiểm thử Path Traversal</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261222f" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-screen hidden">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>PT Assistant Security Hub</h1>
+          <p>Quản lý kiểm thử Path Traversal, đồng bộ Burp Suite &amp; theo dõi xử lý lỗi</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="stack-form">
+        <label>
+          <span>Tên đăng nhập</span>
+          <input type="text" id="login-username" autocomplete="username" required placeholder="admin / tester / dev1 / dev2" />
+        </label>
+        <label>
+          <span>Mật khẩu</span>
+          <input type="password" id="login-password" autocomplete="current-password" required placeholder="••••••••" />
+        </label>
+        <div id="login-error" class="error-banner hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+      </form>
+
+      <div class="quick-accounts">
+        <div class="quick-title">Đăng nhập nhanh theo vai trò (RBAC):</div>
+        <div class="quick-grid">
+          <button type="button" class="btn btn-ghost quick-login" data-u="admin" data-p="admin123">
+            <strong>admin</strong><small>Quản lý / Security Lead</small>
+          </button>
+          <button type="button" class="btn btn-ghost quick-login" data-u="tester" data-p="tester123">
+            <strong>tester</strong><small>Pentester (Staging Portal)</small>
+          </button>
+          <button type="button" class="btn btn-ghost quick-login" data-u="dev1" data-p="dev123">
+            <strong>dev1</strong><small>Developer (Staging Portal)</small>
+          </button>
+          <button type="button" class="btn btn-ghost quick-login" data-u="dev2" data-p="dev123">
+            <strong>dev2</strong><small>Developer (Partner Shop)</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKBENCH SHELL (SIDEBAR + MAIN WORKSPACE) -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-row">
+          <span class="brand-dot"></span>
+          <span class="brand-title">PT Assistant</span>
+        </div>
+        <span id="sse-status-pill" class="sse-pill offline" title="Trạng thái kết nối luồng thời gian thực SSE">
+          <span class="sse-dot"></span><span id="sse-status-text">Đang nối...</span>
+        </span>
+      </div>
+
+      <div class="sidebar-project">
+        <div class="sidebar-label-row">
+          <label for="project-select" class="sidebar-section-label">Dự án đang chọn</label>
+          <button type="button" id="btn-sidebar-create-project" class="btn-link-sm hidden">+ Tạo mới</button>
+        </div>
+        <select id="project-select" class="sidebar-select"></select>
+        <button type="button" id="btn-launch-burp" class="btn btn-primary btn-sm btn-full hidden" style="margin-top:8px;">⚡ Mở / Kết nối Burp</button>
+        <small id="sidebar-burp-sync-hint" class="muted-text hidden" style="display:block;margin-top:4px;font-size:11px;"></small>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="nav-item hidden" data-view="portfolio" id="nav-portfolio">
+          <span class="nav-icon">◫</span>
+          <span class="nav-label">Tổng quan Đa dự án</span>
+        </button>
+        <button type="button" class="nav-item" data-view="workbench" id="nav-workbench">
+          <span class="nav-icon">⌖</span>
+          <span class="nav-label" id="nav-workbench-label">Triage &amp; Bằng chứng</span>
+          <span class="nav-pill warn hidden" id="nav-badge-triage">0</span>
+        </button>
+        <button type="button" class="nav-item hidden" data-view="runs" id="nav-runs">
+          <span class="nav-icon">▶</span>
+          <span class="nav-label">Phiên quét &amp; Cụm thô</span>
+          <span class="nav-pill muted hidden" id="nav-badge-runs">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="diff" id="nav-diff">
+          <span class="nav-icon">⇄</span>
+          <span class="nav-label">So sánh Đợt quét (Diff)</span>
+        </button>
+        <button type="button" class="nav-item" data-view="alerts" id="nav-alerts">
+          <span class="nav-icon">◉</span>
+          <span class="nav-label" id="nav-alerts-label">Thông báo</span>
+          <span class="nav-pill danger hidden" id="notif-unread-badge">0</span>
+        </button>
+        <button type="button" class="nav-item hidden" data-view="settings" id="nav-settings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label" id="nav-settings-label">Quản trị &amp; API</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-card-top">
+            <strong id="user-display">-</strong>
+            <span id="role-badge" class="badge role-badge">-</span>
+          </div>
+          <small id="user-username-sub" class="muted-text"></small>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button type="button" id="btn-theme-toggle" class="btn btn-ghost btn-sm" title="Chuyển giao diện Sáng / Tối">☾ Giao diện tối</button>
+          <button type="button" id="btn-logout" class="btn btn-ghost btn-sm">Đăng xuất</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <!-- LIVE OPERATIONS STRIP -->
+      <div id="active-scan-banner" class="live-banner hidden">
+        <div class="live-banner-top">
+          <div class="btn-row">
+            <span id="active-scan-state-pill" class="live-state-pill running">● ĐANG QUÉT LIVE</span>
+            <strong id="active-scan-title">Đợt quét #-</strong>
+            <span id="active-scan-meta" class="muted-text"></span>
+          </div>
+          <div class="btn-row">
+            <span class="badge sev-CRITICAL">Xác nhận: <strong id="active-scan-confirmed">0</strong></span>
+            <span class="badge sev-MEDIUM">Đáng chú ý: <strong id="active-scan-notable">0</strong></span>
+            <span class="badge st-ASSIGNED">Luồng: <strong id="active-scan-workers">0</strong></span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="active-scan-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div id="active-scan-sub" class="live-banner-sub muted-text">0 / 0 requests (0%)</div>
+      </div>
+
+      <div id="ops-alert-banner" class="ops-alert-banner hidden">
+        <div class="btn-row">
+          <span id="ops-alert-badge" class="badge sev-HIGH">VẬN HÀNH BURP</span>
+          <strong id="ops-alert-title"></strong>
+          <span id="ops-alert-msg"></span>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-ops-view-all" class="btn btn-secondary btn-sm">Mở trung tâm cảnh báo</button>
+          <button type="button" id="btn-ops-dismiss" class="btn btn-ghost btn-sm" title="Ẩn thanh cảnh báo">✕</button>
+        </div>
+      </div>
+
+      <main class="workspace-body">
+        <!-- VIEW 1: PORTFOLIO COMMAND CENTER (ADMIN_LEAD) -->
+        <section id="view-portfolio" class="view-pane hidden">
+          <div class="view-header">
+            <div>
+              <h1>Tổng quan Dự án</h1>
+              <p class="muted-text">Theo dõi danh sách dự án, lỗ hổng cần xử lý và lịch sử quét từ Burp Suite.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-portfolio-create-project" class="btn btn-primary btn-sm">+ Tạo Dự án mới</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <button type="button" class="kpi-card clickable-kpi" id="kpi-card-blocked" title="Nhảy vào danh sách lỗi đang mở">
+              <span class="kpi-label">Dự án có lỗi mở</span>
+              <strong class="kpi-val text-danger" id="kpi-blocked-projects">0</strong>
+              <small class="muted-text" id="kpi-total-projects">Tổng 0 dự án đang theo dõi</small>
+            </button>
+            <button type="button" class="kpi-card clickable-kpi" id="kpi-card-crit" title="Lọc Critical / High trong Workbench">
+              <span class="kpi-label">Lỗi mở Critical / High</span>
+              <strong class="kpi-val" id="kpi-critical-high">0</strong>
+              <small class="muted-text" id="kpi-med-low">Medium/Low mở: 0</small>
+            </button>
+            <button type="button" class="kpi-card clickable-kpi" id="kpi-card-triage" title="Mở danh sách chờ Triage">
+              <span class="kpi-label">Chờ Admin duyệt</span>
+              <strong class="kpi-val" id="kpi-needs-triage">0</strong>
+              <small class="muted-text" id="kpi-resolved-count">Đã vá xác nhận: 0</small>
+            </button>
+            <button type="button" class="kpi-card clickable-kpi" id="kpi-card-alerts" title="Mở Trung tâm Cảnh báo">
+              <span class="kpi-label">Cảnh báo chưa đọc</span>
+              <strong class="kpi-val" id="kpi-unread-alerts">0</strong>
+              <small class="inline-link">Mở trung tâm cảnh báo &rarr;</small>
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Bảng sức khỏe toàn bộ Dự án</h3>
+                <small class="muted-text">Click vào một dự án để chuyển ngữ cảnh làm việc hoặc nhảy thẳng vào Triage.</small>
+              </div>
+              <span class="muted-text" id="portfolio-selected-hint"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Dự án</th>
+                    <th>Hosts mục tiêu</th>
+                    <th>Phiên bản</th>
+                    <th>Đợt quét</th>
+                    <th>Ticket mở</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="portfolio-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="two-col-grid align-start">
+            <div class="stack-col">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Lỗi nghiêm trọng đang mở (<span id="portfolio-cur-proj-name">-</span>)</h3>
+                    <small class="muted-text" id="overview-gate-summary"></small>
+                  </div>
+                  <button type="button" id="btn-goto-workbench" class="btn btn-secondary btn-sm">Mở Workbench &rarr;</button>
+                </div>
+                <div id="overview-blocking-list" class="list-stack"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Các đợt quét gần đây</h3>
+                  <span class="muted-text" id="overview-trend-meta">0 phiên</span>
+                </div>
+                <div id="overview-build-trend" class="trend-grid"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Biến động mới trong dự án</h3>
+                <button type="button" id="btn-feed-mark-read" class="btn btn-secondary btn-sm">Đọc hết</button>
+              </div>
+              <div id="overview-live-feed" class="feed-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: WORKBENCH (MASTER-DETAIL SPLIT PANE FOR PENTESTER / ADMIN / DEV) -->
+        <section id="view-workbench" class="view-pane view-pane-full hidden">
+          <div class="view-header compact-header">
+            <div class="btn-row">
+              <h1 id="workbench-heading">Triage &amp; Soi bằng chứng HTTP</h1>
+              <span id="workbench-subtitle" class="muted-text hide-sm"></span>
+            </div>
+            <div class="btn-row">
+              <details id="wb-export-menu" class="export-menu">
+                <summary class="btn btn-secondary btn-sm">Xuất báo cáo ▾</summary>
+                <div class="export-dropdown">
+                  <a id="wb-export-html" class="export-item" href="#" target="_blank">Xuất HTML</a>
+                  <a id="wb-export-md" class="export-item" href="#" target="_blank">Xuất Markdown</a>
+                  <a id="wb-export-json" class="export-item" href="#" target="_blank">Xuất JSON</a>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="split-workbench">
+            <!-- LEFT PANE: FILTER & TICKET QUEUE -->
+            <div class="split-left">
+              <div class="pane-toolbar">
+                <div id="workbench-status-chips" class="chip-bar"></div>
+                <div class="filter-controls-row">
+                  <input type="text" id="ticket-search" class="flex-1" placeholder="Tìm endpoint, param, host, build..." />
+                  <select id="ticket-host-filter" title="Lọc theo Host">
+                    <option value="ALL">Mọi Host</option>
+                  </select>
+                  <select id="ticket-sev-filter" title="Lọc theo mức độ CVSS">
+                    <option value="ALL">Mọi mức độ</option>
+                    <option value="CRITICAL">Critical (9.0–10.0)</option>
+                    <option value="HIGH">High (7.0–8.9)</option>
+                    <option value="MEDIUM">Medium (4.0–6.9)</option>
+                    <option value="LOW">Low (0.0–3.9)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="workbench-ticket-list" class="ticket-queue" tabindex="0"></div>
+            </div>
+
+            <!-- RIGHT PANE: INLINE TRIAGE/DEV ACTION + BURP-STYLE EVIDENCE INSPECTOR -->
+            <div class="split-right">
+              <div id="workbench-inspector-empty" class="empty-inspector">
+                <div class="empty-box">
+                  <h3>Chọn một Ticket ở cột bên trái</h3>
+                  <p class="muted-text">Xem trực tiếp HTTP Request, HTTP Response, Baseline gốc và PoC &amp; Ghi chú.</p>
+                </div>
+              </div>
+
+              <div id="workbench-inspector" class="inspector-shell hidden">
+                <div class="inspector-head">
+                  <div class="inspector-title-block">
+                    <div class="btn-row">
+                      <span id="insp-id-badge" class="badge st-DEFERRED">#-</span>
+                      <span id="insp-sev-badge" class="badge">-</span>
+                      <span id="insp-status-badge" class="badge">-</span>
+                      <span id="insp-env-badge" class="badge st-DEFERRED">-</span>
+                    </div>
+                    <h2 id="insp-title">-</h2>
+                    <div id="insp-meta-row" class="meta-chips"></div>
+                  </div>
+                  <div class="btn-row">
+                    <a id="insp-btn-html" class="btn btn-secondary btn-sm" href="#" target="_blank">Xuất Ticket HTML</a>
+                    <a id="insp-btn-md" class="btn btn-secondary btn-sm" href="#" target="_blank">MD</a>
+                  </div>
+                </div>
+
+                <!-- INLINE ACTION BAR: PENTESTER -->
+                <div id="insp-pentester-bar" class="action-strip hidden">
+                  <div id="pentester-triage-form" class="action-inline-row hidden">
+                    <button type="button" id="btn-pentester-send-admin" class="btn btn-primary btn-sm">Gửi lên Admin duyệt</button>
+                  </div>
+                  <div id="pentester-retest-form" class="action-inline-row hidden">
+                    <button type="button" id="btn-pentester-verify-fixed" class="btn btn-success btn-sm">Xác nhận đã vá</button>
+                    <button type="button" id="btn-pentester-reopen" class="btn btn-danger-outline btn-sm">Vẫn còn lỗi</button>
+                  </div>
+                  <div id="pentester-status-banner" class="action-status-banner hidden">
+                    <span id="pentester-status-text">-</span>
+                    <button type="button" id="btn-pentester-undo" class="btn btn-ghost btn-xs hidden">Thu hồi</button>
+                  </div>
+                </div>
+
+                <!-- INLINE ACTION BAR: ADMIN LEAD -->
+                <div id="insp-admin-bar" class="action-strip hidden">
+                  <div id="admin-approve-form" class="hidden">
+                    <div class="action-inline-row">
+                      <input type="number" id="admin-cvss-score" class="compact-input" min="0" max="10" step="0.1" placeholder="CVSS (0.0 - 10.0)" title="Chấm điểm CVSS trước khi giao Dev" style="width:140px;" />
+                      <span id="admin-cvss-preview" class="badge st-DEFERRED">Chưa chấm</span>
+                      <select id="admin-dev-assignee" class="compact-select" title="Giao cho Developer"></select>
+                      <button type="button" id="btn-admin-approve-dev" class="btn btn-primary btn-sm">Duyệt &amp; Giao Dev</button>
+                      <button type="button" id="btn-admin-defer" class="btn btn-secondary btn-sm">Tạm hoãn</button>
+                    </div>
+                    <small id="admin-no-dev-hint" class="muted-text hidden">Dự án chưa có thành viên Developer — hãy thêm ở mục Quản trị &amp; API.</small>
+                  </div>
+                  <div id="admin-retest-form" class="action-inline-row hidden">
+                    <button type="button" id="btn-admin-verify-fixed" class="btn btn-success btn-sm">Xác nhận đã vá</button>
+                    <button type="button" id="btn-admin-reopen" class="btn btn-danger-outline btn-sm">Mở lại lỗi</button>
+                  </div>
+                  <div id="admin-closed-banner" class="action-status-banner hidden">
+                    <span id="admin-closed-text">-</span>
+                    <button type="button" id="btn-admin-reopen-closed" class="btn btn-ghost btn-xs">Mở lại (Chờ duyệt)</button>
+                  </div>
+                </div>
+
+                <!-- INLINE DEV FIX BAR (DEVELOPER) -->
+                <div id="insp-dev-bar" class="action-strip dev-strip hidden">
+                  <div class="dev-action-row">
+                    <button type="button" id="btn-dev-mark-fixed" class="btn btn-success btn-sm">Báo đã vá</button>
+                  </div>
+                  <small id="insp-dev-readonly-hint" class="muted-text hidden"></small>
+                </div>
+
+                <!-- EVIDENCE TABS -->
+                <div class="evidence-tabs-bar" id="insp-evidence-tabs">
+                  <button type="button" class="ev-tab active" data-evtab="http">HTTP Request &amp; Response</button>
+                  <button type="button" class="ev-tab" data-evtab="baseline">So sánh Baseline</button>
+                  <button type="button" class="ev-tab" data-evtab="steps">PoC &amp; Ghi chú</button>
+                </div>
+
+                <div class="evidence-body">
+                  <!-- TAB A: HTTP REQUEST & RESPONSE -->
+                  <div id="ev-pane-http" class="ev-pane two-pane-code">
+                    <div class="code-card">
+                      <div class="code-card-head">
+                        <strong>Sent HTTP Request</strong>
+                        <button type="button" class="btn btn-ghost btn-xs btn-copy-text" data-target="insp-raw-req">Copy Request</button>
+                      </div>
+                      <pre id="insp-raw-req" class="http-code-box"></pre>
+                    </div>
+                    <div class="code-card">
+                      <div class="code-card-head">
+                        <strong>Received HTTP Response</strong>
+                        <button type="button" class="btn btn-ghost btn-xs btn-copy-text" data-target="insp-raw-resp">Copy Response</button>
+                      </div>
+                      <pre id="insp-raw-resp" class="http-code-box"></pre>
+                    </div>
+                  </div>
+
+                  <!-- TAB B: COMPARE WITH BASELINE -->
+                  <div id="ev-pane-baseline" class="ev-pane two-pane-code hidden">
+                    <div class="code-card">
+                      <div class="code-card-head">
+                        <strong>Received Response (Phát hiện)</strong>
+                        <button type="button" class="btn btn-ghost btn-xs btn-copy-text" data-target="insp-cmp-resp">Copy</button>
+                      </div>
+                      <pre id="insp-cmp-resp" class="http-code-box"></pre>
+                    </div>
+                    <div class="code-card">
+                      <div class="code-card-head">
+                        <strong>Baseline Response gốc (Tham chiếu)</strong>
+                        <button type="button" class="btn btn-ghost btn-xs btn-copy-text" data-target="insp-base-resp">Copy</button>
+                      </div>
+                      <pre id="insp-base-resp" class="http-code-box"></pre>
+                    </div>
+                  </div>
+
+                  <!-- TAB C: EDITABLE POC & NOTES -->
+                  <div id="ev-pane-steps" class="ev-pane stack-pane hidden">
+                    <div class="code-card">
+                      <div class="code-card-head">
+                        <strong>PoC &amp; Ghi chú</strong>
+                        <div class="btn-row">
+                          <button type="button" id="btn-save-poc" class="btn btn-primary btn-xs hidden">Lưu PoC &amp; Ghi chú</button>
+                          <button type="button" class="btn btn-ghost btn-xs btn-copy-text" data-target="insp-steps">Copy</button>
+                        </div>
+                      </div>
+                      <textarea id="insp-steps" class="http-code-box poc-editor" spellcheck="false" placeholder="Nhập các bước tái hiện, lệnh curl, PoC và ghi chú..."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: RUNS & RAW CLUSTERS (ADMIN_LEAD / PENTESTER) -->
+        <section id="view-runs" class="view-pane view-pane-full hidden">
+          <div class="view-header compact-header">
+            <div>
+              <h1>Phiên quét &amp; Cụm phản hồi thô từ Burp</h1>
+              <p class="muted-text">Chọn đợt quét bên trái, click từng cụm để soi trực tiếp Request / Response / Baseline gốc mà Burp đã thu thập.</p>
+            </div>
+          </div>
+
+          <div class="split-runs">
+            <div class="runs-col">
+              <div class="pane-subhead">Các đợt quét (<span id="runs-count-label">0</span>)</div>
+              <div id="runs-list" class="runs-stack"></div>
+            </div>
+
+            <div class="clusters-col">
+              <div class="pane-toolbar">
+                <div id="raw-tier-chips" class="chip-bar">
+                  <button type="button" class="chip-btn active" data-tier="ALL">Tất cả</button>
+                  <button type="button" class="chip-btn" data-tier="CONFIRMED">Confirmed</button>
+                  <button type="button" class="chip-btn" data-tier="NOTABLE">Notable</button>
+                  <button type="button" class="chip-btn" data-tier="LOW">Low</button>
+                </div>
+                <div class="filter-controls-row">
+                  <input type="text" id="raw-search" class="flex-1" placeholder="Lọc theo endpoint, param, observation..." />
+                  <select id="raw-host-filter">
+                    <option value="ALL">Mọi Host</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="raw-split-vertical">
+                <div id="raw-clusters-list" class="raw-cluster-list"></div>
+
+                <div id="raw-inspector" class="raw-inspector hidden">
+                  <div class="raw-inspector-head">
+                    <div>
+                      <strong id="raw-insp-title">-</strong>
+                      <div id="raw-insp-obs" class="muted-text"></div>
+                    </div>
+                    <div class="btn-row">
+                      <button type="button" id="btn-raw-open-ticket" class="btn btn-primary btn-sm hidden">Mở Ticket trong Workbench &rarr;</button>
+                    </div>
+                  </div>
+                  <div class="evidence-tabs-bar" id="raw-ev-tabs">
+                    <button type="button" class="ev-tab active" data-rawtab="reqresp">Request &amp; Response</button>
+                    <button type="button" class="ev-tab" data-rawtab="baseline">So sánh Baseline</button>
+                  </div>
+                  <div id="raw-pane-reqresp" class="two-pane-code raw-code-grid">
+                    <div class="code-card">
+                      <div class="code-card-head"><strong>HTTP Request</strong></div>
+                      <pre id="raw-insp-req" class="http-code-box"></pre>
+                    </div>
+                    <div class="code-card">
+                      <div class="code-card-head"><strong>HTTP Response</strong></div>
+                      <pre id="raw-insp-resp" class="http-code-box"></pre>
+                    </div>
+                  </div>
+                  <div id="raw-pane-baseline" class="two-pane-code raw-code-grid hidden">
+                    <div class="code-card">
+                      <div class="code-card-head"><strong>HTTP Response</strong></div>
+                      <pre id="raw-insp-cmp-resp" class="http-code-box"></pre>
+                    </div>
+                    <div class="code-card">
+                      <div class="code-card-head"><strong>Baseline Response</strong></div>
+                      <pre id="raw-insp-base" class="http-code-box"></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: BUILD DIFF -->
+        <section id="view-diff" class="view-pane hidden">
+          <div class="view-header">
+            <div>
+              <h1>Đối sánh giữa các phiên quét (Run Diff)</h1>
+              <p class="muted-text">Theo dõi chính xác lỗi mới phát sinh, lỗi tái phát, lỗi đã vá sạch và lỗi chưa được quét lại.</p>
+            </div>
+          </div>
+
+          <div class="panel diff-bar-panel">
+            <div class="diff-controls">
+              <label>Đợt quét trước (A): <select id="diff-run-a"></select></label>
+              <button type="button" id="btn-swap-diff" class="btn btn-ghost btn-sm" title="Đảo chiều so sánh">⇄</button>
+              <label>Đợt quét mới (B): <select id="diff-run-b"></select></label>
+              <button type="button" id="btn-run-diff" class="btn btn-primary btn-sm">So sánh ngay</button>
+            </div>
+          </div>
+
+          <div id="diff-summary-cards" class="diff-kpi-grid"></div>
+          <div id="diff-empty-summary" class="muted-text" style="margin-bottom:12px;"></div>
+          <div id="diff-groups-container" class="diff-groups"></div>
+        </section>
+
+        <!-- VIEW 5: NOTIFICATIONS -->
+        <section id="view-alerts" class="view-pane hidden">
+          <div class="view-header">
+            <div>
+              <h1 id="alerts-heading">Thông báo</h1>
+              <p id="alerts-subtitle" class="muted-text">Cảnh báo bảo mật nghiêm trọng và cập nhật Ticket.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-mark-all-read" class="btn btn-secondary btn-sm">Đánh dấu đã đọc</button>
+              <button type="button" id="btn-clear-all-notifs" class="btn btn-danger-outline btn-sm">Xóa tất cả</button>
+            </div>
+          </div>
+
+          <div class="chip-bar" id="notif-kind-tabs" style="margin-bottom:12px;">
+            <button type="button" class="chip-btn active" data-kind="ALL">Tất cả</button>
+            <button type="button" class="chip-btn" data-kind="OPERATIONAL" id="notif-tab-ops">Sự cố Burp</button>
+            <button type="button" class="chip-btn" data-kind="REALTIME" id="notif-tab-rt">Bảo mật</button>
+            <button type="button" class="chip-btn" data-kind="TICKET_EVENT">Ticket</button>
+          </div>
+
+          <div id="notifications-list" class="notif-list"></div>
+        </section>
+
+        <!-- VIEW 6: PROJECTS, API & SUPPRESSION RULES -->
+        <section id="view-settings" class="view-pane hidden">
+          <div class="view-header">
+            <div>
+              <h1 id="settings-heading">Quản trị Dự án, RBAC &amp; Tích hợp Burp</h1>
+              <p class="muted-text">Lấy thông số kết nối Burp Suite Live Sync và phân quyền thành viên.</p>
+            </div>
+            <button type="button" id="btn-open-create-project" class="btn btn-primary btn-sm hidden">+ Tạo Dự án mới</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Kết nối Burp Suite Live Sync (X-API-Key)</h3>
+              <div class="btn-row">
+                <button type="button" id="btn-rotate-key" class="btn btn-danger-outline btn-sm hidden">Xoay API Key</button>
+              </div>
+            </div>
+            <div class="sync-setup-grid">
+              <div class="kv-list">
+                <div><strong>Dashboard URL:</strong> <code id="cfg-dashboard-url">http://127.0.0.1:8787</code> <button type="button" class="btn btn-ghost btn-xs btn-copy" data-copy="cfg-dashboard-url">Copy</button></div>
+                <div><strong>Project Slug:</strong> <code id="cfg-project-slug">-</code> <button type="button" class="btn btn-ghost btn-xs btn-copy" data-copy="cfg-project-slug">Copy</button></div>
+                <div><strong>X-API-Key:</strong> <code id="cfg-api-key">-</code> <button type="button" class="btn btn-ghost btn-xs btn-copy" data-copy="cfg-api-key">Copy</button></div>
+              </div>
+              <div class="setup-steps">
+                <strong>Hướng dẫn nối Burp Extension:</strong>
+                <ol>
+                  <li>Pentester bấm nút <code>⚡ Mở / Kết nối Burp</code> ở thanh bên trái để tự động đồng bộ cấu hình, hoặc nhập thủ công <code>Dashboard URL</code> + <code>X-API-Key</code> trên Burp Extension.</li>
+                  <li>Nếu muốn nhập thủ công: mở Tab <code>PT Assistant &rarr; 1. Path Traversal Scanner &rarr; Dashboard...</code> và dán <code>Dashboard URL</code> + <code>X-API-Key</code> (hệ thống tự nhận diện đúng dự án theo API Key).</li>
+                  <li>Realtime Live Sync luôn tự động bật khi đã có cấu hình hợp lệ — khi quét, dữ liệu sẽ stream trực tiếp lên Workbench.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col-grid align-start">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Cấu hình Dự án</h3>
+                <button type="button" id="btn-delete-project" class="btn btn-danger-outline btn-sm hidden">Xóa Dự án</button>
+              </div>
+              <form id="edit-project-form" class="grid-form hidden">
+                <label><span>Tên Dự án</span><input type="text" id="edit-proj-name" required /></label>
+                <label><span>Allowed Hosts (cách dấu phẩy)</span><input type="text" id="edit-proj-hosts" /></label>
+                <label><span>Môi trường mặc định</span><input type="text" id="edit-proj-env" placeholder="Staging / Local / Pre-Prod" /></label>
+                <label><span>Build mặc định</span><input type="text" id="edit-proj-build" placeholder="v1.0" /></label>
+                <div class="full-span">
+                  <button type="submit" class="btn btn-primary btn-sm">Lưu cấu hình</button>
+                </div>
+              </form>
+              <div id="edit-project-readonly" class="kv-list hidden"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Thành viên Dự án (Cô lập RBAC)</h3>
+                <button type="button" id="btn-save-members" class="btn btn-primary btn-sm hidden">Lưu thành viên</button>
+              </div>
+              <div id="members-editor-list" class="members-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- FLOATING LIVE TOAST STACK -->
+  <div id="live-toast-stack" class="live-toast-stack"></div>
+
+  <!-- MODAL: CREATE PROJECT -->
+  <div id="create-project-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3>Tạo Dự án mới</h3>
+        <button type="button" id="create-proj-close" class="btn btn-ghost btn-sm">✕ Đóng</button>
+      </div>
+      <div class="modal-body">
+        <form id="create-project-form" class="grid-form">
+          <label><span>Slug (duy nhất)</span><input type="text" id="new-proj-slug" required placeholder="vd: billing-api" pattern="[a-z0-9][a-z0-9\-_]*" /></label>
+          <label><span>Tên Dự án</span><input type="text" id="new-proj-name" required placeholder="vd: Billing API Staging" /></label>
+          <label class="full-span"><span>Allowed Hosts (cách dấu phẩy)</span><input type="text" id="new-proj-hosts" placeholder="127.0.0.1:8090" /></label>
+          <label><span>Môi trường mặc định</span><input type="text" id="new-proj-env" value="Staging" placeholder="Staging / Local" /></label>
+          <label><span>Build mặc định</span><input type="text" id="new-proj-build" value="v1.0" placeholder="v1.0" /></label>
+          <div class="full-span btn-row" style="justify-content:flex-end;">
+            <button type="button" id="create-proj-cancel" class="btn btn-secondary">Hủy</button>
+            <button type="submit" class="btn btn-primary">Tạo Dự án &amp; Sinh API Key</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=20261222f"></script>
+</body>
+</html>

@@ -92,12 +92,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Tầng Thu thập &amp; Bóc tách Tham số từ lịch sử duyệt web (Proxy HTTP History).</div>
 </div>
-<div class="col-first even-row-color"><a href="../model/package-summary.html">ptassistant.model</a></div>
+<div class="col-first even-row-color"><a href="../integration/package-summary.html">ptassistant.integration</a></div>
 <div class="col-last even-row-color">
+<div class="block">Optional integration bridge for syncing scan runs, live progress, clusters,
+ and operational alerts to the companion PT Assistant DevSecOps Dashboard.</div>
+</div>
+<div class="col-first odd-row-color"><a href="../model/package-summary.html">ptassistant.model</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Tầng Mô hình Dữ liệu In-Memory an toàn đa luồng.</div>
 </div>
-<div class="col-first odd-row-color"><a href="../ui/package-summary.html">ptassistant.ui</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="../ui/package-summary.html">ptassistant.ui</a></div>
+<div class="col-last even-row-color">
 <div class="block">Tầng Giao diện Người dùng Swing 3 Tầng tích hợp trong Burp Suite.</div>
 </div>
 </div>
@@ -105,35 +110,63 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="caption"><span>Classes</span></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab3" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab3', 2)" class="table-tab">Enum Classes</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
+<div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Engine chịu trách nhiệm gửi lại Request gốc (đã gỡ header cache) để thiết lập Fresh Baseline
- và thu thập Error Baseline cho từng tham số mục tiêu.</div>
+ và thu thập Error Baseline cho từng tham số mục tiêu, kèm cơ chế Timeout + 1 Retry tự động.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ContextInputBuilder.html" title="class in ptassistant.engine">ContextInputBuilder</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Bộ sinh biến thể chuỗi kiểm thử theo ngữ cảnh giá trị gốc của từng tham số (Context-aware Input Builder).</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="RequestMutator.html" title="class in ptassistant.engine">RequestMutator</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Động cơ phát hiện và sàng lọc 2 lớp tham số ẩn (PBI-004 <span class="invalid-tag">invalid input: '&amp;'</span> PBI-005).</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab4"><a href="HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab4">
+<div class="block">Cấu hình cho một phiên phát hiện tham số ẩn.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="HiddenParamMiner.DiscoveryListener.html" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="block">Callback nhận sự kiện tiến độ, ứng viên phát hiện và trạng thái vận hành (có thể gọi từ luồng nền).</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="HiddenParamMiner.MinerState.html" title="enum class in ptassistant.engine">HiddenParamMiner.MinerState</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">&nbsp;</div>
+<div class="col-first even-row-color class-summary class-summary-tab4"><a href="HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="block">Kết quả vận chuyển gọn nhẹ của 1 lần gửi HTTP probe.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="HiddenParamMiner.ProbeTransport.html" title="interface in ptassistant.engine">HiddenParamMiner.ProbeTransport</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">Giao diện trừu tượng hóa tầng vận chuyển HTTP giúp tách biệt Montoya API khỏi logic phân tích.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Quản lý danh sách tên tham số ẩn (wordlist) nạp từ tệp .txt bên ngoài (UTF-8).</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="RequestMutator.html" title="class in ptassistant.engine">RequestMutator</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Bộ biến đổi tham số HTTP Request bất biến (immutable).</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ResponseAnalyzer.html" title="class in ptassistant.engine">ResponseAnalyzer</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Bộ phân tích đối chiếu sơ bộ (Preliminary Differential Analyzer) khoanh vùng các phản hồi
- có dấu hiệu bất thường để Tester tự xác minh (PBI-010).</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ScanManager.html" title="class in ptassistant.engine">ScanManager</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ResponseAnalyzer.html" title="class in ptassistant.engine">ResponseAnalyzer</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Bộ điều phối quét đa luồng (Coordinator + FixedThreadPool PT-Worker-1..N).</div>
+<div class="block">Bộ phân tích đối chiếu sơ bộ (Preliminary Differential Analyzer) khoanh vùng các phản hồi
+ có dấu hiệu bất thường để Tester tự xác minh (PBI-010 / PBI-011).</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="TestInputManager.html" title="class in ptassistant.engine">TestInputManager</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ScanManager.html" title="class in ptassistant.engine">ScanManager</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Bộ điều phối quét đa luồng đa Host (Coordinator + Baseline Pool + Worker Pool xen kẽ).</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="TestInputManager.html" title="class in ptassistant.engine">TestInputManager</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Quản lý danh sách chuỗi đầu vào kiểm thử (nạp từ danh sách mẫu tích hợp sẵn hoặc từ file .txt bên ngoài).</div>
+</div>
 </div>
 </div>
 </div>

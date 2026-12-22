@@ -5,17 +5,24 @@ import burp.api.montoya.http.message.requests.HttpRequest;
 import burp.api.montoya.http.message.responses.HttpResponse;
 import ptassistant.collector.HistoryCollector;
 
+import java.util.Locale;
 import java.util.Objects;
 
 /**
  * Lưu trữ kết quả chi tiết của một lượt gửi kiểm thử trên một tham số cụ thể,
- * phục vụ hiển thị thời gian thực trên bảng Scan Results, Evidence Inspector và phân tích ở Task 6.3.
+ * phục vụ gom cụm Cluster, hiển thị bảng Scan Results, Evidence Inspector và phân tích 4 Tier.
  */
 public class ScanResultItem {
+
+    public static final String TIER_CONFIRMED = "CONFIRMED";
+    public static final String TIER_NOTABLE = "NOTABLE";
+    public static final String TIER_LOW = "LOW";
+    public static final String TIER_NORMAL = "NORMAL";
 
     private int rowIndex;
     private final String workerName;
     private final EndpointTarget endpoint;
+    private final String host;
     private final String endpointLabel;
     private final TargetParameter parameter;
     private final String testInput;
@@ -29,7 +36,8 @@ public class ScanResultItem {
     private final double lengthDiffPercent;
     private final long responseTimeMs;
 
-    private volatile String flag = "NORMAL";
+    private volatile String clusterKey = "";
+    private volatile String flag = TIER_NORMAL;
     private volatile String reason = "";
 
     public ScanResultItem(String workerName,
@@ -41,6 +49,7 @@ public class ScanResultItem {
                           long responseTimeMs) {
         this.workerName = (workerName != null) ? workerName : "Unknown-Worker";
         this.endpoint = Objects.requireNonNull(endpoint, "endpoint không được null");
+        this.host = endpoint.getHost();
         this.parameter = Objects.requireNonNull(parameter, "parameter không được null");
         this.testInput = (testInput != null) ? testInput : "";
         this.sentRequest = Objects.requireNonNull(sentRequest, "sentRequest không được null");
@@ -103,6 +112,10 @@ public class ScanResultItem {
         return endpoint;
     }
 
+    public String getHost() {
+        return host;
+    }
+
     public String getEndpointLabel() {
         return endpointLabel;
     }
@@ -151,12 +164,47 @@ public class ScanResultItem {
         return responseTimeMs;
     }
 
+    public String getClusterKey() {
+        return clusterKey;
+    }
+
+    public void setClusterKey(String clusterKey) {
+        this.clusterKey = (clusterKey != null) ? clusterKey : "";
+    }
+
     public String getFlag() {
         return flag;
     }
 
     public void setFlag(String flag) {
-        this.flag = (flag != null && !flag.isBlank()) ? flag : "NORMAL";
+        this.flag = normalizeTier(flag);
+    }
+
+    /**
+     * Chuẩn hóa chuỗi mức độ về 1 trong 4 Tier tường minh (mặc định NORMAL).
+     */
+    public static String normalizeTier(String tier) {
+        if (tier == null || tier.isBlank()) {
+            return TIER_NORMAL;
+        }
+        return switch (tier.trim().toUpperCase(Locale.ROOT)) {
+            case TIER_CONFIRMED -> TIER_CONFIRMED;
+            case TIER_NOTABLE -> TIER_NOTABLE;
+            case TIER_LOW -> TIER_LOW;
+            default -> TIER_NORMAL;
+        };
+    }
+
+    /**
+     * Trả về độ ưu tiên số học của Tier (CONFIRMED > NOTABLE > LOW > NORMAL).
+     */
+    public static int tierRank(String tier) {
+        return switch (normalizeTier(tier)) {
+            case TIER_CONFIRMED -> 3;
+            case TIER_NOTABLE -> 2;
+            case TIER_LOW -> 1;
+            default -> 0;
+        };
     }
 
     public String getReason() {

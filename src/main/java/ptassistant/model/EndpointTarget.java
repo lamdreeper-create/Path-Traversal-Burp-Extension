@@ -1,6 +1,7 @@
 package ptassistant.model;
 
 import burp.api.montoya.http.message.requests.HttpRequest;
+import ptassistant.collector.HistoryCollector;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -11,17 +12,28 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Đại diện cho một Endpoint mục tiêu cần kiểm thử Path Traversal,
- * bao gồm Request gốc, danh sách tham số bóc tách được, hồ sơ Valid Baseline và Error Baseline theo từng tham số.
+ * bao gồm Host, Request gốc, danh sách tham số bóc tách được, hồ sơ Valid Baseline và Error Baseline theo từng tham số.
  */
 public class EndpointTarget {
 
+    public enum HealthState {
+        PENDING,
+        READY,
+        UNREACHABLE,
+        DEAD
+    }
+
     private final HttpRequest baseRequest;
+    private final String host;
     private final List<TargetParameter> parameters;
     private volatile BaselineProfile baseline;
     private final Map<TargetParameter, BaselineProfile> errorBaselines = new ConcurrentHashMap<>();
+    private volatile HealthState healthState = HealthState.PENDING;
+    private volatile String baseStatusText = "-";
 
     public EndpointTarget(HttpRequest baseRequest, List<TargetParameter> parameters) {
         this.baseRequest = Objects.requireNonNull(baseRequest, "baseRequest không được null");
+        this.host = HistoryCollector.extractHost(this.baseRequest);
         this.parameters = (parameters != null)
                 ? new ArrayList<>(parameters)
                 : new ArrayList<>();
@@ -29,6 +41,10 @@ public class EndpointTarget {
 
     public HttpRequest getBaseRequest() {
         return baseRequest;
+    }
+
+    public String getHost() {
+        return host;
     }
 
     public List<TargetParameter> getParameters() {
@@ -59,6 +75,36 @@ public class EndpointTarget {
             return null;
         }
         return errorBaselines.get(param);
+    }
+
+    public HealthState getHealthState() {
+        return healthState;
+    }
+
+    public void setHealthState(HealthState healthState) {
+        this.healthState = healthState != null ? healthState : HealthState.PENDING;
+    }
+
+    public String getBaseStatusText() {
+        return baseStatusText;
+    }
+
+    public void setBaseStatusText(String baseStatusText) {
+        this.baseStatusText = (baseStatusText != null && !baseStatusText.isEmpty()) ? baseStatusText : "-";
+    }
+
+    /**
+     * Kiểm tra Endpoint đã có Baseline hợp lệ và đang ở trạng thái READY để tái sử dụng hay chưa.
+     */
+    public boolean hasValidBaseline() {
+        return baseline != null && healthState == HealthState.READY;
+    }
+
+    /**
+     * Trả về định danh ổn định của Endpoint dùng làm khóa cặp Endpoint + Parameter.
+     */
+    public String getEndpointKey() {
+        return host + "|" + baseRequest.method() + "|" + HistoryCollector.extractCleanPath(baseRequest);
     }
 
     /**

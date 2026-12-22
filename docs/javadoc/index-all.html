@@ -49,20 +49,72 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
+<dt><a href="ptassistant/model/ResultCluster.html#addMember(ptassistant.model.ScanResultItem)" class="member-name-link">addMember(ScanResultItem)</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>
+<div class="block">Bổ sung 1 thành viên mới cùng ClusterKey vào cụm, tự động nâng bậc Tier nếu thành viên mới
+ có mức độ cao hơn và chọn lại gói tin đại diện có chuỗi Test Input ngắn gọn hơn khi đồng hạng.</div>
+</dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html#addResult(ptassistant.model.ScanResultItem)" class="member-name-link">addResult(ScanResultItem)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
 <dd>
-<div class="block">Thêm 1 kết quả mới vào cuối bảng (gọi trên luồng Swing EDT).</div>
+<div class="block">Thêm 1 kết quả mới vào bảng theo ClusterKey (gọi trên luồng Swing EDT):
+ gộp vào cụm có sẵn nếu trùng ClusterKey hoặc tạo cụm đại diện mới.</div>
 </dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#addScanResultRow(ptassistant.model.ScanResultItem)" class="member-name-link">addScanResultRow(ScanResultItem)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
 <div class="block">Thêm 1 dòng kết quả mới vào bảng "2.</div>
 </dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#alertType()" class="member-name-link">alertType()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>alertType</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#appendDiscoveredParameters(java.util.List)" class="member-name-link">appendDiscoveredParameters(List&lt;HiddenParamResult&gt;)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Bổ sung các tham số ẩn đã chọn từ Tab "2.</div>
+</dd>
+<dt><a href="ptassistant/ui/SelectableInputTableModel.html#appendDiscoveredParameters(java.util.List)" class="member-name-link">appendDiscoveredParameters(List&lt;HiddenParamResult&gt;)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
+<dd>
+<div class="block">Bổ sung các tham số ẩn đã được chọn từ Tab 2 vào bảng 1B mà không ghi đè dòng hiện có.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#appendJsonString(java.lang.StringBuilder,java.lang.String)" class="member-name-link">appendJsonString(StringBuilder, String)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#appendLog(java.lang.String)" class="member-name-link">appendLog(String)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
 <div class="block">Ghi thêm 1 dòng thông báo vào Cửa sổ Mini Log và tự động cuộn xuống cuối.</div>
+</dd>
+<dt><a href="ptassistant/engine/RequestMutator.html#applyAuthOverride(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.AuthHeaders)" class="member-name-link">applyAuthOverride(HttpRequest, AuthHeaders)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/RequestMutator.html" title="class in ptassistant.engine">RequestMutator</a></dt>
+<dd>
+<div class="block">Áp dụng đè Cookie và/hoặc Authorization mới (nếu khác rỗng) lên bản sao HttpRequest.</div>
+</dd>
+<dt><a href="ptassistant/ui/SelectableInputTableModel.html#applyEndpointBaselineResult(ptassistant.model.EndpointTarget,boolean)" class="member-name-link">applyEndpointBaselineResult(EndpointTarget, boolean)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
+<dd>
+<div class="block">Cập nhật hiển thị sau khi capture baseline cho một Endpoint (đồng bộ ngược về bản gốc nếu cần)
+ và tự động bỏ tick Inject? nếu Endpoint UNREACHABLE.</div>
+</dd>
+<dt><a href="ptassistant/engine/RequestMutator.html#attachParametersBatch(burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.params.HttpParameterType,java.util.Map)" class="member-name-link">attachParametersBatch(HttpRequest, HttpParameterType, Map&lt;String, String&gt;)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/RequestMutator.html" title="class in ptassistant.engine">RequestMutator</a></dt>
+<dd>
+<div class="block">Phiên bản mặc định gắn hàng loạt tham số không ghi đè AuthHeaders.</div>
+</dd>
+<dt><a href="ptassistant/engine/RequestMutator.html#attachParametersBatch(burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.params.HttpParameterType,java.util.Map,ptassistant.model.AuthHeaders)" class="member-name-link">attachParametersBatch(HttpRequest, HttpParameterType, Map&lt;String, String&gt;, AuthHeaders)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/RequestMutator.html" title="class in ptassistant.engine">RequestMutator</a></dt>
+<dd>
+<div class="block">Gắn cùng lúc nhiều tham số URL hoặc BODY theo đúng thứ tự duyệt của Map (khuyến nghị LinkedHashMap),
+ áp dụng AuthHeaders override nếu có, gỡ bỏ các header cache điều kiện 304 và tự bổ sung
+ Content-Type: application/x-www-form-urlencoded nếu loại là BODY và request gốc chưa có Content-Type.</div>
+</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html" class="type-name-link" title="class in ptassistant.model">AuthHeaders</a> - Record Class in <a href="ptassistant/model/package-summary.html">ptassistant.model</a></dt>
+<dd>
+<div class="block">Lưu trữ thông tin xác thực mới nhất (Cookie / Authorization) trích xuất từ Proxy History
+ để áp dụng đè cho từng Host sau khi phiên đăng nhập cũ bị hết hạn.</div>
+</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">AuthHeaders(String, String, String)</a> - Constructor for record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>AuthHeaders</code> record class.</div>
+</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#authorization()" class="member-name-link">authorization()</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>authorization</code> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:B">B</h2>
@@ -70,7 +122,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="ptassistant/engine/BaselineEngine.html" class="type-name-link" title="class in ptassistant.engine">BaselineEngine</a> - Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
 <dd>
 <div class="block">Engine chịu trách nhiệm gửi lại Request gốc (đã gỡ header cache) để thiết lập Fresh Baseline
- và thu thập Error Baseline cho từng tham số mục tiêu.</div>
+ và thu thập Error Baseline cho từng tham số mục tiêu, kèm cơ chế Timeout + 1 Retry tự động.</div>
 </dd>
 <dt><a href="ptassistant/engine/BaselineEngine.html#%3Cinit%3E()" class="member-name-link">BaselineEngine()</a> - Constructor for class ptassistant.engine.<a href="ptassistant/engine/BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></dt>
 <dd>&nbsp;</dd>
@@ -82,38 +134,96 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#%3Cinit%3E(burp.api.montoya.http.message.responses.HttpResponse,long,java.lang.String)" class="member-name-link">BaselineProfile(HttpResponse, long, String)</a> - Constructor for class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#batchSize()" class="member-name-link">batchSize()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>batchSize</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#bodyText()" class="member-name-link">bodyText()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>bodyText</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/ResponseAnalyzer.html#buildClusterKey(ptassistant.model.ScanResultItem,java.lang.String)" class="member-name-link">buildClusterKey(ScanResultItem, String)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/ResponseAnalyzer.html" title="class in ptassistant.engine">ResponseAnalyzer</a></dt>
+<dd>
+<div class="block">Sinh ClusterKey định danh cho nhóm phản hồi đồng nhất cấu trúc:
+ host|endpointLabel|paramName|paramLocation|statusCode|mimeGroup|sha256Prefix16(scrubbedBody)</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#buildEventsBatchJson(java.util.Collection,boolean,java.lang.Integer,java.lang.Integer,java.lang.Integer,java.lang.String,java.lang.String,java.util.List)" class="member-name-link">buildEventsBatchJson(Collection&lt;ResultCluster&gt;, boolean, Integer, Integer, Integer, String, String, List&lt;DashboardPayloadBuilder.OperationalAlert&gt;)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#buildFinishRunJson(java.util.Collection,java.util.Collection,java.util.Collection,boolean,int,int,long,boolean)" class="member-name-link">buildFinishRunJson(Collection&lt;String&gt;, Collection&lt;String&gt;, Collection&lt;ResultCluster&gt;, boolean, int, int, long, boolean)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/ContextInputBuilder.html#buildInputsForParam(ptassistant.model.TargetParameter,java.util.List,boolean,boolean)" class="member-name-link">buildInputsForParam(TargetParameter, List&lt;String&gt;, boolean, boolean)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/ContextInputBuilder.html" title="class in ptassistant.engine">ContextInputBuilder</a></dt>
 <dd>
 <div class="block">Sinh danh sách chuỗi kiểm thử cuối cùng cho một tham số cụ thể, tự động khử trùng lặp và giữ thứ tự.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#buildRunPayloadJson(java.lang.String,java.lang.String,java.lang.String,java.lang.String,long,int,int,java.util.Collection,java.util.List,boolean)" class="member-name-link">buildRunPayloadJson(String, String, String, String, long, int, int, Collection&lt;String&gt;, List&lt;ResultCluster&gt;, boolean)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>
+<div class="block">Xây dựng gói JSON hoàn chỉnh cho POST /api/runs.</div>
 </dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#buildSelectedEndpointTargets()" class="member-name-link">buildSelectedEndpointTargets()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
 <dd>
 <div class="block">Gom tất cả các dòng đang được tick (selected == true) theo từng EndpointTarget gốc (giữ đúng thứ tự)
  và tạo danh sách EndpointTarget mới chỉ chứa đúng các TargetParameter đã chọn.</div>
 </dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#buildStandaloneAlertJson(java.lang.String,ptassistant.integration.DashboardPayloadBuilder.OperationalAlert)" class="member-name-link">buildStandaloneAlertJson(String, DashboardPayloadBuilder.OperationalAlert)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#buildStartRunJson(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.Collection,java.util.Collection,int)" class="member-name-link">buildStartRunJson(String, String, String, String, Collection&lt;String&gt;, Collection&lt;String&gt;, int)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#buildTargetKey(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">buildTargetKey(String, String, String, String, String)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>
+<div class="block">Sinh khóa định danh target đồng nhất giữa scanned_targets và finding_key phía Dashboard:
+ host|METHOD /clean/path|paramName|LOCATION</div>
+</dd>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
+<dt><a href="ptassistant/engine/ScanManager.html#captureBaselinesStandalone(java.util.List,long)" class="member-name-link">captureBaselinesStandalone(List&lt;EndpointTarget&gt;, long)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
+<dd>
+<div class="block">Thu thập trước Fresh Baseline <span class="invalid-tag">invalid input: '&amp;'</span> Error Baseline độc lập theo timeout cấu hình (cộng 1 lần tự thử lại),
+ đánh dấu READY hoặc UNREACHABLE (và tự bỏ tick Inject? nếu UNREACHABLE).</div>
+</dd>
 <dt><a href="ptassistant/engine/BaselineEngine.html#captureErrorBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter)" class="member-name-link">captureErrorBaseline(MontoyaApi, HttpRequest, TargetParameter)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></dt>
 <dd>
-<div class="block">Thu thập Error Baseline cho một tham số cụ thể bằng chuỗi thăm dò không tồn tại chỉ gồm chữ và số an toàn.</div>
+<div class="block">Phiên bản mặc định sử dụng DEFAULT_BASELINE_TIMEOUT_MS (15 giây).</div>
+</dd>
+<dt><a href="ptassistant/engine/BaselineEngine.html#captureErrorBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,long)" class="member-name-link">captureErrorBaseline(MontoyaApi, HttpRequest, TargetParameter, long)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></dt>
+<dd>
+<div class="block">Thu thập Error Baseline cho một tham số cụ thể bằng chuỗi thăm dò không tồn tại chỉ gồm chữ và số an toàn,
+ áp dụng timeout cấu hình và thử lại đúng 1 lần nếu lần đầu lỗi/timeout.</div>
 </dd>
 <dt><a href="ptassistant/engine/BaselineEngine.html#captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">captureFreshBaseline(MontoyaApi, HttpRequest)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></dt>
 <dd>
-<div class="block">Gỡ bỏ các header gây cache 304 Not Modified, gửi lại Request thực tế tới mục tiêu,
- đo thời gian phản hồi và tính toán đầy đủ các chỉ số BaselineProfile.</div>
+<div class="block">Phiên bản mặc định sử dụng DEFAULT_BASELINE_TIMEOUT_MS (15 giây).</div>
 </dd>
+<dt><a href="ptassistant/engine/BaselineEngine.html#captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,long)" class="member-name-link">captureFreshBaseline(MontoyaApi, HttpRequest, long)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></dt>
+<dd>
+<div class="block">Phiên bản có timeoutMs, không ghi đè AuthHeaders.</div>
+</dd>
+<dt><a href="ptassistant/engine/BaselineEngine.html#captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,long,ptassistant.model.AuthHeaders)" class="member-name-link">captureFreshBaseline(MontoyaApi, HttpRequest, long, AuthHeaders)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></dt>
+<dd>
+<div class="block">Gỡ bỏ các header điều kiện cache để buộc server trả về nội dung đầy đủ (tránh 304 Not Modified),
+ áp dụng AuthHeaders override (nếu có) và timeout cấu hình cùng 1 lần retry.</div>
+</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#clear()" class="member-name-link">clear()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html#clear()" class="member-name-link">clear()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
 <dd>
-<div class="block">Xóa toàn bộ dữ liệu trên bảng (gọi trên luồng Swing EDT).</div>
+<div class="block">Xóa toàn bộ dữ liệu cụm trên bảng (gọi trên luồng Swing EDT).</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#clearOperationalAlert()" class="member-name-link">clearOperationalAlert()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Ẩn thanh cảnh báo vận hành và khôi phục giao diện mặc định cho nút Refresh Auth <span class="invalid-tag">invalid input: '&amp;'</span> Continue.</div>
 </dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#clearResultsForNewScan()" class="member-name-link">clearResultsForNewScan()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
-<div class="block">Xóa sạch bảng kết quả và đặt lại các trình xem Evidence Inspector trước khi bắt đầu phiên quét mới.</div>
+<div class="block">Xóa sạch bảng kết quả, reset bộ lọc Host và đặt lại trình xem Evidence Inspector trước phiên quét mới.</div>
 </dd>
 <dt><a href="ptassistant/collector/HistoryCollector.html#collectByHost(burp.api.montoya.MontoyaApi,java.lang.String)" class="member-name-link">collectByHost(MontoyaApi, String)</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.html" title="class in ptassistant.collector">HistoryCollector</a></dt>
 <dd>
 <div class="block">Thu thập danh sách Endpoint duy nhất từ Proxy History có cùng Host với mục tiêu chỉ định.</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.html#collectByHosts(burp.api.montoya.MontoyaApi,java.util.Collection,ptassistant.collector.HistoryCollector.FilterConfig)" class="member-name-link">collectByHosts(MontoyaApi, Collection&lt;String&gt;, HistoryCollector.FilterConfig)</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.html" title="class in ptassistant.collector">HistoryCollector</a></dt>
+<dd>
+<div class="block">Thu thập danh sách Endpoint duy nhất từ nhiều Host mục tiêu theo FilterConfig.</div>
 </dd>
 <dt><a href="ptassistant/collector/HistoryCollector.html#collectDistinctHosts(burp.api.montoya.MontoyaApi)" class="member-name-link">collectDistinctHosts(MontoyaApi)</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.html" title="class in ptassistant.collector">HistoryCollector</a></dt>
 <dd>
@@ -123,13 +233,115 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Thu thập danh sách Endpoint duy nhất từ Proxy History nằm trong Target Scope của Burp Suite.</div>
 </dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#contentLength()" class="member-name-link">contentLength()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>contentLength</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#contentType()" class="member-name-link">contentType()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>contentType</code> record component.</div>
+</dd>
 <dt><a href="ptassistant/engine/ContextInputBuilder.html" class="type-name-link" title="class in ptassistant.engine">ContextInputBuilder</a> - Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
 <dd>
 <div class="block">Bộ sinh biến thể chuỗi kiểm thử theo ngữ cảnh giá trị gốc của từng tham số (Context-aware Input Builder).</div>
 </dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#cookie()" class="member-name-link">cookie()</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>cookie</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#copy()" class="member-name-link">copy()</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#copyFrom(ptassistant.collector.HistoryCollector.FilterConfig)" class="member-name-link">copyFrom(HistoryCollector.FilterConfig)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#createMontoyaTransport(burp.api.montoya.MontoyaApi)" class="member-name-link">createMontoyaTransport(MontoyaApi)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>
+<div class="block">Tạo ProbeTransport production dùng MontoyaApi.http().sendRequest(request, RequestOptions).</div>
+</dd>
 </dl>
 <h2 class="title" id="I:D">D</h2>
 <dl class="index">
+<dt><a href="ptassistant/integration/DashboardClient.html" class="type-name-link" title="class in ptassistant.integration">DashboardClient</a> - Class in <a href="ptassistant/integration/package-summary.html">ptassistant.integration</a></dt>
+<dd>
+<div class="block">HTTP client gọn nhẹ (dùng sẵn java.net.http.HttpClient trong JDK 21) để kiểm tra kết nối
+ và đẩy đợt quét sang PT Assistant Web Dashboard qua POST /api/runs kèm X-API-Key.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#%3Cinit%3E()" class="member-name-link">DashboardClient()</a> - Constructor for class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html" class="type-name-link" title="class in ptassistant.integration">DashboardClient.PushResult</a> - Record Class in <a href="ptassistant/integration/package-summary.html">ptassistant.integration</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html" class="type-name-link" title="class in ptassistant.integration">DashboardConfig</a> - Class in <a href="ptassistant/integration/package-summary.html">ptassistant.integration</a></dt>
+<dd>
+<div class="block">Lưu, đọc và tự động phát hiện thay đổi cấu hình kết nối tới PT Assistant Web Dashboard
+ tại ~/.pt-assistant/dashboard.properties.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#%3Cinit%3E()" class="member-name-link">DashboardConfig()</a> - Constructor for class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#%3Cinit%3E(java.nio.file.Path)" class="member-name-link">DashboardConfig(Path)</a> - Constructor for class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html" class="type-name-link" title="class in ptassistant.integration">DashboardPayloadBuilder</a> - Class in <a href="ptassistant/integration/package-summary.html">ptassistant.integration</a></dt>
+<dd>
+<div class="block">Chuyển đổi snapshot kết quả quét (ResultCluster + ScannedTargets) thành gói tin JSON
+ theo hợp đồng POST /api/runs của PT Assistant Web Dashboard (không phụ thuộc thư viện JSON ngoài).</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" class="type-name-link" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a> - Record Class in <a href="ptassistant/integration/package-summary.html">ptassistant.integration</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.HealthState.html#DEAD" class="member-name-link">DEAD</a> - Enum constant in enum class ptassistant.model.<a href="ptassistant/model/EndpointTarget.HealthState.html" title="enum class in ptassistant.model">EndpointTarget.HealthState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/BaselineEngine.html#DEFAULT_BASELINE_TIMEOUT_MS" class="member-name-link">DEFAULT_BASELINE_TIMEOUT_MS</a> - Static variable in class ptassistant.engine.<a href="ptassistant/engine/BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#DEFAULT_BATCH_SIZE" class="member-name-link">DEFAULT_BATCH_SIZE</a> - Static variable in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#DEFAULT_BUILD_VERSION" class="member-name-link">DEFAULT_BUILD_VERSION</a> - Static variable in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#DEFAULT_DASHBOARD_URL" class="member-name-link">DEFAULT_DASHBOARD_URL</a> - Static variable in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#DEFAULT_DEAD_ENDPOINT_THRESHOLD" class="member-name-link">DEFAULT_DEAD_ENDPOINT_THRESHOLD</a> - Static variable in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#DEFAULT_ENVIRONMENT" class="member-name-link">DEFAULT_ENVIRONMENT</a> - Static variable in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#DEFAULT_PROBE_VALUE" class="member-name-link">DEFAULT_PROBE_VALUE</a> - Static variable in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#DEFAULT_PROJECT_SLUG" class="member-name-link">DEFAULT_PROJECT_SLUG</a> - Static variable in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#DEFAULT_RATE_LIMIT_THRESHOLD" class="member-name-link">DEFAULT_RATE_LIMIT_THRESHOLD</a> - Static variable in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#DEFAULT_TIMEOUT_MS" class="member-name-link">DEFAULT_TIMEOUT_MS</a> - Static variable in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#defaultBlacklist()" class="member-name-link">defaultBlacklist()</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#defaultConfigPath()" class="member-name-link">defaultConfigPath()</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#defaultTrackingParams()" class="member-name-link">defaultTrackingParams()</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#delayMs()" class="member-name-link">delayMs()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>delayMs</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#demoteEndpoint5xxClusters(ptassistant.model.EndpointTarget,java.lang.String)" class="member-name-link">demoteEndpoint5xxClusters(EndpointTarget, String)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Hạ bậc toàn bộ cụm 5xx của một Endpoint sang Tier LOW trên Swing EDT (chuẩn bị cho Task 8.3).</div>
+</dd>
+<dt><a href="ptassistant/ui/ResultsTableModel.html#demoteEndpoint5xxToInfraError(ptassistant.model.EndpointTarget,java.lang.String)" class="member-name-link">demoteEndpoint5xxToInfraError(EndpointTarget, String)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
+<dd>
+<div class="block">Hạ bậc các cụm phản hồi HTTP 5xx của một Endpoint sang Tier LOW khi phát hiện lỗi hạ tầng (dùng cho Task 8.3).</div>
+</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#demoteToInfraError(java.lang.String)" class="member-name-link">demoteToInfraError(String)</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>
+<div class="block">Hạ bậc cụm xuống LOW khi phát hiện lỗi hạ tầng phía Endpoint (dùng cho Task 8.3).</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.html#discoverHostEntries(burp.api.montoya.MontoyaApi,ptassistant.collector.HistoryCollector.FilterConfig)" class="member-name-link">discoverHostEntries(MontoyaApi, HistoryCollector.FilterConfig)</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.html" title="class in ptassistant.collector">HistoryCollector</a></dt>
+<dd>
+<div class="block">Phát hiện toàn bộ Host trong Proxy History theo thứ tự MỚI NHẤT ĐỨNG ĐẦU,
+ kèm số lượng request, trạng thái Burp Scope và lý do lọc nguồn nhiễu theo FilterConfig.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#%3Cinit%3E(java.util.List,java.util.List,java.lang.String,boolean,boolean,int,int,long,int)" class="member-name-link">DiscoveryConfig(List&lt;EndpointTarget&gt;, List&lt;String&gt;, String, boolean, boolean, int, int, long, int)</a> - Constructor for record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Constructor tương thích ngược (chạy chế độ đơn lẻ batchSize=1, tắt stopEndpointOnFirstLikely).</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#%3Cinit%3E(java.util.List,java.util.List,java.lang.String,boolean,boolean,int,int,long,int,int,boolean)" class="member-name-link">DiscoveryConfig(List&lt;EndpointTarget&gt;, List&lt;String&gt;, String, boolean, boolean, int, int, long, int, int, boolean)</a> - Constructor for record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>DiscoveryConfig</code> record class.</div>
+</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#disposeAuxWindows()" class="member-name-link">disposeAuxWindows()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
 <div class="block">Đóng và giải phóng sạch cửa sổ Mini Log phụ trợ khi gỡ hoặc reload Extension khỏi Burp Suite.</div>
@@ -137,27 +349,69 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:E">E</h2>
 <dl class="index">
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#endpoint()" class="member-name-link">endpoint()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>endpoint</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#endpoints()" class="member-name-link">endpoints()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>endpoints</code> record component.</div>
+</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html" class="type-name-link" title="class in ptassistant.model">EndpointTarget</a> - Class in <a href="ptassistant/model/package-summary.html">ptassistant.model</a></dt>
 <dd>
 <div class="block">Đại diện cho một Endpoint mục tiêu cần kiểm thử Path Traversal,
- bao gồm Request gốc, danh sách tham số bóc tách được, hồ sơ Valid Baseline và Error Baseline theo từng tham số.</div>
+ bao gồm Host, Request gốc, danh sách tham số bóc tách được, hồ sơ Valid Baseline và Error Baseline theo từng tham số.</div>
 </dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#%3Cinit%3E(burp.api.montoya.http.message.requests.HttpRequest,java.util.List)" class="member-name-link">EndpointTarget(HttpRequest, List&lt;TargetParameter&gt;)</a> - Constructor for class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.HealthState.html" class="type-name-link" title="enum class in ptassistant.model">EndpointTarget.HealthState</a> - Enum Class in <a href="ptassistant/model/package-summary.html">ptassistant.model</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#ensureMonospacedLogFont()" class="member-name-link">ensureMonospacedLogFont()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
 <div class="block">Đảm bảo khung Log luôn giữ đúng font chữ Monospaced cỡ 12 (kể cả sau khi Burp áp dụng Theme).</div>
 </dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" title="class in ptassistant.integration">DashboardClient.PushResult</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
 <dt><a href="ptassistant/model/TargetParameter.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class ptassistant.model.<a href="ptassistant/model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html#errorMessage()" class="member-name-link">errorMessage()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" title="class in ptassistant.integration">DashboardClient.PushResult</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>errorMessage</code> record component.</div>
+</dd>
 <dt><a href="ptassistant/engine/ResponseAnalyzer.html#evaluate(ptassistant.model.ScanResultItem,ptassistant.model.BaselineProfile,ptassistant.model.BaselineProfile)" class="member-name-link">evaluate(ScanResultItem, BaselineProfile, BaselineProfile)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/ResponseAnalyzer.html" title="class in ptassistant.engine">ResponseAnalyzer</a></dt>
 <dd>
-<div class="block">Đánh giá khách quan phản hồi thu được qua 2 lớp:
- - Lớp 1 (Bước A): Khớp dấu hiệu mục tiêu (Target Signature Match).</div>
+<div class="block">Đánh giá khách quan phản hồi thu được qua 2 lớp, gán ClusterKey và phân tầng 4 Tier:
+ - Lớp 1 (Bước A): Khớp dấu hiệu mục tiêu (Target Signature Match) -&gt; CONFIRMED.</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#evaluateHostFilterReason(java.lang.String,boolean)" class="member-name-link">evaluateHostFilterReason(String, boolean)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>
+<div class="block">Đánh giá lý do lọc một Host (ưu tiên kiểm tra blacklist domain trước, sau đó đến Burp Scope).</div>
 </dd>
 <dt><a href="ptassistant/Extension.html" class="type-name-link" title="class in ptassistant">Extension</a> - Class in <a href="ptassistant/package-summary.html">ptassistant</a></dt>
 <dd>
-<div class="block">Điểm khởi đầu chính của Burp Suite Extension: Path Traversal Assistant (Task 6.2).</div>
+<div class="block">Điểm khởi đầu chính của Burp Suite Extension: Path Traversal Assistant.</div>
 </dd>
 <dt><a href="ptassistant/Extension.html#%3Cinit%3E()" class="member-name-link">Extension()</a> - Constructor for class ptassistant.<a href="ptassistant/Extension.html" title="class in ptassistant">Extension</a></dt>
 <dd>&nbsp;</dd>
@@ -165,16 +419,91 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Tách đường dẫn URL trước dấu '?' (không bao gồm query string).</div>
 </dd>
+<dt><a href="ptassistant/collector/HistoryCollector.html#extractHost(burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">extractHost(HttpRequest)</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.html" title="class in ptassistant.collector">HistoryCollector</a></dt>
+<dd>
+<div class="block">Trích xuất tên Host chuẩn hóa từ HttpRequest (trim + lowercase), fallback "unknown-host".</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#extractJsonIntField(java.lang.String,java.lang.String,int)" class="member-name-link">extractJsonIntField(String, String, int)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#extractJsonStringField(java.lang.String,java.lang.String)" class="member-name-link">extractJsonStringField(String, String)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/collector/ParamExtractor.html#extractSupportedParams(burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">extractSupportedParams(HttpRequest)</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/ParamExtractor.html" title="class in ptassistant.collector">ParamExtractor</a></dt>
 <dd>
 <div class="block">Trích xuất toàn bộ tham số loại URL và BODY từ request.</div>
 </dd>
+<dt><a href="ptassistant/collector/ParamExtractor.html#extractSupportedParams(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.collector.HistoryCollector.FilterConfig)" class="member-name-link">extractSupportedParams(HttpRequest, HistoryCollector.FilterConfig)</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/ParamExtractor.html" title="class in ptassistant.collector">ParamExtractor</a></dt>
+<dd>
+<div class="block">Trích xuất tham số URL và BODY từ request, đồng thời loại bỏ các tham số tracking
+ nếu cấu hình bộ lọc <a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector"><code>HistoryCollector.FilterConfig</code></a> đang bật.</div>
+</dd>
+</dl>
+<h2 class="title" id="I:F">F</h2>
+<dl class="index">
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#%3Cinit%3E()" class="member-name-link">FilterConfig()</a> - Constructor for class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#filterReason()" class="member-name-link">filterReason()</a> - Method in record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>filterReason</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#finishLiveRun(java.util.Collection,java.util.Collection,java.util.Collection,int,int,long,boolean)" class="member-name-link">finishLiveRun(Collection&lt;String&gt;, Collection&lt;String&gt;, Collection&lt;ResultCluster&gt;, int, int, long, boolean)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#finishRun(java.lang.String,java.lang.String,int,java.lang.String)" class="member-name-link">finishRun(String, String, int, String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#flushAndAwaitForTest(long)" class="member-name-link">flushAndAwaitForTest(long)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/BaselineEngine.html#formatBaseStatus(ptassistant.model.BaselineProfile)" class="member-name-link">formatBaseStatus(BaselineProfile)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/BaselineEngine.html" title="class in ptassistant.engine">BaselineEngine</a></dt>
+<dd>
+<div class="block">Định dạng tóm tắt trạng thái Baseline gọn để hiển thị trên cột Base Status.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#formatHostWithPort(burp.api.montoya.http.message.requests.HttpRequest,java.lang.String)" class="member-name-link">formatHostWithPort(HttpRequest, String)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>
+<div class="block">Chuẩn hóa chuỗi host kèm :port cho cổng không mặc định (ví dụ 127.0.0.1:8090),
+ giữ tương thích cho các trường hợp HttpService mock hoặc cổng 80/443 mặc định.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:G">G</h2>
 <dl class="index">
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#getActiveRunId()" class="member-name-link">getActiveRunId()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#getActualRequestsSent()" class="member-name-link">getActualRequestsSent()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#getAllowedHosts()" class="member-name-link">getAllowedHosts()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/SelectableInputTableModel.html#getAllSelectedUniqueEndpoints()" class="member-name-link">getAllSelectedUniqueEndpoints()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
+<dd>
+<div class="block">Trả về danh sách EndpointTarget gốc duy nhất đang có ít nhất 1 dòng được tick (giữ nguyên tham chiếu gốc).</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#getApiKey()" class="member-name-link">getApiKey()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getAuthExpireThreshold()" class="member-name-link">getAuthExpireThreshold()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#getBaseline()" class="member-name-link">getBaseline()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getBaselineStatusCode()" class="member-name-link">getBaselineStatusCode()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getBaselineTimeoutSeconds()" class="member-name-link">getBaselineTimeoutSeconds()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#getBaseRequest()" class="member-name-link">getBaseRequest()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.html#getBaseStatusText()" class="member-name-link">getBaseStatusText()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#getBlacklistedDomains()" class="member-name-link">getBlacklistedDomains()</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#getBuildVersion()" class="member-name-link">getBuildVersion()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/ResultsTableModel.html#getClusterAt(int)" class="member-name-link">getClusterAt(int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
+<dd>
+<div class="block">Lấy ResultCluster theo chỉ số dòng trong Model (sau khi đã convertRowIndexToModel).</div>
+</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#getClusterKey()" class="member-name-link">getClusterKey()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ScanResultItem.html#getClusterKey()" class="member-name-link">getClusterKey()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/ResultsTableModel.html#getClustersSnapshot()" class="member-name-link">getClustersSnapshot()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
+<dd>
+<div class="block">Lấy bản sao danh sách các cụm hiện có trong bảng (gọi trên luồng Swing EDT).</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getClustersSnapshotSafe()" class="member-name-link">getClustersSnapshotSafe()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/ScanManager.html#getCollectedResults()" class="member-name-link">getCollectedResults()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
 <dd>
@@ -192,7 +521,15 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#getColumnName(int)" class="member-name-link">getColumnName(int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getConfidence()" class="member-name-link">getConfidence()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#getConfigFile()" class="member-name-link">getConfigFile()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#getConnectionSignature()" class="member-name-link">getConnectionSignature()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#getContentLength()" class="member-name-link">getContentLength()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getContentLength()" class="member-name-link">getContentLength()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getContentLength()" class="member-name-link">getContentLength()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
@@ -200,15 +537,63 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getContentType()" class="member-name-link">getContentType()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#getCount()" class="member-name-link">getCount()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/ResultsTableModel.html#getCountByTier(java.lang.String)" class="member-name-link">getCountByTier(String)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
+<dd>
+<div class="block">Đếm số lượng cụm thuộc một Tier chỉ định (CONFIRMED / NOTABLE / LOW / NORMAL).</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getCurrentSourceLabelSafe()" class="member-name-link">getCurrentSourceLabelSafe()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#getDashboardUrl()" class="member-name-link">getDashboardUrl()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getDedupeKey()" class="member-name-link">getDedupeKey()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>
+<div class="block">Khóa khử trùng lặp chuẩn cho bước chuyển sang bảng 1B.</div>
+</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#getDelayMs()" class="member-name-link">getDelayMs()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#getDiscoveredResults()" class="member-name-link">getDiscoveredResults()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getDummyBaselineResponse()" class="member-name-link">getDummyBaselineResponse()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#getEndpoint()" class="member-name-link">getEndpoint()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getEndpoint()" class="member-name-link">getEndpoint()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.html#getEndpointKey()" class="member-name-link">getEndpointKey()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>
+<div class="block">Trả về định danh ổn định của Endpoint dùng làm khóa cặp Endpoint + Parameter.</div>
+</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getEndpointLabel()" class="member-name-link">getEndpointLabel()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getEndpointLabel()" class="member-name-link">getEndpointLabel()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getEndpointTarget()" class="member-name-link">getEndpointTarget()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#getEnvironment()" class="member-name-link">getEnvironment()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#getErrorBaseline(ptassistant.model.TargetParameter)" class="member-name-link">getErrorBaseline(TargetParameter)</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getFilterConfig()" class="member-name-link">getFilterConfig()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Trả về bản sao cấu hình bộ lọc hiện tại (an toàn gọi từ mọi luồng).</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#getFilteredCount()" class="member-name-link">getFilteredCount()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getFlag()" class="member-name-link">getFlag()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getHealthCheckThreshold()" class="member-name-link">getHealthCheckThreshold()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.html#getHealthState()" class="member-name-link">getHealthState()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getHiddenParamsCountSafe()" class="member-name-link">getHiddenParamsCountSafe()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.html#getHost()" class="member-name-link">getHost()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getHost()" class="member-name-link">getHost()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ScanResultItem.html#getHost()" class="member-name-link">getHost()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/TestInputManager.html#getInputCount()" class="member-name-link">getInputCount()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/TestInputManager.html" title="class in ptassistant.engine">TestInputManager</a></dt>
 <dd>&nbsp;</dd>
@@ -216,21 +601,35 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Trả về bản sao bất biến của danh sách hiện tại để an toàn tuyệt đối khi chạy đa luồng.</div>
 </dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#getLastFile()" class="member-name-link">getLastFile()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#getLastFilePath()" class="member-name-link">getLastFilePath()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getLengthDelta()" class="member-name-link">getLengthDelta()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getLengthDiffPercent()" class="member-name-link">getLengthDiffPercent()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#getLikelyCount()" class="member-name-link">getLikelyCount()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#getLineCount()" class="member-name-link">getLineCount()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getLineCount()" class="member-name-link">getLineCount()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getLiveDashboardBridge()" class="member-name-link">getLiveDashboardBridge()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#getLogDialog()" class="member-name-link">getLogDialog()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
 <div class="block">Trả về cửa sổ Mini Log để Burp có thể đồng bộ Dark/Light Theme.</div>
 </dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#getLowCount()" class="member-name-link">getLowCount()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#getMemberItems()" class="member-name-link">getMemberItems()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/TargetParameter.html#getName()" class="member-name-link">getName()</a> - Method in class ptassistant.model.<a href="ptassistant/model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html#getNotableCount()" class="member-name-link">getNotableCount()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
 <dd>
-<div class="block">Đếm số lượng bản ghi được đánh dấu là NOTABLE.</div>
+<div class="block">Đếm số lượng cụm đáng chú ý (CONFIRMED + NOTABLE) để tương thích các bộ gọi cũ.</div>
 </dd>
 <dt><a href="ptassistant/model/TargetParameter.html#getOriginalValue()" class="member-name-link">getOriginalValue()</a> - Method in class ptassistant.model.<a href="ptassistant/model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a></dt>
 <dd>&nbsp;</dd>
@@ -238,9 +637,29 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#getParameters()" class="member-name-link">getParameters()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getParamName()" class="member-name-link">getParamName()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#getParamNames()" class="member-name-link">getParamNames()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getParamType()" class="member-name-link">getParamType()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#getProbeLength()" class="member-name-link">getProbeLength()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getProbeRequest()" class="member-name-link">getProbeRequest()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getProbeResponse()" class="member-name-link">getProbeResponse()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getProbeValue()" class="member-name-link">getProbeValue()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#getProjectSlug()" class="member-name-link">getProjectSlug()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getRateLimitThreshold()" class="member-name-link">getRateLimitThreshold()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#getRawResponse()" class="member-name-link">getRawResponse()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getReason()" class="member-name-link">getReason()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#getReason()" class="member-name-link">getReason()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getReason()" class="member-name-link">getReason()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
@@ -248,23 +667,29 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#getReflectionCount()" class="member-name-link">getReflectionCount()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#getRepresentativeItem()" class="member-name-link">getRepresentativeItem()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#getResponseTimeMs()" class="member-name-link">getResponseTimeMs()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getResponseTimeMs()" class="member-name-link">getResponseTimeMs()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html#getResultAt(int)" class="member-name-link">getResultAt(int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
 <dd>
-<div class="block">Lấy ScanResultItem theo chỉ số dòng trong Model (sau khi đã convertRowIndexToModel).</div>
+<div class="block">Lấy ScanResultItem đại diện của cụm tại chỉ số dòng trong Model.</div>
 </dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html#getRowCount()" class="member-name-link">getRowCount()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#getRowCount()" class="member-name-link">getRowCount()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#getRowIndex()" class="member-name-link">getRowIndex()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getRowIndex()" class="member-name-link">getRowIndex()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="ptassistant/ui/MainTabPanel.html#getSelectedHost()" class="member-name-link">getSelectedHost()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dt><a href="ptassistant/ui/HiddenParamPanel.html#getSelectedDiscoveredResults()" class="member-name-link">getSelectedDiscoveredResults()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/HiddenParamPanel.html" title="class in ptassistant.ui">HiddenParamPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getSelectedHosts()" class="member-name-link">getSelectedHosts()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
-<div class="block">Lấy Host đang được chọn trên JComboBox một cách an toàn luồng.</div>
+<div class="block">Trả về tập các Host hợp lệ đang được tick chọn trên bảng "1A.</div>
 </dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#getSelectedRowCount()" class="member-name-link">getSelectedRowCount()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
 <dd>&nbsp;</dd>
@@ -272,11 +697,21 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Trả về danh sách EndpointTarget chỉ chứa đúng các tham số được tick chọn trên bảng (an toàn gọi từ mọi thread).</div>
 </dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getSelectedUniqueEndpointsForBaseline()" class="member-name-link">getSelectedUniqueEndpointsForBaseline()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Trả về danh sách EndpointTarget duy nhất đang được tick (giữ tham chiếu gốc để cập nhật Base Status / Health).</div>
+</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getSentRequest()" class="member-name-link">getSentRequest()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/TestInputManager.html#getSourceDescription()" class="member-name-link">getSourceDescription()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/TestInputManager.html" title="class in ptassistant.engine">TestInputManager</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#getSourceName()" class="member-name-link">getSourceName()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#getSourceSummary()" class="member-name-link">getSourceSummary()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#getStatusCode()" class="member-name-link">getStatusCode()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#getStatusCode()" class="member-name-link">getStatusCode()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#getStatusCode()" class="member-name-link">getStatusCode()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
@@ -284,13 +719,25 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#getThreads()" class="member-name-link">getThreads()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#getTier()" class="member-name-link">getTier()</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/ResultsTableModel.html#getTotalRawRequestsCount()" class="member-name-link">getTotalRawRequestsCount()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
+<dd>
+<div class="block">Tính tổng số gói tin thô (Raw Requests) đã gộp trong toàn bộ các cụm.</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#getTotalRawRequestsCountSafe()" class="member-name-link">getTotalRawRequestsCountSafe()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#getTotalRowCount()" class="member-name-link">getTotalRowCount()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#getTrackingParams()" class="member-name-link">getTrackingParams()</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/TargetParameter.html#getType()" class="member-name-link">getType()</a> - Method in class ptassistant.model.<a href="ptassistant/model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html#getValueAt(int,int)" class="member-name-link">getValueAt(int, int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#getValueAt(int,int)" class="member-name-link">getValueAt(int, int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#getWordCount()" class="member-name-link">getWordCount()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#getWordCount()" class="member-name-link">getWordCount()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
 <dd>&nbsp;</dd>
@@ -303,61 +750,299 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
+<dt><a href="ptassistant/model/AuthHeaders.html#hasAny()" class="member-name-link">hasAny()</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#hasAuthorization()" class="member-name-link">hasAuthorization()</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#hasCookie()" class="member-name-link">hasCookie()</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" title="class in ptassistant.integration">DashboardClient.PushResult</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
 <dt><a href="ptassistant/model/TargetParameter.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class ptassistant.model.<a href="ptassistant/model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.html#hasValidBaseline()" class="member-name-link">hasValidBaseline()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>
+<div class="block">Kiểm tra Endpoint đã có Baseline hợp lệ và đang ở trạng thái READY để tái sử dụng hay chưa.</div>
+</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#hasVisibleParams()" class="member-name-link">hasVisibleParams()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
 <dd>
 <div class="block">Kiểm tra Endpoint có chứa ít nhất 1 tham số hiển thị (URL hoặc BODY) hay không.</div>
 </dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#hasWordlist()" class="member-name-link">hasWordlist()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html" class="type-name-link" title="class in ptassistant.engine">HiddenParamMiner</a> - Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
+<dd>
+<div class="block">Động cơ phát hiện và sàng lọc 2 lớp tham số ẩn (PBI-004 <span class="invalid-tag">invalid input: '&amp;'</span> PBI-005).</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#%3Cinit%3E(burp.api.montoya.MontoyaApi)" class="member-name-link">HiddenParamMiner(MontoyaApi)</a> - Constructor for class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>
+<div class="block">Constructor production sử dụng trực tiếp Montoya API để gửi HTTP Request có timeout.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#%3Cinit%3E(ptassistant.engine.HiddenParamMiner.ProbeTransport)" class="member-name-link">HiddenParamMiner(HiddenParamMiner.ProbeTransport)</a> - Constructor for class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>
+<div class="block">Constructor cho kiểm thử tự động (inject ProbeTransport giả lập hoặc localhost HttpServer).</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" class="type-name-link" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a> - Record Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
+<dd>
+<div class="block">Cấu hình cho một phiên phát hiện tham số ẩn.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" class="type-name-link" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a> - Interface in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
+<dd>
+<div class="block">Callback nhận sự kiện tiến độ, ứng viên phát hiện và trạng thái vận hành (có thể gọi từ luồng nền).</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.MinerState.html" class="type-name-link" title="enum class in ptassistant.engine">HiddenParamMiner.MinerState</a> - Enum Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" class="type-name-link" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a> - Record Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
+<dd>
+<div class="block">Kết quả vận chuyển gọn nhẹ của 1 lần gửi HTTP probe.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeTransport.html" class="type-name-link" title="interface in ptassistant.engine">HiddenParamMiner.ProbeTransport</a> - Interface in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
+<dd>
+<div class="block">Giao diện trừu tượng hóa tầng vận chuyển HTTP giúp tách biệt Montoya API khỏi logic phân tích.</div>
+</dd>
+<dt><a href="ptassistant/ui/HiddenParamPanel.html" class="type-name-link" title="class in ptassistant.ui">HiddenParamPanel</a> - Class in <a href="ptassistant/ui/package-summary.html">ptassistant.ui</a></dt>
+<dd>
+<div class="block">Giao diện Tab 2: "2.</div>
+</dd>
+<dt><a href="ptassistant/ui/HiddenParamPanel.html#%3Cinit%3E(burp.api.montoya.MontoyaApi,ptassistant.engine.ParamWordlistManager,ptassistant.engine.HiddenParamMiner)" class="member-name-link">HiddenParamPanel(MontoyaApi, ParamWordlistManager, HiddenParamMiner)</a> - Constructor for class ptassistant.ui.<a href="ptassistant/ui/HiddenParamPanel.html" title="class in ptassistant.ui">HiddenParamPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html" class="type-name-link" title="class in ptassistant.model">HiddenParamResult</a> - Class in <a href="ptassistant/model/package-summary.html">ptassistant.model</a></dt>
+<dd>
+<div class="block">Kết quả phát hiện và sàng lọc 1 tham số ẩn (PBI-004 / PBI-005),
+ lưu đầy đủ bằng chứng HTTP (Probe Request, Candidate Response, Dummy Baseline Response)
+ để Tester đối chiếu và chọn chuyển sang bảng 1B.</div>
+</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#%3Cinit%3E(java.lang.String,ptassistant.model.EndpointTarget,java.lang.String,java.lang.String,burp.api.montoya.http.message.params.HttpParameterType,java.lang.String,ptassistant.model.HiddenParamResult.Confidence,int,int,int,int,java.lang.String,burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.responses.HttpResponse,burp.api.montoya.http.message.responses.HttpResponse)" class="member-name-link">HiddenParamResult(String, EndpointTarget, String, String, HttpParameterType, String, HiddenParamResult.Confidence, int, int, int, int, String, HttpRequest, HttpResponse, HttpResponse)</a> - Constructor for class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.Confidence.html" class="type-name-link" title="enum class in ptassistant.model">HiddenParamResult.Confidence</a> - Enum Class in <a href="ptassistant/model/package-summary.html">ptassistant.model</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/collector/HistoryCollector.html" class="type-name-link" title="class in ptassistant.collector">HistoryCollector</a> - Class in <a href="ptassistant/collector/package-summary.html">ptassistant.collector</a></dt>
 <dd>
 <div class="block">Bộ thu thập và lọc tự động các Host <span class="invalid-tag">invalid input: '&amp;'</span> Endpoint từ Burp Proxy HTTP History.</div>
 </dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html" class="type-name-link" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a> - Class in <a href="ptassistant/collector/package-summary.html">ptassistant.collector</a></dt>
+<dd>
+<div class="block">Cấu hình bộ lọc thu thập đa Host và tham số đầu vào (an toàn đa luồng).</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html" class="type-name-link" title="class in ptassistant.collector">HistoryCollector.HostEntry</a> - Record Class in <a href="ptassistant/collector/package-summary.html">ptassistant.collector</a></dt>
+<dd>
+<div class="block">Bản ghi đại diện cho 1 Host phát hiện được trong Proxy History kèm thống kê và lý do lọc (nếu có).</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#host()" class="member-name-link">host()</a> - Method in record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>host</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#host()" class="member-name-link">host()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>host</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#%3Cinit%3E(java.lang.String,int,boolean,java.lang.String)" class="member-name-link">HostEntry(String, int, boolean, String)</a> - Constructor for record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>HostEntry</code> record class.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:I">I</h2>
 <dl class="index">
+<dt><a href="ptassistant/engine/HiddenParamMiner.MinerState.html#IDLE" class="member-name-link">IDLE</a> - Enum constant in enum class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.MinerState.html" title="enum class in ptassistant.engine">HiddenParamMiner.MinerState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.ScanUiState.html#IDLE" class="member-name-link">IDLE</a> - Enum constant in enum class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.ScanUiState.html" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/Extension.html#initialize(burp.api.montoya.MontoyaApi)" class="member-name-link">initialize(MontoyaApi)</a> - Method in class ptassistant.<a href="ptassistant/Extension.html" title="class in ptassistant">Extension</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#inScope()" class="member-name-link">inScope()</a> - Method in record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>inScope</code> record component.</div>
+</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#isAppendExtensionEnabled()" class="member-name-link">isAppendExtensionEnabled()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ScanManager.html#isAuthExpiredResponse(burp.api.montoya.http.message.responses.HttpResponse)" class="member-name-link">isAuthExpiredResponse(HttpResponse)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
+<dd>
+<div class="block">Kiểm tra phản hồi có dấu hiệu hết hạn phiên đăng nhập (401 hoặc Redirect tới trang login/signin/auth) hay không.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#isBodyDiscoveryEligible(burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">isBodyDiscoveryEligible(HttpRequest)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>
+<div class="block">Kiểm tra điều kiện áp dụng vị trí POST Body: chỉ hỗ trợ POST, PUT, PATCH
+ và Content-Type không phải application/json hay multipart/form-data.</div>
+</dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html#isCellEditable(int,int)" class="member-name-link">isCellEditable(int, int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#isCellEditable(int,int)" class="member-name-link">isCellEditable(int, int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#isExcludedMethod(java.lang.String)" class="member-name-link">isExcludedMethod(String)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#isFilteredOut()" class="member-name-link">isFilteredOut()</a> - Method in record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#isFilterNoiseDomains()" class="member-name-link">isFilterNoiseDomains()</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#isFilterNoiseMethods()" class="member-name-link">isFilterNoiseMethods()</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#isFilterTrackingParams()" class="member-name-link">isFilterTrackingParams()</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#isHostTableEmpty()" class="member-name-link">isHostTableEmpty()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Kiểm tra bảng Host hiện có đang hoàn toàn trống (chưa có dữ liệu nạp từ Proxy History) hay không.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#isIncludeLowTier()" class="member-name-link">isIncludeLowTier()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#isInScopeOnly()" class="member-name-link">isInScopeOnly()</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#isLiveSessionActive()" class="member-name-link">isLiveSessionActive()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#isLiveSyncEnabled()" class="member-name-link">isLiveSyncEnabled()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#isLiveSyncReady()" class="member-name-link">isLiveSyncReady()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#isPaused()" class="member-name-link">isPaused()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ScanManager.html#isPaused()" class="member-name-link">isPaused()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#isPreservePrefixEnabled()" class="member-name-link">isPreservePrefixEnabled()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#isRunning()" class="member-name-link">isRunning()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/ScanManager.html#isRunning()" class="member-name-link">isRunning()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#isSelected()" class="member-name-link">isSelected()</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/collector/HistoryCollector.html#isStaticResource(java.lang.String)" class="member-name-link">isStaticResource(String)</a> - Static method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.html" title="class in ptassistant.collector">HistoryCollector</a></dt>
 <dd>
 <div class="block">Kiểm tra đường dẫn sạch có kết thúc bằng đuôi tài nguyên tĩnh hay không.</div>
 </dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#isStopOnConfirmedEnabled()" class="member-name-link">isStopOnConfirmedEnabled()</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#isTrackingParam(java.lang.String)" class="member-name-link">isTrackingParam(String)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#isValid()" class="member-name-link">isValid()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:L">L</h2>
 <dl class="index">
+<dt><a href="ptassistant/model/HiddenParamResult.Confidence.html#LIKELY" class="member-name-link">LIKELY</a> - Enum constant in enum class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.Confidence.html" title="enum class in ptassistant.model">HiddenParamResult.Confidence</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html" class="type-name-link" title="class in ptassistant.integration">LiveDashboardBridge</a> - Class in <a href="ptassistant/integration/package-summary.html">ptassistant.integration</a></dt>
+<dd>
+<div class="block">Cầu nối phát trực tuyến bất đồng bộ (non-blocking) từ Burp Extension sang PT Assistant Web Dashboard:
+ - Không bao giờ chặn luồng quét (PT-Worker / Coordinator) hoặc luồng giao diện Swing EDT.</div>
+</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#%3Cinit%3E(ptassistant.integration.DashboardConfig,ptassistant.integration.DashboardClient,java.util.function.Consumer,java.util.function.Consumer)" class="member-name-link">LiveDashboardBridge(DashboardConfig, DashboardClient, Consumer&lt;String&gt;, Consumer&lt;String&gt;)</a> - Constructor for class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#%3Cinit%3E(ptassistant.integration.DashboardConfig,ptassistant.integration.DashboardClient,java.util.function.Consumer,java.util.function.Consumer,java.util.function.Consumer)" class="member-name-link">LiveDashboardBridge(DashboardConfig, DashboardClient, Consumer&lt;String&gt;, Consumer&lt;String&gt;, Consumer&lt;DashboardConfig&gt;)</a> - Constructor for class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/HiddenParamPanel.html#loadCandidateEndpoints(java.util.List)" class="member-name-link">loadCandidateEndpoints(List&lt;EndpointTarget&gt;)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/HiddenParamPanel.html" title="class in ptassistant.ui">HiddenParamPanel</a></dt>
+<dd>
+<div class="block">Nạp danh sách EndpointTarget từ Tab 1 (bao gồm cả 0-param) vào bảng 1 của Tab 2.</div>
+</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#loadDiscoveredTargets(java.lang.String,java.util.List)" class="member-name-link">loadDiscoveredTargets(String, List&lt;EndpointTarget&gt;)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
 <div class="block">Đổ danh sách EndpointTarget thu thập được vào bảng Injectable Inputs,
  cập nhật nhãn thống kê và kích hoạt nút "2.</div>
 </dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#loadFromFile(java.io.File)" class="member-name-link">loadFromFile(File)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>
+<div class="block">Đọc danh sách tên tham số từ tệp .txt mã hóa UTF-8.</div>
+</dd>
 <dt><a href="ptassistant/engine/TestInputManager.html#loadFromFile(java.io.File)" class="member-name-link">loadFromFile(File)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/TestInputManager.html" title="class in ptassistant.engine">TestInputManager</a></dt>
 <dd>
 <div class="block">Đọc danh sách chuỗi kiểm thử từ file .txt mã hóa UTF-8.</div>
 </dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#loadQuietly()" class="member-name-link">loadQuietly()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.Confidence.html#LOW" class="member-name-link">LOW</a> - Enum constant in enum class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.Confidence.html" title="enum class in ptassistant.model">HiddenParamResult.Confidence</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:M">M</h2>
 <dl class="index">
 <dt><a href="ptassistant/ui/MainTabPanel.html" class="type-name-link" title="class in ptassistant.ui">MainTabPanel</a> - Class in <a href="ptassistant/ui/package-summary.html">ptassistant.ui</a></dt>
 <dd>
-<div class="block">Giao diện Tab chính "PT Assistant" (Task 6.2):
- - Thanh điều khiển 2 dòng phía trên (NORTH).</div>
+<div class="block">Giao diện Tab chính "PT Assistant" (Task 8.1):
+ - Thanh điều khiển 2 dòng phía trên (NORTH): Bộ lọc Scope/Rules, nguồn chuỗi kiểm thử và tham số chạy đa luồng.</div>
 </dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#%3Cinit%3E(burp.api.montoya.MontoyaApi,ptassistant.engine.TestInputManager)" class="member-name-link">MainTabPanel(MontoyaApi, TestInputManager)</a> - Constructor for class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.ScanUiState.html" class="type-name-link" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a> - Enum Class in <a href="ptassistant/ui/package-summary.html">ptassistant.ui</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#matchBlacklistRule(java.lang.String)" class="member-name-link">matchBlacklistRule(String)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>
+<div class="block">Kiểm tra host có khớp với quy tắc blacklist nào không (khớp chính xác hoặc subdomain ".rule").</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#MAX_BATCH_SIZE" class="member-name-link">MAX_BATCH_SIZE</a> - Static variable in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#MAX_EVIDENCE_CHARS" class="member-name-link">MAX_EVIDENCE_CHARS</a> - Static variable in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#message()" class="member-name-link">message()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>message</code> record component.</div>
+</dd>
 <dt><a href="ptassistant/engine/RequestMutator.html#mutateParameter(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,java.lang.String)" class="member-name-link">mutateParameter(HttpRequest, TargetParameter, String)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/RequestMutator.html" title="class in ptassistant.engine">RequestMutator</a></dt>
 <dd>
-<div class="block">Thay thế giá trị của tham số mục tiêu (URL hoặc BODY) bằng giá trị kiểm thử mới,
- đồng thời gỡ bỏ If-Modified-Since và If-None-Match để tránh 304 Not Modified.</div>
+<div class="block">Phiên bản mặc định không ghi đè AuthHeaders.</div>
+</dd>
+<dt><a href="ptassistant/engine/RequestMutator.html#mutateParameter(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,java.lang.String,ptassistant.model.AuthHeaders)" class="member-name-link">mutateParameter(HttpRequest, TargetParameter, String, AuthHeaders)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/RequestMutator.html" title="class in ptassistant.engine">RequestMutator</a></dt>
+<dd>
+<div class="block">Thay thế (hoặc gắn mới nếu chưa tồn tại) giá trị của tham số mục tiêu (URL hoặc BODY) bằng giá trị kiểm thử mới,
+ áp dụng AuthHeaders override nếu có, đồng thời gỡ bỏ If-Modified-Since và If-None-Match để tránh 304 Not Modified.</div>
+</dd>
+</dl>
+<h2 class="title" id="I:N">N</h2>
+<dl class="index">
+<dt><a href="ptassistant/model/ScanResultItem.html#normalizeTier(java.lang.String)" class="member-name-link">normalizeTier(String)</a> - Static method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>
+<div class="block">Chuẩn hóa chuỗi mức độ về 1 trong 4 Tier tường minh (mặc định NORMAL).</div>
+</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#notifyConfigUpdated()" class="member-name-link">notifyConfigUpdated()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#notifyEndpointBaselineUpdated(ptassistant.model.EndpointTarget,boolean)" class="member-name-link">notifyEndpointBaselineUpdated(EndpointTarget, boolean)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Cập nhật bảng 1B ngay sau khi capture baseline cho 1 Endpoint và tự động bỏ tick nếu UNREACHABLE.</div>
+</dd>
+</dl>
+<h2 class="title" id="I:O">O</h2>
+<dl class="index">
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html#onCandidateFound(ptassistant.model.HiddenParamResult)" class="member-name-link">onCandidateFound(HiddenParamResult)</a> - Method in interface ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#onClusterUpserted(ptassistant.model.ResultCluster)" class="member-name-link">onClusterUpserted(ResultCluster)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html#onEndpointStatusUpdated(ptassistant.model.EndpointTarget,java.lang.String)" class="member-name-link">onEndpointStatusUpdated(EndpointTarget, String)</a> - Method in interface ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html#onFinished(boolean,int,int,int)" class="member-name-link">onFinished(boolean, int, int, int)</a> - Method in interface ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html#onLog(java.lang.String)" class="member-name-link">onLog(String)</a> - Method in interface ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#onOperationalAlert(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.Integer,java.lang.String)" class="member-name-link">onOperationalAlert(String, String, String, String, String, Integer, String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#onProgress(int,int,int,java.lang.String,java.lang.String)" class="member-name-link">onProgress(int, int, int, String, String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html#onProgressUpdated(int,int,int,int,int,java.lang.String)" class="member-name-link">onProgressUpdated(int, int, int, int, int, String)</a> - Method in interface ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html#onRateLimitPaused(java.lang.String,java.lang.String)" class="member-name-link">onRateLimitPaused(String, String)</a> - Method in interface ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html#onStateChanged(ptassistant.engine.HiddenParamMiner.MinerState)" class="member-name-link">onStateChanged(HiddenParamMiner.MinerState)</a> - Method in interface ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.Integer,java.lang.String)" class="member-name-link">OperationalAlert(String, String, String, String, String, Integer, String)</a> - Constructor for record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>OperationalAlert</code> record class.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:P">P</h2>
@@ -365,6 +1050,40 @@ loadScripts(document, 'script');</script>
 <dt><a href="ptassistant/collector/ParamExtractor.html" class="type-name-link" title="class in ptassistant.collector">ParamExtractor</a> - Class in <a href="ptassistant/collector/package-summary.html">ptassistant.collector</a></dt>
 <dd>
 <div class="block">Bộ trích xuất các tham số được hỗ trợ (URL Query và POST Body x-www-form-urlencoded) từ HTTP Request.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#paramNames()" class="member-name-link">paramNames()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>paramNames</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html" class="type-name-link" title="class in ptassistant.engine">ParamWordlistManager</a> - Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
+<dd>
+<div class="block">Quản lý danh sách tên tham số ẩn (wordlist) nạp từ tệp .txt bên ngoài (UTF-8).</div>
+</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#%3Cinit%3E()" class="member-name-link">ParamWordlistManager()</a> - Constructor for class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ParamWordlistManager.html#parseLines(java.util.List)" class="member-name-link">parseLines(List&lt;String&gt;)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" title="class in ptassistant.engine">ParamWordlistManager</a></dt>
+<dd>
+<div class="block">Phân tích và chuẩn hóa danh sách dòng thô thành danh sách tên tham số duy nhất giữ nguyên thứ tự.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#pause()" class="member-name-link">pause()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.MinerState.html#PAUSED" class="member-name-link">PAUSED</a> - Enum constant in enum class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.MinerState.html" title="enum class in ptassistant.engine">HiddenParamMiner.MinerState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.ScanUiState.html#PAUSED" class="member-name-link">PAUSED</a> - Enum constant in enum class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.ScanUiState.html" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ScanManager.html#pauseScan()" class="member-name-link">pauseScan()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
+<dd>
+<div class="block">Tạm dừng phiên quét đang chạy ở bước Worker (không dừng tiến trình đang bay dở, giữ nguyên trạng thái để chỉnh Threads/Delay).</div>
+</dd>
+<dt><a href="ptassistant/model/EndpointTarget.HealthState.html#PENDING" class="member-name-link">PENDING</a> - Enum constant in enum class ptassistant.model.<a href="ptassistant/model/EndpointTarget.HealthState.html" title="enum class in ptassistant.model">EndpointTarget.HealthState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#%3Cinit%3E(int,java.lang.String,java.lang.String,int,burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.responses.HttpResponse,boolean)" class="member-name-link">ProbeResponse(int, String, String, int, HttpRequest, HttpResponse, boolean)</a> - Constructor for record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>ProbeResponse</code> record class.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#probeValue()" class="member-name-link">probeValue()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>probeValue</code> record component.</div>
 </dd>
 <dt><a href="ptassistant/package-summary.html">ptassistant</a> - package ptassistant</dt>
 <dd>
@@ -378,6 +1097,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Tầng Động cơ Kiểm thử Đa luồng &amp; Phân tích Phản hồi 2 Lớp.</div>
 </dd>
+<dt><a href="ptassistant/integration/package-summary.html">ptassistant.integration</a> - package ptassistant.integration</dt>
+<dd>
+<div class="block">Optional integration bridge for syncing scan runs, live progress, clusters,
+ and operational alerts to the companion PT Assistant DevSecOps Dashboard.</div>
+</dd>
 <dt><a href="ptassistant/model/package-summary.html">ptassistant.model</a> - package ptassistant.model</dt>
 <dd>
 <div class="block">Tầng Mô hình Dữ liệu In-Memory an toàn đa luồng.</div>
@@ -386,13 +1110,53 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Tầng Giao diện Người dùng Swing 3 Tầng tích hợp trong Burp Suite.</div>
 </dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#pushEvents(java.lang.String,java.lang.String,int,java.lang.String)" class="member-name-link">pushEvents(String, String, int, String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html#%3Cinit%3E(boolean,int,java.lang.String,java.lang.String)" class="member-name-link">PushResult(boolean, int, String, String)</a> - Constructor for record class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" title="class in ptassistant.integration">DashboardClient.PushResult</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>PushResult</code> record class.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#pushRun(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">pushRun(String, String, String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#pushStandaloneAlert(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">pushStandaloneAlert(String, String, String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:R">R</h2>
 <dl class="index">
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#rateLimitPauseThreshold()" class="member-name-link">rateLimitPauseThreshold()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>rateLimitPauseThreshold</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#rawRequest()" class="member-name-link">rawRequest()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>rawRequest</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#rawResponse()" class="member-name-link">rawResponse()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>rawResponse</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/model/EndpointTarget.HealthState.html#READY" class="member-name-link">READY</a> - Enum constant in enum class ptassistant.model.<a href="ptassistant/model/EndpointTarget.HealthState.html" title="enum class in ptassistant.model">EndpointTarget.HealthState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ScanManager.html#refreshAuthAndContinue(int,int)" class="member-name-link">refreshAuthAndContinue(int, int)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
+<dd>
+<div class="block">Làm mới Cookie/Authorization từ Proxy History (trên luồng nền) cho các Host hết hạn phiên (hoặc toàn bộ Host đang quét),
+ áp dụng vào hostAuthOverrides và tự động tiếp tục phiên quét nếu tìm thấy Auth hợp lệ mới.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#reloadIfFileChanged()" class="member-name-link">reloadIfFileChanged()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>
+<div class="block">Kiểm tra nếu tệp cấu hình trên đĩa đã được cập nhật (ví dụ từ nút "Mở / Kết nối Burp" trên Dashboard)
+ và nạp lại ngay vào bộ nhớ.</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#requestCount()" class="member-name-link">requestCount()</a> - Method in record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>requestCount</code> record component.</div>
+</dd>
 <dt><a href="ptassistant/engine/RequestMutator.html" class="type-name-link" title="class in ptassistant.engine">RequestMutator</a> - Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
 <dd>
 <div class="block">Bộ biến đổi tham số HTTP Request bất biến (immutable).</div>
 </dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#resetBlacklistToDefault()" class="member-name-link">resetBlacklistToDefault()</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/TestInputManager.html#resetToDefault()" class="member-name-link">resetToDefault()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/TestInputManager.html" title="class in ptassistant.engine">TestInputManager</a></dt>
 <dd>
 <div class="block">Khôi phục về danh sách 5 chuỗi kiểm tra định dạng an toàn mặc định.</div>
@@ -400,30 +1164,66 @@ loadScripts(document, 'script');</script>
 <dt><a href="ptassistant/engine/ResponseAnalyzer.html" class="type-name-link" title="class in ptassistant.engine">ResponseAnalyzer</a> - Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
 <dd>
 <div class="block">Bộ phân tích đối chiếu sơ bộ (Preliminary Differential Analyzer) khoanh vùng các phản hồi
- có dấu hiệu bất thường để Tester tự xác minh (PBI-010).</div>
+ có dấu hiệu bất thường để Tester tự xác minh (PBI-010 / PBI-011).</div>
 </dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html#responseBody()" class="member-name-link">responseBody()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" title="class in ptassistant.integration">DashboardClient.PushResult</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>responseBody</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/model/ResultCluster.html" class="type-name-link" title="class in ptassistant.model">ResultCluster</a> - Class in <a href="ptassistant/model/package-summary.html">ptassistant.model</a></dt>
+<dd>
+<div class="block">Đại diện cho 1 Cụm kết quả kiểm thử có chung ClusterKey sau khi tiền xử lý xóa chuỗi phản xạ.</div>
+</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#%3Cinit%3E(ptassistant.model.ScanResultItem)" class="member-name-link">ResultCluster(ScanResultItem)</a> - Constructor for class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html" class="type-name-link" title="class in ptassistant.ui">ResultsTableModel</a> - Class in <a href="ptassistant/ui/package-summary.html">ptassistant.ui</a></dt>
 <dd>
 <div class="block">Mô hình bảng dữ liệu cho "2.</div>
 </dd>
 <dt><a href="ptassistant/ui/ResultsTableModel.html#%3Cinit%3E()" class="member-name-link">ResultsTableModel()</a> - Constructor for class ptassistant.ui.<a href="ptassistant/ui/ResultsTableModel.html" title="class in ptassistant.ui">ResultsTableModel</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#resume(int,int)" class="member-name-link">resume(int, int)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ScanManager.html#resumeScan(int,int)" class="member-name-link">resumeScan(int, int)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
+<dd>
+<div class="block">Tiếp tục phiên quét đang PAUSED với cấu hình Threads và Delay (ms) mới nhất.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.MinerState.html#RUNNING" class="member-name-link">RUNNING</a> - Enum constant in enum class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.MinerState.html" title="enum class in ptassistant.engine">HiddenParamMiner.MinerState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.ScanUiState.html#RUNNING" class="member-name-link">RUNNING</a> - Enum constant in enum class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.ScanUiState.html" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:S">S</h2>
 <dl class="index">
+<dt><a href="ptassistant/integration/DashboardConfig.html#save()" class="member-name-link">save()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/ScanManager.html" class="type-name-link" title="class in ptassistant.engine">ScanManager</a> - Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
 <dd>
-<div class="block">Bộ điều phối quét đa luồng (Coordinator + FixedThreadPool PT-Worker-1..N).</div>
+<div class="block">Bộ điều phối quét đa luồng đa Host (Coordinator + Baseline Pool + Worker Pool xen kẽ).</div>
 </dd>
 <dt><a href="ptassistant/engine/ScanManager.html#%3Cinit%3E(burp.api.montoya.MontoyaApi,ptassistant.engine.BaselineEngine,ptassistant.engine.TestInputManager,ptassistant.ui.MainTabPanel)" class="member-name-link">ScanManager(MontoyaApi, BaselineEngine, TestInputManager, MainTabPanel)</a> - Constructor for class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html" class="type-name-link" title="class in ptassistant.model">ScanResultItem</a> - Class in <a href="ptassistant/model/package-summary.html">ptassistant.model</a></dt>
 <dd>
 <div class="block">Lưu trữ kết quả chi tiết của một lượt gửi kiểm thử trên một tham số cụ thể,
- phục vụ hiển thị thời gian thực trên bảng Scan Results, Evidence Inspector và phân tích ở Task 6.3.</div>
+ phục vụ gom cụm Cluster, hiển thị bảng Scan Results, Evidence Inspector và phân tích 4 Tier.</div>
 </dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#%3Cinit%3E(java.lang.String,ptassistant.model.EndpointTarget,ptassistant.model.TargetParameter,java.lang.String,burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.responses.HttpResponse,long)" class="member-name-link">ScanResultItem(String, EndpointTarget, TargetParameter, String, HttpRequest, HttpResponse, long)</a> - Constructor for class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#scrubParamAndValue(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">scrubParamAndValue(String, String, String)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>
+<div class="block">Chuẩn hóa phản xạ an toàn mặc định (không tự ý xóa tên tham số độc lập trên toàn HTML).</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#scrubParamAndValue(java.lang.String,java.lang.String,java.lang.String,boolean,boolean,java.lang.String)" class="member-name-link">scrubParamAndValue(String, String, String, boolean, boolean, String)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>
+<div class="block">Chuẩn hóa phản xạ trên bản sao body dựa theo dấu hiệu phản chiếu thực tế của Dummy Baseline,
+ đảm bảo không bao giờ làm biến dạng từ ngữ/thẻ HTML tĩnh trùng tên tham số (Email, Name, Upload, table...).</div>
+</dd>
+<dt><a href="ptassistant/engine/ResponseAnalyzer.html#scrubReflectedInput(java.lang.String,java.lang.String)" class="member-name-link">scrubReflectedInput(String, String)</a> - Static method in class ptassistant.engine.<a href="ptassistant/engine/ResponseAnalyzer.html" title="class in ptassistant.engine">ResponseAnalyzer</a></dt>
+<dd>
+<div class="block">Tiền xử lý xóa chuỗi phản xạ trên bản sao bodyText để chuẩn hóa thông báo lỗi giống nhau
+ (chỉ khác chuỗi payload bị echo lại) về cùng một hình dạng cấu trúc khi băm ClusterKey.</div>
+</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html" class="type-name-link" title="class in ptassistant.ui">SelectableInputTableModel</a> - Class in <a href="ptassistant/ui/package-summary.html">ptassistant.ui</a></dt>
 <dd>
 <div class="block">Mô hình bảng dữ liệu cho phép người dùng tick chọn trực tiếp (Checkbox) từng tham số
@@ -435,32 +1235,96 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Đánh dấu chọn hoặc bỏ chọn toàn bộ các dòng trên bảng.</div>
 </dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeTransport.html#send(burp.api.montoya.http.message.requests.HttpRequest,long)" class="member-name-link">send(HttpRequest, long)</a> - Method in interface ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeTransport.html" title="interface in ptassistant.engine">HiddenParamMiner.ProbeTransport</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#serializeHttpRequest(burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">serializeHttpRequest(HttpRequest)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#serializeHttpResponse(burp.api.montoya.http.message.responses.HttpResponse)" class="member-name-link">serializeHttpResponse(HttpResponse)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#setAllowedHosts(java.lang.String)" class="member-name-link">setAllowedHosts(String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#setApiKey(java.lang.String)" class="member-name-link">setApiKey(String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#setBaseline(ptassistant.model.BaselineProfile)" class="member-name-link">setBaseline(BaselineProfile)</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.html#setBaseStatusText(java.lang.String)" class="member-name-link">setBaseStatusText(String)</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#setBlacklistedDomains(java.util.Collection)" class="member-name-link">setBlacklistedDomains(Collection&lt;String&gt;)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#setBuildVersion(java.lang.String)" class="member-name-link">setBuildVersion(String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#setCaptureBaselinesListener(java.awt.event.ActionListener)" class="member-name-link">setCaptureBaselinesListener(ActionListener)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ScanResultItem.html#setClusterKey(java.lang.String)" class="member-name-link">setClusterKey(String)</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#setCollectHostInputsListener(java.awt.event.ActionListener)" class="member-name-link">setCollectHostInputsListener(ActionListener)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#setDashboardUrl(java.lang.String)" class="member-name-link">setDashboardUrl(String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#setEditable(boolean)" class="member-name-link">setEditable(boolean)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
 <dd>
 <div class="block">Khóa hoặc mở quyền sửa cột Checkbox "Inject?" (khóa khi đang chạy quét).</div>
 </dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#setEnvironment(java.lang.String)" class="member-name-link">setEnvironment(String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#setErrorBaseline(ptassistant.model.TargetParameter,ptassistant.model.BaselineProfile)" class="member-name-link">setErrorBaseline(TargetParameter, BaselineProfile)</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#setFilterChangedListener(java.awt.event.ActionListener)" class="member-name-link">setFilterChangedListener(ActionListener)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#setFilterNoiseDomains(boolean)" class="member-name-link">setFilterNoiseDomains(boolean)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#setFilterNoiseMethods(boolean)" class="member-name-link">setFilterNoiseMethods(boolean)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#setFilterTrackingParams(boolean)" class="member-name-link">setFilterTrackingParams(boolean)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#setFlag(java.lang.String)" class="member-name-link">setFlag(String)</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/HiddenParamPanel.html#setHandoffHandler(java.util.function.Consumer)" class="member-name-link">setHandoffHandler(Consumer&lt;List&lt;HiddenParamResult&gt;&gt;)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/HiddenParamPanel.html" title="class in ptassistant.ui">HiddenParamPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/EndpointTarget.html#setHealthState(ptassistant.model.EndpointTarget.HealthState)" class="member-name-link">setHealthState(EndpointTarget.HealthState)</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#setHiddenParamsCountSupplier(java.util.function.IntSupplier)" class="member-name-link">setHiddenParamsCountSupplier(IntSupplier)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#setIncludeLowTier(boolean)" class="member-name-link">setIncludeLowTier(boolean)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#setInScopeOnly(boolean)" class="member-name-link">setInScopeOnly(boolean)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/ScanManager.html#setLiveDashboardBridge(ptassistant.integration.LiveDashboardBridge)" class="member-name-link">setLiveDashboardBridge(LiveDashboardBridge)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#setLiveSyncEnabled(boolean)" class="member-name-link">setLiveSyncEnabled(boolean)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/HiddenParamPanel.html#setLogConsumer(java.util.function.Consumer)" class="member-name-link">setLogConsumer(Consumer&lt;String&gt;)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/HiddenParamPanel.html" title="class in ptassistant.ui">HiddenParamPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/HiddenParamPanel.html#setOperationalAlertConsumer(java.util.function.Consumer)" class="member-name-link">setOperationalAlertConsumer(Consumer&lt;DashboardPayloadBuilder.OperationalAlert&gt;)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/HiddenParamPanel.html" title="class in ptassistant.ui">HiddenParamPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#setPauseContinueListener(java.awt.event.ActionListener)" class="member-name-link">setPauseContinueListener(ActionListener)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#setProgressStatus(int,int,java.lang.String)" class="member-name-link">setProgressStatus(int, int, String)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
-<div class="block">Cập nhật nhãn trạng thái tùy chỉnh trên thanh JProgressBar (ví dụ: Capturing Baseline / Completed / Stopped).</div>
+<div class="block">Cập nhật nhãn trạng thái tùy chỉnh trên thanh JProgressBar (ví dụ: Capturing Baselines / Completed / Stopped).</div>
 </dd>
+<dt><a href="ptassistant/integration/DashboardConfig.html#setProjectSlug(java.lang.String)" class="member-name-link">setProjectSlug(String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" title="class in ptassistant.integration">DashboardConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#setReason(java.lang.String)" class="member-name-link">setReason(String)</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#setRefreshAuthListener(java.awt.event.ActionListener)" class="member-name-link">setRefreshAuthListener(ActionListener)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#setRefreshHostsListener(java.awt.event.ActionListener)" class="member-name-link">setRefreshHostsListener(ActionListener)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ResultCluster.html#setRowIndex(int)" class="member-name-link">setRowIndex(int)</a> - Method in class ptassistant.model.<a href="ptassistant/model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/ScanResultItem.html#setRowIndex(int)" class="member-name-link">setRowIndex(int)</a> - Method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#setRunningState(boolean)" class="member-name-link">setRunningState(boolean)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
-<div class="block">Khóa/mở các điều khiển và bảng chọn tham số khi bắt đầu hoặc kết thúc phiên quét.</div>
+<div class="block">Tương thích ngược: chuyển tiếp sang setScanState(RUNNING / IDLE).</div>
 </dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#setScanState(ptassistant.ui.MainTabPanel.ScanUiState)" class="member-name-link">setScanState(MainTabPanel.ScanUiState)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Khóa/mở các điều khiển và bảng chọn tương ứng 3 trạng thái IDLE / RUNNING / PAUSED.</div>
+</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.html#setSelected(boolean)" class="member-name-link">setSelected(boolean)</a> - Method in class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#setSelectionChangeListener(java.lang.Runnable)" class="member-name-link">setSelectionChangeListener(Runnable)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#setStartScanListener(java.awt.event.ActionListener)" class="member-name-link">setStartScanListener(ActionListener)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
@@ -472,19 +1336,71 @@ loadScripts(document, 'script');</script>
 <div class="block">Nạp danh sách EndpointTarget vào bảng: tách từng TargetParameter thành 1 dòng với selected = true mặc định,
  đồng thời thống kê số lượng endpoint có 0 tham số hiển thị.</div>
 </dd>
+<dt><a href="ptassistant/collector/HistoryCollector.FilterConfig.html#setTrackingParams(java.util.Collection)" class="member-name-link">setTrackingParams(Collection&lt;String&gt;)</a> - Method in class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/ui/SelectableInputTableModel.html#setValueAt(java.lang.Object,int,int)" class="member-name-link">setValueAt(Object, int, int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/SelectableInputTableModel.html" title="class in ptassistant.ui">SelectableInputTableModel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#severity()" class="member-name-link">severity()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>severity</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#showOperationalAlert(java.lang.String,java.lang.String)" class="member-name-link">showOperationalAlert(String, String)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dd>
+<div class="block">Hiển thị thanh cảnh báo vận hành gọn 1 dòng ngay dưới thanh NORTH (không bật JOptionPane chặn luồng).</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#shutdown()" class="member-name-link">shutdown()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/ScanManager.html#shutdown()" class="member-name-link">shutdown()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
 <dd>
 <div class="block">Giải phóng toàn bộ luồng ngầm an toàn khi người dùng gỡ hoặc reload Extension trong Burp Suite.</div>
 </dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#shutdown()" class="member-name-link">shutdown()</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#source()" class="member-name-link">source()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>source</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#sourceLabel()" class="member-name-link">sourceLabel()</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>sourceLabel</code> record component.</div>
+</dd>
 <dt><a href="ptassistant/engine/ScanManager.html#startBatchScan(java.util.List,java.lang.String)" class="member-name-link">startBatchScan(List&lt;EndpointTarget&gt;, String)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
 <dd>
 <div class="block">Khởi chạy một phiên quét mới trên luồng Coordinator-Thread.</div>
 </dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#startDiscovery(ptassistant.engine.HiddenParamMiner.DiscoveryConfig,ptassistant.engine.HiddenParamMiner.DiscoveryListener)" class="member-name-link">startDiscovery(HiddenParamMiner.DiscoveryConfig, HiddenParamMiner.DiscoveryListener)</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>
+<div class="block">Khởi chạy phiên phát hiện tham số ẩn bất đồng bộ trên luồng Coordinator riêng.</div>
+</dd>
+<dt><a href="ptassistant/integration/LiveDashboardBridge.html#startLiveRun(java.lang.String,java.util.Collection,java.util.Collection,int)" class="member-name-link">startLiveRun(String, Collection&lt;String&gt;, Collection&lt;String&gt;, int)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#startRun(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">startRun(String, String, String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#statusCode()" class="member-name-link">statusCode()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>statusCode</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html#statusCode()" class="member-name-link">statusCode()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" title="class in ptassistant.integration">DashboardClient.PushResult</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>statusCode</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#statusCode()" class="member-name-link">statusCode()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>statusCode</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.html#stop()" class="member-name-link">stop()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" title="class in ptassistant.engine">HiddenParamMiner</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#stopEndpointOnFirstLikely()" class="member-name-link">stopEndpointOnFirstLikely()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>stopEndpointOnFirstLikely</code> record component.</div>
+</dd>
 <dt><a href="ptassistant/engine/ScanManager.html#stopScan()" class="member-name-link">stopScan()</a> - Method in class ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" title="class in ptassistant.engine">ScanManager</a></dt>
 <dd>
 <div class="block">Dừng phiên quét hiện tại theo yêu cầu từ nút Stop trên giao diện.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html#success()" class="member-name-link">success()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" title="class in ptassistant.integration">DashboardClient.PushResult</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>success</code> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:T">T</h2>
@@ -495,12 +1411,70 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ptassistant/model/TargetParameter.html#%3Cinit%3E(java.lang.String,java.lang.String,burp.api.montoya.http.message.params.HttpParameterType)" class="member-name-link">TargetParameter(String, String, HttpParameterType)</a> - Constructor for class ptassistant.model.<a href="ptassistant/model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardClient.html#testHealth(java.lang.String)" class="member-name-link">testHealth(String)</a> - Method in class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" title="class in ptassistant.integration">DashboardClient</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="ptassistant/engine/TestInputManager.html" class="type-name-link" title="class in ptassistant.engine">TestInputManager</a> - Class in <a href="ptassistant/engine/package-summary.html">ptassistant.engine</a></dt>
 <dd>
 <div class="block">Quản lý danh sách chuỗi đầu vào kiểm thử (nạp từ danh sách mẫu tích hợp sẵn hoặc từ file .txt bên ngoài).</div>
 </dd>
 <dt><a href="ptassistant/engine/TestInputManager.html#%3Cinit%3E()" class="member-name-link">TestInputManager()</a> - Constructor for class ptassistant.engine.<a href="ptassistant/engine/TestInputManager.html" title="class in ptassistant.engine">TestInputManager</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#testPostBody()" class="member-name-link">testPostBody()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>testPostBody</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#testUrlQuery()" class="member-name-link">testUrlQuery()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>testUrlQuery</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#threads()" class="member-name-link">threads()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>threads</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/model/ScanResultItem.html#TIER_CONFIRMED" class="member-name-link">TIER_CONFIRMED</a> - Static variable in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ScanResultItem.html#TIER_LOW" class="member-name-link">TIER_LOW</a> - Static variable in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ScanResultItem.html#TIER_NORMAL" class="member-name-link">TIER_NORMAL</a> - Static variable in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ScanResultItem.html#TIER_NOTABLE" class="member-name-link">TIER_NOTABLE</a> - Static variable in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/model/ScanResultItem.html#tierRank(java.lang.String)" class="member-name-link">tierRank(String)</a> - Static method in class ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></dt>
+<dd>
+<div class="block">Trả về độ ưu tiên số học của Tier (CONFIRMED &gt; NOTABLE &gt; LOW &gt; NORMAL).</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#timedOut()" class="member-name-link">timedOut()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>timedOut</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#timeoutMs()" class="member-name-link">timeoutMs()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>timeoutMs</code> record component.</div>
+</dd>
+<dt><a href="ptassistant/collector/HistoryCollector.HostEntry.html#toString()" class="member-name-link">toString()</a> - Method in record class ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html#toString()" class="member-name-link">toString()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html#toString()" class="member-name-link">toString()</a> - Method in record class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardClient.PushResult.html#toString()" class="member-name-link">toString()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" title="class in ptassistant.integration">DashboardClient.PushResult</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html#toString()" class="member-name-link">toString()</a> - Method in record class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="ptassistant/model/AuthHeaders.html#toString()" class="member-name-link">toString()</a> - Method in record class ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
 <dt><a href="ptassistant/model/BaselineProfile.html#toString()" class="member-name-link">toString()</a> - Method in class ptassistant.model.<a href="ptassistant/model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ptassistant/model/EndpointTarget.html#toString()" class="member-name-link">toString()</a> - Method in class ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></dt>
@@ -511,19 +1485,64 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Trả về chuỗi tóm tắt đầy đủ các chỉ số của Baseline trên 1 dòng.</div>
 </dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#TRUNCATED_SUFFIX" class="member-name-link">TRUNCATED_SUFFIX</a> - Static variable in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/integration/DashboardPayloadBuilder.html#truncateEvidence(java.lang.String)" class="member-name-link">truncateEvidence(String)</a> - Static method in class ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" title="class in ptassistant.integration">DashboardPayloadBuilder</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:U">U</h2>
 <dl class="index">
-<dt><a href="ptassistant/ui/MainTabPanel.html#updateHostList(java.util.List,java.lang.String)" class="member-name-link">updateHostList(List&lt;String&gt;, String)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
+<dt><a href="ptassistant/model/EndpointTarget.HealthState.html#UNREACHABLE" class="member-name-link">UNREACHABLE</a> - Enum constant in enum class ptassistant.model.<a href="ptassistant/model/EndpointTarget.HealthState.html" title="enum class in ptassistant.model">EndpointTarget.HealthState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.html#updateHostEntries(java.util.List,java.util.Set)" class="member-name-link">updateHostEntries(List&lt;HistoryCollector.HostEntry&gt;, Set&lt;String&gt;)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
-<div class="block">Cập nhật danh sách Host trên JComboBox, ưu tiên chọn preferredHost (nếu có) hoặc giữ lựa chọn cũ / chọn Host mới nhất.</div>
+<div class="block">Cập nhật bảng "1A.</div>
 </dd>
 <dt><a href="ptassistant/ui/MainTabPanel.html#updateProgress(int,int,int)" class="member-name-link">updateProgress(int, int, int)</a> - Method in class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" title="class in ptassistant.ui">MainTabPanel</a></dt>
 <dd>
 <div class="block">Cập nhật thanh tiến độ JProgressBar kèm phần trăm và số luồng đang hoạt động.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a></main>
+<h2 class="title" id="I:V">V</h2>
+<dl class="index">
+<dt><a href="ptassistant/engine/HiddenParamMiner.MinerState.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.MinerState.html" title="enum class in ptassistant.engine">HiddenParamMiner.MinerState</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
+<dt><a href="ptassistant/model/EndpointTarget.HealthState.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class ptassistant.model.<a href="ptassistant/model/EndpointTarget.HealthState.html" title="enum class in ptassistant.model">EndpointTarget.HealthState</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.Confidence.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.Confidence.html" title="enum class in ptassistant.model">HiddenParamResult.Confidence</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.ScanUiState.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.ScanUiState.html" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
+<dt><a href="ptassistant/engine/HiddenParamMiner.MinerState.html#values()" class="member-name-link">values()</a> - Static method in enum class ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.MinerState.html" title="enum class in ptassistant.engine">HiddenParamMiner.MinerState</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="ptassistant/model/EndpointTarget.HealthState.html#values()" class="member-name-link">values()</a> - Static method in enum class ptassistant.model.<a href="ptassistant/model/EndpointTarget.HealthState.html" title="enum class in ptassistant.model">EndpointTarget.HealthState</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="ptassistant/model/HiddenParamResult.Confidence.html#values()" class="member-name-link">values()</a> - Static method in enum class ptassistant.model.<a href="ptassistant/model/HiddenParamResult.Confidence.html" title="enum class in ptassistant.model">HiddenParamResult.Confidence</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="ptassistant/ui/MainTabPanel.ScanUiState.html#values()" class="member-name-link">values()</a> - Static method in enum class ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.ScanUiState.html" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+</dl>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a></main>
 </div>
 </div>
 </body>

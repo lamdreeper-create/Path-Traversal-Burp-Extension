@@ -92,7 +92,8 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">RequestMutator</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Bộ biến đổi tham số HTTP Request bất biến (immutable).
- Tạo ra HttpRequest mới với giá trị tham số được cập nhật và đã gỡ bỏ các header gây cache 304.</div>
+ Tạo ra HttpRequest mới với giá trị tham số được cập nhật (hoặc gắn mới nếu tham số chưa tồn tại),
+ áp dụng Auth override nếu có và đã gỡ bỏ các header gây cache 304.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -108,12 +109,43 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static burp.api.montoya.http.message.requests.HttpRequest</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mutateParameter(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,java.lang.String)" class="member-name-link">mutateParameter</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#applyAuthOverride(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.AuthHeaders)" class="member-name-link">applyAuthOverride</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;request,
+ <a href="../model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a>&nbsp;authOverride)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Áp dụng đè Cookie và/hoặc Authorization mới (nếu khác rỗng) lên bản sao HttpRequest.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static burp.api.montoya.http.message.requests.HttpRequest</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#attachParametersBatch(burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.params.HttpParameterType,java.util.Map)" class="member-name-link">attachParametersBatch</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+ burp.api.montoya.http.message.params.HttpParameterType&nbsp;type,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;params)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Phiên bản mặc định gắn hàng loạt tham số không ghi đè AuthHeaders.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static burp.api.montoya.http.message.requests.HttpRequest</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#attachParametersBatch(burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.params.HttpParameterType,java.util.Map,ptassistant.model.AuthHeaders)" class="member-name-link">attachParametersBatch</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+ burp.api.montoya.http.message.params.HttpParameterType&nbsp;type,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;params,
+ <a href="../model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a>&nbsp;authOverride)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Gắn cùng lúc nhiều tham số URL hoặc BODY theo đúng thứ tự duyệt của Map (khuyến nghị LinkedHashMap),
+ áp dụng AuthHeaders override nếu có, gỡ bỏ các header cache điều kiện 304 và tự bổ sung
+ Content-Type: application/x-www-form-urlencoded nếu loại là BODY và request gốc chưa có Content-Type.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static burp.api.montoya.http.message.requests.HttpRequest</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mutateParameter(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,java.lang.String)" class="member-name-link">mutateParameter</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
  <a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&nbsp;param,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;newValue)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Phiên bản mặc định không ghi đè AuthHeaders.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static burp.api.montoya.http.message.requests.HttpRequest</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mutateParameter(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,java.lang.String,ptassistant.model.AuthHeaders)" class="member-name-link">mutateParameter</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+ <a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&nbsp;param,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;newValue,
+ <a href="../model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a>&nbsp;authOverride)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Thay thế giá trị của tham số mục tiêu (URL hoặc BODY) bằng giá trị kiểm thử mới,
- đồng thời gỡ bỏ If-Modified-Since và If-None-Match để tránh 304 Not Modified.</div>
+<div class="block">Thay thế (hoặc gắn mới nếu chưa tồn tại) giá trị của tham số mục tiêu (URL hoặc BODY) bằng giá trị kiểm thử mới,
+ áp dụng AuthHeaders override nếu có, đồng thời gỡ bỏ If-Modified-Since và If-None-Match để tránh 304 Not Modified.</div>
 </div>
 </div>
 </div>
@@ -133,21 +165,52 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="applyAuthOverride(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.AuthHeaders)">
+<h3>applyAuthOverride</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">burp.api.montoya.http.message.requests.HttpRequest</span>&nbsp;<span class="element-name">applyAuthOverride</span><wbr><span class="parameters">(burp.api.montoya.http.message.requests.HttpRequest&nbsp;request,
+ <a href="../model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a>&nbsp;authOverride)</span></div>
+<div class="block">Áp dụng đè Cookie và/hoặc Authorization mới (nếu khác rỗng) lên bản sao HttpRequest.</div>
+</section>
+</li>
+<li>
 <section class="detail" id="mutateParameter(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,java.lang.String)">
 <h3>mutateParameter</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">burp.api.montoya.http.message.requests.HttpRequest</span>&nbsp;<span class="element-name">mutateParameter</span><wbr><span class="parameters">(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
  <a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&nbsp;param,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;newValue)</span></div>
-<div class="block">Thay thế giá trị của tham số mục tiêu (URL hoặc BODY) bằng giá trị kiểm thử mới,
- đồng thời gỡ bỏ If-Modified-Since và If-None-Match để tránh 304 Not Modified.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>baseRequest</code> - Request gốc (được giữ nguyên bất biến)</dd>
-<dd><code>param</code> - Tham số cần thay đổi</dd>
-<dd><code>newValue</code> - Chuỗi giá trị kiểm thử mới</dd>
-<dt>Returns:</dt>
-<dd>HttpRequest mới đã cập nhật tham số</dd>
-</dl>
+<div class="block">Phiên bản mặc định không ghi đè AuthHeaders.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="mutateParameter(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,java.lang.String,ptassistant.model.AuthHeaders)">
+<h3>mutateParameter</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">burp.api.montoya.http.message.requests.HttpRequest</span>&nbsp;<span class="element-name">mutateParameter</span><wbr><span class="parameters">(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+ <a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&nbsp;param,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;newValue,
+ <a href="../model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a>&nbsp;authOverride)</span></div>
+<div class="block">Thay thế (hoặc gắn mới nếu chưa tồn tại) giá trị của tham số mục tiêu (URL hoặc BODY) bằng giá trị kiểm thử mới,
+ áp dụng AuthHeaders override nếu có, đồng thời gỡ bỏ If-Modified-Since và If-None-Match để tránh 304 Not Modified.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="attachParametersBatch(burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.params.HttpParameterType,java.util.Map)">
+<h3>attachParametersBatch</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">burp.api.montoya.http.message.requests.HttpRequest</span>&nbsp;<span class="element-name">attachParametersBatch</span><wbr><span class="parameters">(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+ burp.api.montoya.http.message.params.HttpParameterType&nbsp;type,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;params)</span></div>
+<div class="block">Phiên bản mặc định gắn hàng loạt tham số không ghi đè AuthHeaders.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="attachParametersBatch(burp.api.montoya.http.message.requests.HttpRequest,burp.api.montoya.http.message.params.HttpParameterType,java.util.Map,ptassistant.model.AuthHeaders)">
+<h3>attachParametersBatch</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">burp.api.montoya.http.message.requests.HttpRequest</span>&nbsp;<span class="element-name">attachParametersBatch</span><wbr><span class="parameters">(burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+ burp.api.montoya.http.message.params.HttpParameterType&nbsp;type,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;params,
+ <a href="../model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a>&nbsp;authOverride)</span></div>
+<div class="block">Gắn cùng lúc nhiều tham số URL hoặc BODY theo đúng thứ tự duyệt của Map (khuyến nghị LinkedHashMap),
+ áp dụng AuthHeaders override nếu có, gỡ bỏ các header cache điều kiện 304 và tự bổ sung
+ Content-Type: application/x-www-form-urlencoded nếu loại là BODY và request gốc chưa có Content-Type.</div>
 </section>
 </li>
 </ul>

@@ -94,8 +94,13 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Tầng Động cơ Kiểm thử Đa luồng &amp; Phân tích Phản hồi 2 Lớp.</div>
 </div>
-<div class="col-first odd-row-color"><a href="../ui/package-summary.html">ptassistant.ui</a></div>
+<div class="col-first odd-row-color"><a href="../integration/package-summary.html">ptassistant.integration</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Optional integration bridge for syncing scan runs, live progress, clusters,
+ and operational alerts to the companion PT Assistant DevSecOps Dashboard.</div>
+</div>
+<div class="col-first even-row-color"><a href="../ui/package-summary.html">ptassistant.ui</a></div>
+<div class="col-last even-row-color">
 <div class="block">Tầng Giao diện Người dùng Swing 3 Tầng tích hợp trong Burp Suite.</div>
 </div>
 </div>
@@ -103,27 +108,48 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="caption"><span>Classes</span></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab3" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab3', 2)" class="table-tab">Enum Classes</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
+<div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab4"><a href="AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="block">Lưu trữ thông tin xác thực mới nhất (Cookie / Authorization) trích xuất từ Proxy History
+ để áp dụng đè cho từng Host sau khi phiên đăng nhập cũ bị hết hạn.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Lưu trữ hồ sơ tham chiếu (Fresh Baseline) gồm các chỉ số đặc trưng và đối tượng HttpResponse gốc.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Đại diện cho một Endpoint mục tiêu cần kiểm thử Path Traversal,
- bao gồm Request gốc, danh sách tham số bóc tách được, hồ sơ Valid Baseline và Error Baseline theo từng tham số.</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Lưu trữ kết quả chi tiết của một lượt gửi kiểm thử trên một tham số cụ thể,
- phục vụ hiển thị thời gian thực trên bảng Scan Results, Evidence Inspector và phân tích ở Task 6.3.</div>
+<div class="block">Đại diện cho một Endpoint mục tiêu cần kiểm thử Path Traversal,
+ bao gồm Host, Request gốc, danh sách tham số bóc tách được, hồ sơ Valid Baseline và Error Baseline theo từng tham số.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="TargetParameter.html" title="class in ptassistant.model">TargetParameter</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="EndpointTarget.HealthState.html" title="enum class in ptassistant.model">EndpointTarget.HealthState</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">&nbsp;</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Kết quả phát hiện và sàng lọc 1 tham số ẩn (PBI-004 / PBI-005),
+ lưu đầy đủ bằng chứng HTTP (Probe Request, Candidate Response, Dummy Baseline Response)
+ để Tester đối chiếu và chọn chuyển sang bảng 1B.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="HiddenParamResult.Confidence.html" title="enum class in ptassistant.model">HiddenParamResult.Confidence</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">&nbsp;</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Đại diện cho 1 Cụm kết quả kiểm thử có chung ClusterKey sau khi tiền xử lý xóa chuỗi phản xạ.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Lưu trữ kết quả chi tiết của một lượt gửi kiểm thử trên một tham số cụ thể,
+ phục vụ gom cụm Cluster, hiển thị bảng Scan Results, Evidence Inspector và phân tích 4 Tier.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="TargetParameter.html" title="class in ptassistant.model">TargetParameter</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Đại diện cho một tham số mục tiêu trong HTTP Request (chỉ hỗ trợ URL hoặc BODY).</div>
+</div>
 </div>
 </div>
 </div>

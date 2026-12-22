@@ -54,6 +54,7 @@ loadScripts(document, 'script');</script>
 <li><a href="ptassistant/package-tree.html">ptassistant</a>, </li>
 <li><a href="ptassistant/collector/package-tree.html">ptassistant.collector</a>, </li>
 <li><a href="ptassistant/engine/package-tree.html">ptassistant.engine</a>, </li>
+<li><a href="ptassistant/integration/package-tree.html">ptassistant.integration</a>, </li>
 <li><a href="ptassistant/model/package-tree.html">ptassistant.model</a>, </li>
 <li><a href="ptassistant/ui/package-tree.html">ptassistant.ui</a></li>
 </ul>
@@ -78,6 +79,7 @@ loadScripts(document, 'script');</script>
 <ul>
 <li class="circle">javax.swing.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JPanel.html" class="type-name-link external-link" title="class or interface in javax.swing">JPanel</a> (implements javax.accessibility.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/accessibility/Accessible.html" title="class or interface in javax.accessibility" class="external-link">Accessible</a>)
 <ul>
+<li class="circle">ptassistant.ui.<a href="ptassistant/ui/HiddenParamPanel.html" class="type-name-link" title="class in ptassistant.ui">HiddenParamPanel</a></li>
 <li class="circle">ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.html" class="type-name-link" title="class in ptassistant.ui">MainTabPanel</a></li>
 </ul>
 </li>
@@ -88,16 +90,68 @@ loadScripts(document, 'script');</script>
 </ul>
 </li>
 <li class="circle">ptassistant.engine.<a href="ptassistant/engine/ContextInputBuilder.html" class="type-name-link" title="class in ptassistant.engine">ContextInputBuilder</a></li>
+<li class="circle">ptassistant.integration.<a href="ptassistant/integration/DashboardClient.html" class="type-name-link" title="class in ptassistant.integration">DashboardClient</a></li>
+<li class="circle">ptassistant.integration.<a href="ptassistant/integration/DashboardConfig.html" class="type-name-link" title="class in ptassistant.integration">DashboardConfig</a></li>
+<li class="circle">ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.html" class="type-name-link" title="class in ptassistant.integration">DashboardPayloadBuilder</a></li>
 <li class="circle">ptassistant.model.<a href="ptassistant/model/EndpointTarget.html" class="type-name-link" title="class in ptassistant.model">EndpointTarget</a></li>
 <li class="circle">ptassistant.<a href="ptassistant/Extension.html" class="type-name-link" title="class in ptassistant">Extension</a> (implements burp.api.montoya.BurpExtension)</li>
+<li class="circle">ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.html" class="type-name-link" title="class in ptassistant.engine">HiddenParamMiner</a></li>
+<li class="circle">ptassistant.model.<a href="ptassistant/model/HiddenParamResult.html" class="type-name-link" title="class in ptassistant.model">HiddenParamResult</a></li>
 <li class="circle">ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.html" class="type-name-link" title="class in ptassistant.collector">HistoryCollector</a></li>
+<li class="circle">ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.FilterConfig.html" class="type-name-link" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></li>
+<li class="circle">ptassistant.integration.<a href="ptassistant/integration/LiveDashboardBridge.html" class="type-name-link" title="class in ptassistant.integration">LiveDashboardBridge</a></li>
 <li class="circle">ptassistant.collector.<a href="ptassistant/collector/ParamExtractor.html" class="type-name-link" title="class in ptassistant.collector">ParamExtractor</a></li>
+<li class="circle">ptassistant.engine.<a href="ptassistant/engine/ParamWordlistManager.html" class="type-name-link" title="class in ptassistant.engine">ParamWordlistManager</a></li>
 <li class="circle">ptassistant.engine.<a href="ptassistant/engine/RequestMutator.html" class="type-name-link" title="class in ptassistant.engine">RequestMutator</a></li>
 <li class="circle">ptassistant.engine.<a href="ptassistant/engine/ResponseAnalyzer.html" class="type-name-link" title="class in ptassistant.engine">ResponseAnalyzer</a></li>
+<li class="circle">ptassistant.model.<a href="ptassistant/model/ResultCluster.html" class="type-name-link" title="class in ptassistant.model">ResultCluster</a></li>
 <li class="circle">ptassistant.engine.<a href="ptassistant/engine/ScanManager.html" class="type-name-link" title="class in ptassistant.engine">ScanManager</a></li>
 <li class="circle">ptassistant.model.<a href="ptassistant/model/ScanResultItem.html" class="type-name-link" title="class in ptassistant.model">ScanResultItem</a></li>
 <li class="circle">ptassistant.model.<a href="ptassistant/model/TargetParameter.html" class="type-name-link" title="class in ptassistant.model">TargetParameter</a></li>
 <li class="circle">ptassistant.engine.<a href="ptassistant/engine/TestInputManager.html" class="type-name-link" title="class in ptassistant.engine">TestInputManager</a></li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="hierarchy">
+<h2 title="Interface Hierarchy">Interface Hierarchy</h2>
+<ul>
+<li class="circle">ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryListener.html" class="type-name-link" title="interface in ptassistant.engine">HiddenParamMiner.DiscoveryListener</a></li>
+<li class="circle">ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeTransport.html" class="type-name-link" title="interface in ptassistant.engine">HiddenParamMiner.ProbeTransport</a></li>
+</ul>
+</section>
+<section class="hierarchy">
+<h2 title="Enum Class Hierarchy">Enum Class Hierarchy</h2>
+<ul>
+<li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" class="type-name-link external-link" title="class or interface in java.lang">Object</a>
+<ul>
+<li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Enum.html" class="type-name-link external-link" title="class or interface in java.lang">Enum</a>&lt;E&gt; (implements java.lang.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;T&gt;, java.lang.constant.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/constant/Constable.html" title="class or interface in java.lang.constant" class="external-link">Constable</a>, java.io.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a>)
+<ul>
+<li class="circle">ptassistant.model.<a href="ptassistant/model/EndpointTarget.HealthState.html" class="type-name-link" title="enum class in ptassistant.model">EndpointTarget.HealthState</a></li>
+<li class="circle">ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.MinerState.html" class="type-name-link" title="enum class in ptassistant.engine">HiddenParamMiner.MinerState</a></li>
+<li class="circle">ptassistant.model.<a href="ptassistant/model/HiddenParamResult.Confidence.html" class="type-name-link" title="enum class in ptassistant.model">HiddenParamResult.Confidence</a></li>
+<li class="circle">ptassistant.ui.<a href="ptassistant/ui/MainTabPanel.ScanUiState.html" class="type-name-link" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="hierarchy">
+<h2 title="Record Class Hierarchy">Record Class Hierarchy</h2>
+<ul>
+<li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" class="type-name-link external-link" title="class or interface in java.lang">Object</a>
+<ul>
+<li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html" class="type-name-link external-link" title="class or interface in java.lang">Record</a>
+<ul>
+<li class="circle">ptassistant.model.<a href="ptassistant/model/AuthHeaders.html" class="type-name-link" title="class in ptassistant.model">AuthHeaders</a></li>
+<li class="circle">ptassistant.integration.<a href="ptassistant/integration/DashboardClient.PushResult.html" class="type-name-link" title="class in ptassistant.integration">DashboardClient.PushResult</a></li>
+<li class="circle">ptassistant.integration.<a href="ptassistant/integration/DashboardPayloadBuilder.OperationalAlert.html" class="type-name-link" title="class in ptassistant.integration">DashboardPayloadBuilder.OperationalAlert</a></li>
+<li class="circle">ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.DiscoveryConfig.html" class="type-name-link" title="class in ptassistant.engine">HiddenParamMiner.DiscoveryConfig</a></li>
+<li class="circle">ptassistant.engine.<a href="ptassistant/engine/HiddenParamMiner.ProbeResponse.html" class="type-name-link" title="class in ptassistant.engine">HiddenParamMiner.ProbeResponse</a></li>
+<li class="circle">ptassistant.collector.<a href="ptassistant/collector/HistoryCollector.HostEntry.html" class="type-name-link" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

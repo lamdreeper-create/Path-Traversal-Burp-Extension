@@ -37,7 +37,7 @@ loadScripts(document, 'script');</script>
 <li>
 <p>Summary:</p>
 <ul>
-<li>Nested</li>
+<li><a href="#nested-class-summary">Nested</a></li>
 <li>Field</li>
 <li>Constr</li>
 <li><a href="#method-summary">Method</a></li>
@@ -57,7 +57,7 @@ loadScripts(document, 'script');</script>
 <div id="navbar-sub-list">
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
-<li>Nested&nbsp;|&nbsp;</li>
+<li><a href="#nested-class-summary">Nested</a>&nbsp;|&nbsp;</li>
 <li>Field&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
@@ -92,10 +92,33 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">HistoryCollector</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Bộ thu thập và lọc tự động các Host <span class="invalid-tag">invalid input: '&amp;'</span> Endpoint từ Burp Proxy HTTP History.
- Thực hiện lọc theo Host hoặc Target Scope, loại bỏ tài nguyên tĩnh và khử trùng lặp theo chữ ký Endpoint.</div>
+ Hỗ trợ phát hiện đa Host kèm lý do lọc nguồn nhiễu tường minh, lọc phương thức/tham số tracking,
+ loại bỏ tài nguyên tĩnh và khử trùng lặp theo chữ ký đa Host (host|method|cleanPath|sortedParams).</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="HistoryCollector.FilterConfig.html" class="type-name-link" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Cấu hình bộ lọc thu thập đa Host và tham số đầu vào (an toàn đa luồng).</div>
+</div>
+<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="HistoryCollector.HostEntry.html" class="type-name-link" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Bản ghi đại diện cho 1 Host phát hiện được trong Proxy History kèm thống kê và lý do lọc (nếu có).</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -113,24 +136,43 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Thu thập danh sách Endpoint duy nhất từ Proxy History có cùng Host với mục tiêu chỉ định.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#collectDistinctHosts(burp.api.montoya.MontoyaApi)" class="member-name-link">collectDistinctHosts</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#collectByHosts(burp.api.montoya.MontoyaApi,java.util.Collection,ptassistant.collector.HistoryCollector.FilterConfig)" class="member-name-link">collectByHosts</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;targetHosts,
+ <a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a>&nbsp;config)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Thu thập danh sách Endpoint duy nhất từ nhiều Host mục tiêu theo FilterConfig.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#collectDistinctHosts(burp.api.montoya.MontoyaApi)" class="member-name-link">collectDistinctHosts</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Lấy danh sách các Host duy nhất đã xuất hiện trong Proxy History theo thứ tự MỚI NHẤT ĐỨNG ĐẦU.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#collectInScope(burp.api.montoya.MontoyaApi)" class="member-name-link">collectInScope</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#collectInScope(burp.api.montoya.MontoyaApi)" class="member-name-link">collectInScope</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Thu thập danh sách Endpoint duy nhất từ Proxy History nằm trong Target Scope của Burp Suite.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#discoverHostEntries(burp.api.montoya.MontoyaApi,ptassistant.collector.HistoryCollector.FilterConfig)" class="member-name-link">discoverHostEntries</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api,
+ <a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a>&nbsp;config)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Phát hiện toàn bộ Host trong Proxy History theo thứ tự MỚI NHẤT ĐỨNG ĐẦU,
+ kèm số lượng request, trạng thái Burp Scope và lý do lọc nguồn nhiễu theo FilterConfig.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extractCleanPath(burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">extractCleanPath</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;req)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Tách đường dẫn URL trước dấu '?' (không bao gồm query string).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isStaticResource(java.lang.String)" class="member-name-link">isStaticResource</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cleanPath)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extractHost(burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">extractHost</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;req)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Trích xuất tên Host chuẩn hóa từ HttpRequest (trim + lowercase), fallback "unknown-host".</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isStaticResource(java.lang.String)" class="member-name-link">isStaticResource</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;cleanPath)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Kiểm tra đường dẫn sạch có kết thúc bằng đuôi tài nguyên tĩnh hay không.</div>
 </div>
 </div>
@@ -151,11 +193,35 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="extractHost(burp.api.montoya.http.message.requests.HttpRequest)">
+<h3>extractHost</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">extractHost</span><wbr><span class="parameters">(burp.api.montoya.http.message.requests.HttpRequest&nbsp;req)</span></div>
+<div class="block">Trích xuất tên Host chuẩn hóa từ HttpRequest (trim + lowercase), fallback "unknown-host".</div>
+</section>
+</li>
+<li>
+<section class="detail" id="discoverHostEntries(burp.api.montoya.MontoyaApi,ptassistant.collector.HistoryCollector.FilterConfig)">
+<h3>discoverHostEntries</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a>&gt;</span>&nbsp;<span class="element-name">discoverHostEntries</span><wbr><span class="parameters">(burp.api.montoya.MontoyaApi&nbsp;api,
+ <a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a>&nbsp;config)</span></div>
+<div class="block">Phát hiện toàn bộ Host trong Proxy History theo thứ tự MỚI NHẤT ĐỨNG ĐẦU,
+ kèm số lượng request, trạng thái Burp Scope và lý do lọc nguồn nhiễu theo FilterConfig.</div>
+</section>
+</li>
+<li>
 <section class="detail" id="collectDistinctHosts(burp.api.montoya.MontoyaApi)">
 <h3>collectDistinctHosts</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">collectDistinctHosts</span><wbr><span class="parameters">(burp.api.montoya.MontoyaApi&nbsp;api)</span></div>
-<div class="block">Lấy danh sách các Host duy nhất đã xuất hiện trong Proxy History theo thứ tự MỚI NHẤT ĐỨNG ĐẦU.
- Duyệt ngược từ cuối danh sách history() về đầu để trang web vừa duyệt luôn nằm ở vị trí đầu tiên.</div>
+<div class="block">Lấy danh sách các Host duy nhất đã xuất hiện trong Proxy History theo thứ tự MỚI NHẤT ĐỨNG ĐẦU.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="collectByHosts(burp.api.montoya.MontoyaApi,java.util.Collection,ptassistant.collector.HistoryCollector.FilterConfig)">
+<h3>collectByHosts</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;</span>&nbsp;<span class="element-name">collectByHosts</span><wbr><span class="parameters">(burp.api.montoya.MontoyaApi&nbsp;api,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;targetHosts,
+ <a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a>&nbsp;config)</span></div>
+<div class="block">Thu thập danh sách Endpoint duy nhất từ nhiều Host mục tiêu theo FilterConfig.</div>
 </section>
 </li>
 <li>

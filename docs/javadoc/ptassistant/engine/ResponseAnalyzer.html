@@ -92,7 +92,9 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ResponseAnalyzer</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Bộ phân tích đối chiếu sơ bộ (Preliminary Differential Analyzer) khoanh vùng các phản hồi
- có dấu hiệu bất thường để Tester tự xác minh (PBI-010). Không tự kết luận lỗ hổng.</div>
+ có dấu hiệu bất thường để Tester tự xác minh (PBI-010 / PBI-011).
+ Tích hợp tiền xử lý xóa chuỗi phản xạ (Reflection Scrubbing), sinh ClusterKey và phân tầng 4 Tier
+ (CONFIRMED, NOTABLE, LOW, NORMAL). Không tự kết luận lỗ hổng nếu thiếu chữ ký đích.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -107,13 +109,27 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#evaluate(ptassistant.model.ScanResultItem,ptassistant.model.BaselineProfile,ptassistant.model.BaselineProfile)" class="member-name-link">evaluate</a><wbr>(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#buildClusterKey(ptassistant.model.ScanResultItem,java.lang.String)" class="member-name-link">buildClusterKey</a><wbr>(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scrubbedBody)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Sinh ClusterKey định danh cho nhóm phản hồi đồng nhất cấu trúc:
+ host|endpointLabel|paramName|paramLocation|statusCode|mimeGroup|sha256Prefix16(scrubbedBody)</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#evaluate(ptassistant.model.ScanResultItem,ptassistant.model.BaselineProfile,ptassistant.model.BaselineProfile)" class="member-name-link">evaluate</a><wbr>(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item,
  <a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a>&nbsp;validBaseline,
  <a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a>&nbsp;errorBaseline)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Đánh giá khách quan phản hồi thu được qua 2 lớp, gán ClusterKey và phân tầng 4 Tier:
+ - Lớp 1 (Bước A): Khớp dấu hiệu mục tiêu (Target Signature Match) -&gt; CONFIRMED.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#scrubReflectedInput(java.lang.String,java.lang.String)" class="member-name-link">scrubReflectedInput</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;bodyText,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;testInput)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Đánh giá khách quan phản hồi thu được qua 2 lớp:
- - Lớp 1 (Bước A): Khớp dấu hiệu mục tiêu (Target Signature Match).</div>
+<div class="block">Tiền xử lý xóa chuỗi phản xạ trên bản sao bodyText để chuẩn hóa thông báo lỗi giống nhau
+ (chỉ khác chuỗi payload bị echo lại) về cùng một hình dạng cấu trúc khi băm ClusterKey.</div>
 </div>
 </div>
 </div>
@@ -133,14 +149,34 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="scrubReflectedInput(java.lang.String,java.lang.String)">
+<h3>scrubReflectedInput</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">scrubReflectedInput</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;bodyText,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;testInput)</span></div>
+<div class="block">Tiền xử lý xóa chuỗi phản xạ trên bản sao bodyText để chuẩn hóa thông báo lỗi giống nhau
+ (chỉ khác chuỗi payload bị echo lại) về cùng một hình dạng cấu trúc khi băm ClusterKey.
+ Tuyệt đối KHÔNG thay đổi HttpResponse gốc dùng để hiển thị cho Tester.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="buildClusterKey(ptassistant.model.ScanResultItem,java.lang.String)">
+<h3>buildClusterKey</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">buildClusterKey</span><wbr><span class="parameters">(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;scrubbedBody)</span></div>
+<div class="block">Sinh ClusterKey định danh cho nhóm phản hồi đồng nhất cấu trúc:
+ host|endpointLabel|paramName|paramLocation|statusCode|mimeGroup|sha256Prefix16(scrubbedBody)</div>
+</section>
+</li>
+<li>
 <section class="detail" id="evaluate(ptassistant.model.ScanResultItem,ptassistant.model.BaselineProfile,ptassistant.model.BaselineProfile)">
 <h3>evaluate</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">evaluate</span><wbr><span class="parameters">(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item,
  <a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a>&nbsp;validBaseline,
  <a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a>&nbsp;errorBaseline)</span></div>
-<div class="block">Đánh giá khách quan phản hồi thu được qua 2 lớp:
- - Lớp 1 (Bước A): Khớp dấu hiệu mục tiêu (Target Signature Match).
- - Lớp 2 (Bước B, C, D): Phân tích bất thường hành vi phản hồi (Dual-Baseline Behavioral Anomaly Detection).
+<div class="block">Đánh giá khách quan phản hồi thu được qua 2 lớp, gán ClusterKey và phân tầng 4 Tier:
+ - Lớp 1 (Bước A): Khớp dấu hiệu mục tiêu (Target Signature Match) -&gt; CONFIRMED.
+ - Lớp 2 (Bước B, C, D): Lọc Error/Valid Baseline -&gt; NORMAL; phân tách từ chối giao thức -&gt; LOW;
+   bất thường hành vi rõ rệt -&gt; NOTABLE.
  Phương thức hoàn toàn stateless và an toàn đa luồng.</div>
 </section>
 </li>

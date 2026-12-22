@@ -111,6 +111,13 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Trích xuất toàn bộ tham số loại URL và BODY từ request.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extractSupportedParams(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.collector.HistoryCollector.FilterConfig)" class="member-name-link">extractSupportedParams</a><wbr>(burp.api.montoya.http.message.requests.HttpRequest&nbsp;request,
+ <a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a>&nbsp;config)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Trích xuất tham số URL và BODY từ request, đồng thời loại bỏ các tham số tracking
+ nếu cấu hình bộ lọc <a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector"><code>HistoryCollector.FilterConfig</code></a> đang bật.</div>
+</div>
 </div>
 </div>
 </div>
@@ -134,6 +141,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&gt;</span>&nbsp;<span class="element-name">extractSupportedParams</span><wbr><span class="parameters">(burp.api.montoya.http.message.requests.HttpRequest&nbsp;request)</span></div>
 <div class="block">Trích xuất toàn bộ tham số loại URL và BODY từ request.
  Montoya API tự động kiểm tra Content-Type cho HttpParameterType.BODY (x-www-form-urlencoded).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="extractSupportedParams(burp.api.montoya.http.message.requests.HttpRequest,ptassistant.collector.HistoryCollector.FilterConfig)">
+<h3>extractSupportedParams</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&gt;</span>&nbsp;<span class="element-name">extractSupportedParams</span><wbr><span class="parameters">(burp.api.montoya.http.message.requests.HttpRequest&nbsp;request,
+ <a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a>&nbsp;config)</span></div>
+<div class="block">Trích xuất tham số URL và BODY từ request, đồng thời loại bỏ các tham số tracking
+ nếu cấu hình bộ lọc <a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector"><code>HistoryCollector.FilterConfig</code></a> đang bật.</div>
 </section>
 </li>
 </ul>

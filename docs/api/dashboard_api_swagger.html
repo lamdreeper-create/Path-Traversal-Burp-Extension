@@ -1,0 +1,2463 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>PT Assistant Dashboard API (OpenAPI 3.1)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  header { background: #1e293b; padding: 20px 32px; border-bottom: 1px solid #334155; }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0; color: #94a3b8; font-size: 14px; }
+  main { max-width: 1100px; margin: 24px auto; padding: 0 24px 48px; }
+  .ep { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 8px; background: #1e293b; border-radius: 6px; border-left: 4px solid #64748b; }
+  .ep.get { border-left-color: #38bdf8; } .ep.post { border-left-color: #4ade80; }
+  .ep.put { border-left-color: #fbbf24; } .ep.patch { border-left-color: #c084fc; } .ep.delete { border-left-color: #f87171; }
+  .badge { font-weight: 700; font-size: 12px; min-width: 64px; text-align: center; padding: 3px 8px; border-radius: 4px; color: #0f172a; }
+  .badge.get { background: #38bdf8; } .badge.post { background: #4ade80; }
+  .badge.put { background: #fbbf24; } .badge.patch { background: #c084fc; } .badge.delete { background: #f87171; }
+  .path { font-size: 14px; color: #f8fafc; }
+  .sum { margin-left: auto; color: #94a3b8; font-size: 13px; }
+  details { margin-top: 24px; background: #1e293b; padding: 14px; border-radius: 6px; }
+  pre { overflow: auto; max-height: 500px; font-size: 12px; color: #cbd5e1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PT Assistant DevSecOps Dashboard &amp; Notify — v1.0.0</h1>
+  <p>Tài liệu OpenAPI 3.1.0 tự động sinh từ FastAPI (38 endpoints). File gốc: <code>openapi.json</code>.</p>
+</header>
+<main>
+  <h2>Danh mục Endpoints</h2>
+  <div class="ep get"><span class="badge get">GET</span><code class="path">/</code><span class="sum">Serve Index</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/alerts</code><span class="sum">Push Standalone Alert</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/auth/login</code><span class="sum">Login</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/auth/logout</code><span class="sum">Logout</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/auth/me</code><span class="sum">Get Me</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/events/stream</code><span class="sum">Stream Events</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/health</code><span class="sum">Health Check</span></div><div class="ep delete"><span class="badge delete">DELETE</span><code class="path">/api/notifications</code><span class="sum">Clear Notifications</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/notifications</code><span class="sum">List Notifications</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/notifications/read-all</code><span class="sum">Mark All Notifications Read</span></div><div class="ep delete"><span class="badge delete">DELETE</span><code class="path">/api/notifications/{notif_id}</code><span class="sum">Delete Notification</span></div><div class="ep patch"><span class="badge patch">PATCH</span><code class="path">/api/notifications/{notif_id}/read</code><span class="sum">Mark Notification Read</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects</code><span class="sum">List Projects</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/projects</code><span class="sum">Create Project</span></div><div class="ep delete"><span class="badge delete">DELETE</span><code class="path">/api/projects/{project_id}</code><span class="sum">Delete Project</span></div><div class="ep put"><span class="badge put">PUT</span><code class="path">/api/projects/{project_id}</code><span class="sum">Update Project</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects/{project_id}/diff</code><span class="sum">Diff Runs</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/projects/{project_id}/digest/trigger</code><span class="sum">Trigger Digest Now</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/projects/{project_id}/launch-burp</code><span class="sum">Launch Burp For Project</span></div><div class="ep put"><span class="badge put">PUT</span><code class="path">/api/projects/{project_id}/members</code><span class="sum">Update Project Members</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects/{project_id}/overview</code><span class="sum">Get Project Overview</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects/{project_id}/release-gate</code><span class="sum">Get Release Gate</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects/{project_id}/report</code><span class="sum">Export Project Report</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/projects/{project_id}/rotate-key</code><span class="sum">Rotate Project Key</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects/{project_id}/runs</code><span class="sum">List Project Runs</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects/{project_id}/runs/{run_id}/findings</code><span class="sum">List Run Findings</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects/{project_id}/suppressions</code><span class="sum">List Suppressions</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/projects/{project_id}/tickets</code><span class="sum">List Tickets</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/runs</code><span class="sum">Push Run</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/runs/start</code><span class="sum">Start Run Live</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/runs/{run_id}/events</code><span class="sum">Push Run Events Live</span></div><div class="ep post"><span class="badge post">POST</span><code class="path">/api/runs/{run_id}/finish</code><span class="sum">Finish Run Live</span></div><div class="ep delete"><span class="badge delete">DELETE</span><code class="path">/api/suppressions/{rule_id}</code><span class="sum">Delete Suppression</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/tickets/{ticket_id}</code><span class="sum">Get Ticket Detail</span></div><div class="ep patch"><span class="badge patch">PATCH</span><code class="path">/api/tickets/{ticket_id}/dev-status</code><span class="sum">Update Dev Status</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/tickets/{ticket_id}/report</code><span class="sum">Export Ticket Report</span></div><div class="ep patch"><span class="badge patch">PATCH</span><code class="path">/api/tickets/{ticket_id}/triage</code><span class="sum">Triage Ticket</span></div><div class="ep get"><span class="badge get">GET</span><code class="path">/api/users</code><span class="sum">List Users</span></div>
+  <details>
+    <summary style="cursor:pointer;font-weight:600;">Xem toàn bộ OpenAPI JSON Schema</summary>
+    <pre>{
+  &quot;openapi&quot;: &quot;3.1.0&quot;,
+  &quot;info&quot;: {
+    &quot;title&quot;: &quot;PT Assistant DevSecOps Dashboard &amp; Notify&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;
+  },
+  &quot;paths&quot;: {
+    &quot;/&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Serve Index&quot;,
+        &quot;operationId&quot;: &quot;serve_index__get&quot;,
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/health&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Health Check&quot;,
+        &quot;operationId&quot;: &quot;health_check_api_health_get&quot;,
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/auth/login&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Login&quot;,
+        &quot;operationId&quot;: &quot;login_api_auth_login_post&quot;,
+        &quot;requestBody&quot;: {
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/LoginRequest&quot;
+              }
+            }
+          },
+          &quot;required&quot;: true
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/auth/logout&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Logout&quot;,
+        &quot;operationId&quot;: &quot;logout_api_auth_logout_post&quot;,
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/auth/me&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Get Me&quot;,
+        &quot;operationId&quot;: &quot;get_me_api_auth_me_get&quot;,
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/users&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;List Users&quot;,
+        &quot;operationId&quot;: &quot;list_users_api_users_get&quot;,
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;List Projects&quot;,
+        &quot;operationId&quot;: &quot;list_projects_api_projects_get&quot;,
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          }
+        }
+      },
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Create Project&quot;,
+        &quot;operationId&quot;: &quot;create_project_api_projects_post&quot;,
+        &quot;requestBody&quot;: {
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/ProjectCreateRequest&quot;
+              }
+            }
+          },
+          &quot;required&quot;: true
+        },
+        &quot;responses&quot;: {
+          &quot;201&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}&quot;: {
+      &quot;put&quot;: {
+        &quot;summary&quot;: &quot;Update Project&quot;,
+        &quot;operationId&quot;: &quot;update_project_api_projects__project_id__put&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/ProjectUpdateRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;delete&quot;: {
+        &quot;summary&quot;: &quot;Delete Project&quot;,
+        &quot;operationId&quot;: &quot;delete_project_api_projects__project_id__delete&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/rotate-key&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Rotate Project Key&quot;,
+        &quot;operationId&quot;: &quot;rotate_project_key_api_projects__project_id__rotate_key_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/members&quot;: {
+      &quot;put&quot;: {
+        &quot;summary&quot;: &quot;Update Project Members&quot;,
+        &quot;operationId&quot;: &quot;update_project_members_api_projects__project_id__members_put&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/ProjectMembersRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/launch-burp&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Launch Burp For Project&quot;,
+        &quot;operationId&quot;: &quot;launch_burp_for_project_api_projects__project_id__launch_burp_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/release-gate&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Get Release Gate&quot;,
+        &quot;operationId&quot;: &quot;get_release_gate_api_projects__project_id__release_gate_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;X-API-Key&quot;,
+            &quot;in&quot;: &quot;header&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;X-Api-Key&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/overview&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Get Project Overview&quot;,
+        &quot;operationId&quot;: &quot;get_project_overview_api_projects__project_id__overview_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/runs&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Push Run&quot;,
+        &quot;operationId&quot;: &quot;push_run_api_runs_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;X-API-Key&quot;,
+            &quot;in&quot;: &quot;header&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;X-Api-Key&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/RunPushRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/runs/start&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Start Run Live&quot;,
+        &quot;operationId&quot;: &quot;start_run_live_api_runs_start_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;X-API-Key&quot;,
+            &quot;in&quot;: &quot;header&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;X-Api-Key&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/RunStartRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/runs/{run_id}/events&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Push Run Events Live&quot;,
+        &quot;operationId&quot;: &quot;push_run_events_live_api_runs__run_id__events_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;run_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Run Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;X-API-Key&quot;,
+            &quot;in&quot;: &quot;header&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;X-Api-Key&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/RunEventsRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/runs/{run_id}/finish&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Finish Run Live&quot;,
+        &quot;operationId&quot;: &quot;finish_run_live_api_runs__run_id__finish_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;run_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Run Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;X-API-Key&quot;,
+            &quot;in&quot;: &quot;header&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;X-Api-Key&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/RunFinishRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/alerts&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Push Standalone Alert&quot;,
+        &quot;operationId&quot;: &quot;push_standalone_alert_api_alerts_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;X-API-Key&quot;,
+            &quot;in&quot;: &quot;header&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;X-Api-Key&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/StandaloneAlertRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/runs&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;List Project Runs&quot;,
+        &quot;operationId&quot;: &quot;list_project_runs_api_projects__project_id__runs_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/runs/{run_id}/findings&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;List Run Findings&quot;,
+        &quot;operationId&quot;: &quot;list_run_findings_api_projects__project_id__runs__run_id__findings_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;run_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Run Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/diff&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Diff Runs&quot;,
+        &quot;operationId&quot;: &quot;diff_runs_api_projects__project_id__diff_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;run_a&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Run A&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;run_b&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Run B&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/tickets&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;List Tickets&quot;,
+        &quot;operationId&quot;: &quot;list_tickets_api_projects__project_id__tickets_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/tickets/{ticket_id}&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Get Ticket Detail&quot;,
+        &quot;operationId&quot;: &quot;get_ticket_detail_api_tickets__ticket_id__get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;ticket_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Ticket Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/tickets/{ticket_id}/triage&quot;: {
+      &quot;patch&quot;: {
+        &quot;summary&quot;: &quot;Triage Ticket&quot;,
+        &quot;operationId&quot;: &quot;triage_ticket_api_tickets__ticket_id__triage_patch&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;ticket_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Ticket Id&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/TriageUpdateRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/tickets/{ticket_id}/dev-status&quot;: {
+      &quot;patch&quot;: {
+        &quot;summary&quot;: &quot;Update Dev Status&quot;,
+        &quot;operationId&quot;: &quot;update_dev_status_api_tickets__ticket_id__dev_status_patch&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;ticket_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Ticket Id&quot;
+            }
+          }
+        ],
+        &quot;requestBody&quot;: {
+          &quot;required&quot;: true,
+          &quot;content&quot;: {
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;$ref&quot;: &quot;#/components/schemas/DevStatusUpdateRequest&quot;
+              }
+            }
+          }
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/suppressions&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;List Suppressions&quot;,
+        &quot;operationId&quot;: &quot;list_suppressions_api_projects__project_id__suppressions_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/suppressions/{rule_id}&quot;: {
+      &quot;delete&quot;: {
+        &quot;summary&quot;: &quot;Delete Suppression&quot;,
+        &quot;operationId&quot;: &quot;delete_suppression_api_suppressions__rule_id__delete&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;rule_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Rule Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/report&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Export Project Report&quot;,
+        &quot;operationId&quot;: &quot;export_project_report_api_projects__project_id__report_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;format&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^(html|md|json)$&quot;,
+              &quot;default&quot;: &quot;html&quot;,
+              &quot;title&quot;: &quot;Format&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;run_id&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;Run Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;download&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;,
+              &quot;default&quot;: false,
+              &quot;title&quot;: &quot;Download&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/tickets/{ticket_id}/report&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Export Ticket Report&quot;,
+        &quot;operationId&quot;: &quot;export_ticket_report_api_tickets__ticket_id__report_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;ticket_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Ticket Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;format&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^(html|md|json)$&quot;,
+              &quot;default&quot;: &quot;html&quot;,
+              &quot;title&quot;: &quot;Format&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;download&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;,
+              &quot;default&quot;: false,
+              &quot;title&quot;: &quot;Download&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/notifications&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;List Notifications&quot;,
+        &quot;operationId&quot;: &quot;list_notifications_api_notifications_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;kind&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;Kind&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;delete&quot;: {
+        &quot;summary&quot;: &quot;Clear Notifications&quot;,
+        &quot;operationId&quot;: &quot;clear_notifications_api_notifications_delete&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          },
+          {
+            &quot;name&quot;: &quot;kind&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;Kind&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/notifications/{notif_id}/read&quot;: {
+      &quot;patch&quot;: {
+        &quot;summary&quot;: &quot;Mark Notification Read&quot;,
+        &quot;operationId&quot;: &quot;mark_notification_read_api_notifications__notif_id__read_patch&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;notif_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Notif Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/notifications/read-all&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Mark All Notifications Read&quot;,
+        &quot;operationId&quot;: &quot;mark_all_notifications_read_api_notifications_read_all_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/notifications/{notif_id}&quot;: {
+      &quot;delete&quot;: {
+        &quot;summary&quot;: &quot;Delete Notification&quot;,
+        &quot;operationId&quot;: &quot;delete_notification_api_notifications__notif_id__delete&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;notif_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Notif Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/events/stream&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Stream Events&quot;,
+        &quot;operationId&quot;: &quot;stream_events_api_events_stream_get&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;once&quot;,
+            &quot;in&quot;: &quot;query&quot;,
+            &quot;required&quot;: false,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;boolean&quot;,
+              &quot;default&quot;: false,
+              &quot;title&quot;: &quot;Once&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/api/projects/{project_id}/digest/trigger&quot;: {
+      &quot;post&quot;: {
+        &quot;summary&quot;: &quot;Trigger Digest Now&quot;,
+        &quot;operationId&quot;: &quot;trigger_digest_now_api_projects__project_id__digest_trigger_post&quot;,
+        &quot;parameters&quot;: [
+          {
+            &quot;name&quot;: &quot;project_id&quot;,
+            &quot;in&quot;: &quot;path&quot;,
+            &quot;required&quot;: true,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;title&quot;: &quot;Project Id&quot;
+            }
+          }
+        ],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Successful Response&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {}
+              }
+            }
+          },
+          &quot;422&quot;: {
+            &quot;description&quot;: &quot;Validation Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;$ref&quot;: &quot;#/components/schemas/HTTPValidationError&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  &quot;components&quot;: {
+    &quot;schemas&quot;: {
+      &quot;ClusterPayload&quot;: {
+        &quot;properties&quot;: {
+          &quot;cluster_key&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 500,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Cluster Key&quot;
+          },
+          &quot;host&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 255,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Host&quot;
+          },
+          &quot;endpoint_label&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 500,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Endpoint Label&quot;
+          },
+          &quot;method&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 20,
+            &quot;title&quot;: &quot;Method&quot;,
+            &quot;default&quot;: &quot;GET&quot;
+          },
+          &quot;path&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 500,
+            &quot;title&quot;: &quot;Path&quot;,
+            &quot;default&quot;: &quot;/&quot;
+          },
+          &quot;param_name&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 255,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Param Name&quot;
+          },
+          &quot;param_location&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 32,
+            &quot;title&quot;: &quot;Param Location&quot;,
+            &quot;default&quot;: &quot;URL&quot;
+          },
+          &quot;tier&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;CONFIRMED&quot;,
+              &quot;NOTABLE&quot;,
+              &quot;LOW&quot;,
+              &quot;NORMAL&quot;
+            ],
+            &quot;title&quot;: &quot;Tier&quot;,
+            &quot;default&quot;: &quot;NOTABLE&quot;
+          },
+          &quot;count&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 1.0,
+            &quot;title&quot;: &quot;Count&quot;,
+            &quot;default&quot;: 1
+          },
+          &quot;sample_input&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 4000,
+            &quot;title&quot;: &quot;Sample Input&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;status_code&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;maximum&quot;: 999.0,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Status Code&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;content_length&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Content Length&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;length_diff_percent&quot;: {
+            &quot;type&quot;: &quot;number&quot;,
+            &quot;title&quot;: &quot;Length Diff Percent&quot;,
+            &quot;default&quot;: 0.0
+          },
+          &quot;observation&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 2000,
+            &quot;title&quot;: &quot;Observation&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;raw_request&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;title&quot;: &quot;Raw Request&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;raw_response&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;title&quot;: &quot;Raw Response&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;baseline_response&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;title&quot;: &quot;Baseline Response&quot;,
+            &quot;default&quot;: &quot;&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;cluster_key&quot;,
+          &quot;host&quot;,
+          &quot;endpoint_label&quot;,
+          &quot;param_name&quot;
+        ],
+        &quot;title&quot;: &quot;ClusterPayload&quot;
+      },
+      &quot;DevStatusUpdateRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;status&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;const&quot;: &quot;FIXED_PENDING_RETEST&quot;,
+            &quot;title&quot;: &quot;Status&quot;,
+            &quot;default&quot;: &quot;FIXED_PENDING_RETEST&quot;
+          },
+          &quot;fix_note&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 2000,
+            &quot;title&quot;: &quot;Fix Note&quot;,
+            &quot;default&quot;: &quot;&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;DevStatusUpdateRequest&quot;
+      },
+      &quot;HTTPValidationError&quot;: {
+        &quot;properties&quot;: {
+          &quot;detail&quot;: {
+            &quot;items&quot;: {
+              &quot;$ref&quot;: &quot;#/components/schemas/ValidationError&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Detail&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;HTTPValidationError&quot;
+      },
+      &quot;LoginRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;username&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 100,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Username&quot;
+          },
+          &quot;password&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 200,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Password&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;username&quot;,
+          &quot;password&quot;
+        ],
+        &quot;title&quot;: &quot;LoginRequest&quot;
+      },
+      &quot;OperationalAlertPayload&quot;: {
+        &quot;properties&quot;: {
+          &quot;alert_type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 64,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Alert Type&quot;
+          },
+          &quot;severity&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;CRITICAL&quot;,
+              &quot;HIGH&quot;,
+              &quot;WARNING&quot;,
+              &quot;INFO&quot;
+            ],
+            &quot;title&quot;: &quot;Severity&quot;,
+            &quot;default&quot;: &quot;WARNING&quot;
+          },
+          &quot;host&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 255,
+            &quot;title&quot;: &quot;Host&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;endpoint&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 500,
+            &quot;title&quot;: &quot;Endpoint&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;message&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 2000,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Message&quot;
+          },
+          &quot;status_code&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;maximum&quot;: 999.0,
+                &quot;minimum&quot;: 0.0
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Status Code&quot;
+          },
+          &quot;source&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 64,
+            &quot;title&quot;: &quot;Source&quot;,
+            &quot;default&quot;: &quot;scanner&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;alert_type&quot;,
+          &quot;message&quot;
+        ],
+        &quot;title&quot;: &quot;OperationalAlertPayload&quot;
+      },
+      &quot;ProjectCreateRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;slug&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 80,
+            &quot;minLength&quot;: 2,
+            &quot;pattern&quot;: &quot;^[a-z0-9][a-z0-9\\-_]*$&quot;,
+            &quot;title&quot;: &quot;Slug&quot;
+          },
+          &quot;name&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 150,
+            &quot;minLength&quot;: 2,
+            &quot;title&quot;: &quot;Name&quot;
+          },
+          &quot;description&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 1000,
+            &quot;title&quot;: &quot;Description&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;allowed_hosts&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Allowed Hosts&quot;
+          },
+          &quot;notify_realtime_enabled&quot;: {
+            &quot;type&quot;: &quot;boolean&quot;,
+            &quot;title&quot;: &quot;Notify Realtime Enabled&quot;,
+            &quot;default&quot;: true
+          },
+          &quot;notify_periodic_enabled&quot;: {
+            &quot;type&quot;: &quot;boolean&quot;,
+            &quot;title&quot;: &quot;Notify Periodic Enabled&quot;,
+            &quot;default&quot;: true
+          },
+          &quot;notify_interval_minutes&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;maximum&quot;: 10080.0,
+            &quot;minimum&quot;: 1.0,
+            &quot;title&quot;: &quot;Notify Interval Minutes&quot;,
+            &quot;default&quot;: 60
+          },
+          &quot;default_environment&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 64,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Default Environment&quot;,
+            &quot;default&quot;: &quot;Staging&quot;
+          },
+          &quot;default_build_version&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 100,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Default Build Version&quot;,
+            &quot;default&quot;: &quot;v1.0&quot;
+          },
+          &quot;webhook_url&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;maxLength&quot;: 500
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Webhook Url&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;slug&quot;,
+          &quot;name&quot;
+        ],
+        &quot;title&quot;: &quot;ProjectCreateRequest&quot;
+      },
+      &quot;ProjectMembersRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;user_ids&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;User Ids&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;ProjectMembersRequest&quot;
+      },
+      &quot;ProjectUpdateRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;name&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;maxLength&quot;: 150,
+                &quot;minLength&quot;: 2
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Name&quot;
+          },
+          &quot;description&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;maxLength&quot;: 1000
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Description&quot;
+          },
+          &quot;allowed_hosts&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;items&quot;: {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;type&quot;: &quot;array&quot;
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Allowed Hosts&quot;
+          },
+          &quot;notify_realtime_enabled&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;boolean&quot;
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Notify Realtime Enabled&quot;
+          },
+          &quot;notify_periodic_enabled&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;boolean&quot;
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Notify Periodic Enabled&quot;
+          },
+          &quot;notify_interval_minutes&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;integer&quot;,
+                &quot;maximum&quot;: 10080.0,
+                &quot;minimum&quot;: 1.0
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Notify Interval Minutes&quot;
+          },
+          &quot;default_environment&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;maxLength&quot;: 64,
+                &quot;minLength&quot;: 1
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Default Environment&quot;
+          },
+          &quot;default_build_version&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;maxLength&quot;: 100,
+                &quot;minLength&quot;: 1
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Default Build Version&quot;
+          },
+          &quot;webhook_url&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;maxLength&quot;: 500
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Webhook Url&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;ProjectUpdateRequest&quot;
+      },
+      &quot;RunEventsRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;clusters&quot;: {
+            &quot;items&quot;: {
+              &quot;$ref&quot;: &quot;#/components/schemas/ClusterPayload&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Clusters&quot;
+          },
+          &quot;progress&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;$ref&quot;: &quot;#/components/schemas/RunProgressPayload&quot;
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ]
+          },
+          &quot;operational_alerts&quot;: {
+            &quot;items&quot;: {
+              &quot;$ref&quot;: &quot;#/components/schemas/OperationalAlertPayload&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Operational Alerts&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;RunEventsRequest&quot;
+      },
+      &quot;RunFinishRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;hosts&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Hosts&quot;
+          },
+          &quot;scanned_targets&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Scanned Targets&quot;
+          },
+          &quot;clusters&quot;: {
+            &quot;items&quot;: {
+              &quot;$ref&quot;: &quot;#/components/schemas/ClusterPayload&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Clusters&quot;
+          },
+          &quot;total_raw_requests&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Total Raw Requests&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;hidden_params_found&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Hidden Params Found&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;duration_ms&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Duration Ms&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;stopped_by_user&quot;: {
+            &quot;type&quot;: &quot;boolean&quot;,
+            &quot;title&quot;: &quot;Stopped By User&quot;,
+            &quot;default&quot;: false
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;RunFinishRequest&quot;
+      },
+      &quot;RunProgressPayload&quot;: {
+        &quot;properties&quot;: {
+          &quot;completed&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Completed&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;total&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Total&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;active_workers&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Active Workers&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;state&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;RUNNING&quot;,
+              &quot;PAUSED&quot;
+            ],
+            &quot;title&quot;: &quot;State&quot;,
+            &quot;default&quot;: &quot;RUNNING&quot;
+          },
+          &quot;status_message&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 500,
+            &quot;title&quot;: &quot;Status Message&quot;,
+            &quot;default&quot;: &quot;&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;RunProgressPayload&quot;
+      },
+      &quot;RunPushRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;project_slug&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 100,
+            &quot;title&quot;: &quot;Project Slug&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;environment&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 64,
+            &quot;title&quot;: &quot;Environment&quot;,
+            &quot;default&quot;: &quot;Staging&quot;
+          },
+          &quot;build_version&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 100,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Build Version&quot;
+          },
+          &quot;source_label&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 255,
+            &quot;title&quot;: &quot;Source Label&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;duration_ms&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Duration Ms&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;total_raw_requests&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Total Raw Requests&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;hidden_params_found&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Hidden Params Found&quot;,
+            &quot;default&quot;: 0
+          },
+          &quot;hosts&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Hosts&quot;
+          },
+          &quot;scanned_targets&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Scanned Targets&quot;
+          },
+          &quot;clusters&quot;: {
+            &quot;items&quot;: {
+              &quot;$ref&quot;: &quot;#/components/schemas/ClusterPayload&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Clusters&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;build_version&quot;
+        ],
+        &quot;title&quot;: &quot;RunPushRequest&quot;
+      },
+      &quot;RunStartRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;project_slug&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 100,
+            &quot;title&quot;: &quot;Project Slug&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;environment&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 64,
+            &quot;title&quot;: &quot;Environment&quot;,
+            &quot;default&quot;: &quot;Staging&quot;
+          },
+          &quot;build_version&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 100,
+            &quot;minLength&quot;: 1,
+            &quot;title&quot;: &quot;Build Version&quot;
+          },
+          &quot;source_label&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 255,
+            &quot;title&quot;: &quot;Source Label&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;hosts&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Hosts&quot;
+          },
+          &quot;planned_targets&quot;: {
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Planned Targets&quot;
+          },
+          &quot;total_planned_requests&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 0.0,
+            &quot;title&quot;: &quot;Total Planned Requests&quot;,
+            &quot;default&quot;: 0
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;build_version&quot;
+        ],
+        &quot;title&quot;: &quot;RunStartRequest&quot;
+      },
+      &quot;StandaloneAlertRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;project_slug&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 100,
+            &quot;title&quot;: &quot;Project Slug&quot;,
+            &quot;default&quot;: &quot;&quot;
+          },
+          &quot;alert&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/OperationalAlertPayload&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;alert&quot;
+        ],
+        &quot;title&quot;: &quot;StandaloneAlertRequest&quot;
+      },
+      &quot;TriageUpdateRequest&quot;: {
+        &quot;properties&quot;: {
+          &quot;severity&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;enum&quot;: [
+                  &quot;BLOCKER&quot;,
+                  &quot;CRITICAL&quot;,
+                  &quot;HIGH&quot;,
+                  &quot;MEDIUM&quot;,
+                  &quot;LOW&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Severity&quot;
+          },
+          &quot;cvss_score&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;number&quot;,
+                &quot;maximum&quot;: 10.0,
+                &quot;minimum&quot;: 0.0
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Cvss Score&quot;
+          },
+          &quot;status&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;enum&quot;: [
+                  &quot;NEW_TRIAGE&quot;,
+                  &quot;OPEN&quot;,
+                  &quot;ASSIGNED&quot;,
+                  &quot;FIXED_PENDING_RETEST&quot;,
+                  &quot;VERIFIED_FIXED&quot;,
+                  &quot;REOPENED&quot;,
+                  &quot;DEFERRED&quot;,
+                  &quot;FALSE_POSITIVE&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Status&quot;
+          },
+          &quot;assignee_user_id&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Assignee User Id&quot;
+          },
+          &quot;clear_assignee&quot;: {
+            &quot;type&quot;: &quot;boolean&quot;,
+            &quot;title&quot;: &quot;Clear Assignee&quot;,
+            &quot;default&quot;: false
+          },
+          &quot;triage_note&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;maxLength&quot;: 2000
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Triage Note&quot;
+          },
+          &quot;steps_to_reproduce&quot;: {
+            &quot;anyOf&quot;: [
+              {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;maxLength&quot;: 20000
+              },
+              {
+                &quot;type&quot;: &quot;null&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;Steps To Reproduce&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;title&quot;: &quot;TriageUpdateRequest&quot;
+      },
+      &quot;ValidationError&quot;: {
+        &quot;properties&quot;: {
+          &quot;loc&quot;: {
+            &quot;items&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              ]
+            },
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;title&quot;: &quot;Location&quot;
+          },
+          &quot;msg&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;title&quot;: &quot;Message&quot;
+          },
+          &quot;type&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;title&quot;: &quot;Error Type&quot;
+          },
+          &quot;input&quot;: {
+            &quot;title&quot;: &quot;Input&quot;
+          },
+          &quot;ctx&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;title&quot;: &quot;Context&quot;
+          }
+        },
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;loc&quot;,
+          &quot;msg&quot;,
+          &quot;type&quot;
+        ],
+        &quot;title&quot;: &quot;ValidationError&quot;
+      }
+    }
+  }
+}</pre>
+  </details>
+</main>
+</body>
+</html>

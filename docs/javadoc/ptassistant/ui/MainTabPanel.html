@@ -103,12 +103,12 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">MainTabPanel</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JPanel.html" title="class or interface in javax.swing" class="external-link">JPanel</a></span></div>
-<div class="block">Giao diện Tab chính "PT Assistant" (Task 6.2):
- - Thanh điều khiển 2 dòng phía trên (NORTH).
+<div class="block">Giao diện Tab chính "PT Assistant" (Task 8.1):
+ - Thanh điều khiển 2 dòng phía trên (NORTH): Bộ lọc Scope/Rules, nguồn chuỗi kiểm thử và tham số chạy đa luồng.
  - Khu vực chính (CENTER) chia 3 tầng co giãn dọc bằng 2 JSplitPane:
-   + Tầng 1 (~24%): "1. Injectable Inputs"
-   + Tầng 2 (~36%): "2. Scan Results" (TableRowSorter, lọc NOTABLE / từ khóa, Send to Repeater)
-   + Tầng 3 (~40%): "3. Evidence Inspector" (nhúng HttpRequestEditor <span class="invalid-tag">invalid input: '&amp;'</span> HttpResponseEditor gốc của Montoya API)
+   + Tầng 1 (~24%): Chia đôi ngang 1A "Target Sources (Multi-Host)" (~34%) và 1B "Injectable Inputs" (~66%).
+   + Tầng 2 (~36%): "2. Scan Results" (gom cụm theo ClusterKey, phân tầng 4 Tier CONFIRMED/NOTABLE/LOW/NORMAL, xem Members, Send to Repeater).
+   + Tầng 3 (~40%): "3. Evidence Inspector" (nhúng HttpRequestEditor <span class="invalid-tag">invalid input: '&amp;'</span> HttpResponseEditor gốc của Montoya API).
  - Cửa sổ Mini Log độc lập (non-modal JDialog).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -125,6 +125,15 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="nested-class-summary" id="nested-class-summary">
 <h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="MainTabPanel.ScanUiState.html" class="type-name-link" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+</div>
 <div class="inherited-list">
 <h2 id="nested-classes-inherited-from-class-javax.swing.JPanel">Nested classes/interfaces inherited from class&nbsp;javax.swing.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JPanel.html" title="class or interface in javax.swing" class="external-link">JPanel</a></h2>
 <code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JPanel.AccessibleJPanel.html" title="class or interface in javax.swing" class="external-link">JPanel.AccessibleJPanel</a></code></div>
@@ -184,52 +193,113 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Thêm 1 dòng kết quả mới vào bảng "2.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#appendLog(java.lang.String)" class="member-name-link">appendLog</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#appendDiscoveredParameters(java.util.List)" class="member-name-link">appendDiscoveredParameters</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a>&gt;&nbsp;selectedResults)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Bổ sung các tham số ẩn đã chọn từ Tab "2.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#appendLog(java.lang.String)" class="member-name-link">appendLog</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Ghi thêm 1 dòng thông báo vào Cửa sổ Mini Log và tự động cuộn xuống cuối.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearOperationalAlert()" class="member-name-link">clearOperationalAlert</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Ẩn thanh cảnh báo vận hành và khôi phục giao diện mặc định cho nút Refresh Auth <span class="invalid-tag">invalid input: '&amp;'</span> Continue.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearResultsForNewScan()" class="member-name-link">clearResultsForNewScan</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Xóa sạch bảng kết quả và đặt lại các trình xem Evidence Inspector trước khi bắt đầu phiên quét mới.</div>
+<div class="block">Xóa sạch bảng kết quả, reset bộ lọc Host và đặt lại trình xem Evidence Inspector trước phiên quét mới.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#disposeAuxWindows()" class="member-name-link">disposeAuxWindows</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#demoteEndpoint5xxClusters(ptassistant.model.EndpointTarget,java.lang.String)" class="member-name-link">demoteEndpoint5xxClusters</a><wbr>(<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&nbsp;endpoint,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;infraReason)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Đóng và giải phóng sạch cửa sổ Mini Log phụ trợ khi gỡ hoặc reload Extension khỏi Burp Suite.</div>
+<div class="block">Hạ bậc toàn bộ cụm 5xx của một Endpoint sang Tier LOW trên Swing EDT (chuẩn bị cho Task 8.3).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ensureMonospacedLogFont()" class="member-name-link">ensureMonospacedLogFont</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#disposeAuxWindows()" class="member-name-link">disposeAuxWindows</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Đóng và giải phóng sạch cửa sổ Mini Log phụ trợ khi gỡ hoặc reload Extension khỏi Burp Suite.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ensureMonospacedLogFont()" class="member-name-link">ensureMonospacedLogFont</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Đảm bảo khung Log luôn giữ đúng font chữ Monospaced cỡ 12 (kể cả sau khi Burp áp dụng Theme).</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAuthExpireThreshold()" class="member-name-link">getAuthExpireThreshold</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDelayMs()" class="member-name-link">getDelayMs</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBaselineTimeoutSeconds()" class="member-name-link">getBaselineTimeoutSeconds</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JDialog.html" title="class or interface in javax.swing" class="external-link">JDialog</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLogDialog()" class="member-name-link">getLogDialog</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getClustersSnapshotSafe()" class="member-name-link">getClustersSnapshotSafe</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentSourceLabelSafe()" class="member-name-link">getCurrentSourceLabelSafe</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDelayMs()" class="member-name-link">getDelayMs</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFilterConfig()" class="member-name-link">getFilterConfig</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Trả về bản sao cấu hình bộ lọc hiện tại (an toàn gọi từ mọi luồng).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHealthCheckThreshold()" class="member-name-link">getHealthCheckThreshold</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHiddenParamsCountSafe()" class="member-name-link">getHiddenParamsCountSafe</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLiveDashboardBridge()" class="member-name-link">getLiveDashboardBridge</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JDialog.html" title="class or interface in javax.swing" class="external-link">JDialog</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLogDialog()" class="member-name-link">getLogDialog</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Trả về cửa sổ Mini Log để Burp có thể đồng bộ Dark/Light Theme.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSelectedHost()" class="member-name-link">getSelectedHost</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRateLimitThreshold()" class="member-name-link">getRateLimitThreshold</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSelectedHosts()" class="member-name-link">getSelectedHosts</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Lấy Host đang được chọn trên JComboBox một cách an toàn luồng.</div>
+<div class="block">Trả về tập các Host hợp lệ đang được tick chọn trên bảng "1A.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSelectedTargetsForScan()" class="member-name-link">getSelectedTargetsForScan</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Trả về danh sách EndpointTarget chỉ chứa đúng các tham số được tick chọn trên bảng (an toàn gọi từ mọi thread).</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSelectedUniqueEndpointsForBaseline()" class="member-name-link">getSelectedUniqueEndpointsForBaseline</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Trả về danh sách EndpointTarget duy nhất đang được tick (giữ tham chiếu gốc để cập nhật Base Status / Health).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getThreads()" class="member-name-link">getThreads</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getThreads()" class="member-name-link">getThreads</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTotalRawRequestsCountSafe()" class="member-name-link">getTotalRawRequestsCountSafe</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAppendExtensionEnabled()" class="member-name-link">isAppendExtensionEnabled</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPreservePrefixEnabled()" class="member-name-link">isPreservePrefixEnabled</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isHostTableEmpty()" class="member-name-link">isHostTableEmpty</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Kiểm tra bảng Host hiện có đang hoàn toàn trống (chưa có dữ liệu nạp từ Proxy History) hay không.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPreservePrefixEnabled()" class="member-name-link">isPreservePrefixEnabled</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isStopOnConfirmedEnabled()" class="member-name-link">isStopOnConfirmedEnabled</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadDiscoveredTargets(java.lang.String,java.util.List)" class="member-name-link">loadDiscoveredTargets</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;sourceTitle,
@@ -239,34 +309,66 @@ loadScripts(document, 'script');</script>
  cập nhật nhãn thống kê và kích hoạt nút "2.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#notifyEndpointBaselineUpdated(ptassistant.model.EndpointTarget,boolean)" class="member-name-link">notifyEndpointBaselineUpdated</a><wbr>(<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&nbsp;endpoint,
+ boolean&nbsp;autoUncheckIfUnreachable)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Cập nhật bảng 1B ngay sau khi capture baseline cho 1 Endpoint và tự động bỏ tick nếu UNREACHABLE.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCaptureBaselinesListener(java.awt.event.ActionListener)" class="member-name-link">setCaptureBaselinesListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCollectHostInputsListener(java.awt.event.ActionListener)" class="member-name-link">setCollectHostInputsListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setProgressStatus(int,int,java.lang.String)" class="member-name-link">setProgressStatus</a><wbr>(int&nbsp;completed,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFilterChangedListener(java.awt.event.ActionListener)" class="member-name-link">setFilterChangedListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHiddenParamsCountSupplier(java.util.function.IntSupplier)" class="member-name-link">setHiddenParamsCountSupplier</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/IntSupplier.html" title="class or interface in java.util.function" class="external-link">IntSupplier</a>&nbsp;hiddenParamsCountSupplier)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPauseContinueListener(java.awt.event.ActionListener)" class="member-name-link">setPauseContinueListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setProgressStatus(int,int,java.lang.String)" class="member-name-link">setProgressStatus</a><wbr>(int&nbsp;completed,
  int&nbsp;total,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;statusText)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Cập nhật nhãn trạng thái tùy chỉnh trên thanh JProgressBar (ví dụ: Capturing Baseline / Completed / Stopped).</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Cập nhật nhãn trạng thái tùy chỉnh trên thanh JProgressBar (ví dụ: Capturing Baselines / Completed / Stopped).</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRefreshAuthListener(java.awt.event.ActionListener)" class="member-name-link">setRefreshAuthListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRefreshHostsListener(java.awt.event.ActionListener)" class="member-name-link">setRefreshHostsListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRunningState(boolean)" class="member-name-link">setRunningState</a><wbr>(boolean&nbsp;isRunning)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Khóa/mở các điều khiển và bảng chọn tham số khi bắt đầu hoặc kết thúc phiên quét.</div>
+<div class="block">Tương thích ngược: chuyển tiếp sang setScanState(RUNNING / IDLE).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setStartScanListener(java.awt.event.ActionListener)" class="member-name-link">setStartScanListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setScanState(ptassistant.ui.MainTabPanel.ScanUiState)" class="member-name-link">setScanState</a><wbr>(<a href="MainTabPanel.ScanUiState.html" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a>&nbsp;state)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Khóa/mở các điều khiển và bảng chọn tương ứng 3 trạng thái IDLE / RUNNING / PAUSED.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setStopListener(java.awt.event.ActionListener)" class="member-name-link">setStopListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setStartScanListener(java.awt.event.ActionListener)" class="member-name-link">setStartScanListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateHostList(java.util.List,java.lang.String)" class="member-name-link">updateHostList</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;hosts,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;preferredHost)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setStopListener(java.awt.event.ActionListener)" class="member-name-link">setStopListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showOperationalAlert(java.lang.String,java.lang.String)" class="member-name-link">showOperationalAlert</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;alertType,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Hiển thị thanh cảnh báo vận hành gọn 1 dòng ngay dưới thanh NORTH (không bật JOptionPane chặn luồng).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateHostEntries(java.util.List,java.util.Set)" class="member-name-link">updateHostEntries</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a>&gt;&nbsp;entries,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;preferredSelectedHosts)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Cập nhật danh sách Host trên JComboBox, ưu tiên chọn preferredHost (nếu có) hoặc giữ lựa chọn cũ / chọn Host mới nhất.</div>
+<div class="block">Cập nhật bảng "1A.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateProgress(int,int,int)" class="member-name-link">updateProgress</a><wbr>(int&nbsp;completed,
@@ -320,6 +422,13 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="getFilterConfig()">
+<h3>getFilterConfig</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../collector/HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></span>&nbsp;<span class="element-name">getFilterConfig</span>()</div>
+<div class="block">Trả về bản sao cấu hình bộ lọc hiện tại (an toàn gọi từ mọi luồng).</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getLogDialog()">
 <h3>getLogDialog</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JDialog.html" title="class or interface in javax.swing" class="external-link">JDialog</a></span>&nbsp;<span class="element-name">getLogDialog</span>()</div>
@@ -344,29 +453,45 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="clearResultsForNewScan()">
 <h3>clearResultsForNewScan</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearResultsForNewScan</span>()</div>
-<div class="block">Xóa sạch bảng kết quả và đặt lại các trình xem Evidence Inspector trước khi bắt đầu phiên quét mới.</div>
+<div class="block">Xóa sạch bảng kết quả, reset bộ lọc Host và đặt lại trình xem Evidence Inspector trước phiên quét mới.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="addScanResultRow(ptassistant.model.ScanResultItem)">
 <h3>addScanResultRow</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addScanResultRow</span><wbr><span class="parameters">(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item)</span></div>
-<div class="block">Thêm 1 dòng kết quả mới vào bảng "2. Scan Results" theo thời gian thực.</div>
+<div class="block">Thêm 1 dòng kết quả mới vào bảng "2. Scan Results" theo cụm ClusterKey và cập nhật ComboBox lọc Host.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="updateHostList(java.util.List,java.lang.String)">
-<h3>updateHostList</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateHostList</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;hosts,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;preferredHost)</span></div>
-<div class="block">Cập nhật danh sách Host trên JComboBox, ưu tiên chọn preferredHost (nếu có) hoặc giữ lựa chọn cũ / chọn Host mới nhất.</div>
+<section class="detail" id="demoteEndpoint5xxClusters(ptassistant.model.EndpointTarget,java.lang.String)">
+<h3>demoteEndpoint5xxClusters</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">demoteEndpoint5xxClusters</span><wbr><span class="parameters">(<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&nbsp;endpoint,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;infraReason)</span></div>
+<div class="block">Hạ bậc toàn bộ cụm 5xx của một Endpoint sang Tier LOW trên Swing EDT (chuẩn bị cho Task 8.3).</div>
 </section>
 </li>
 <li>
-<section class="detail" id="getSelectedHost()">
-<h3>getSelectedHost</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getSelectedHost</span>()</div>
-<div class="block">Lấy Host đang được chọn trên JComboBox một cách an toàn luồng.</div>
+<section class="detail" id="updateHostEntries(java.util.List,java.util.Set)">
+<h3>updateHostEntries</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateHostEntries</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../collector/HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a>&gt;&nbsp;entries,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;preferredSelectedHosts)</span></div>
+<div class="block">Cập nhật bảng "1A. Target Sources (Multi-Host)", bảo toàn các lựa chọn checkbox cũ của người dùng
+ và mặc định tick sẵn các Host hợp lệ khi mới nạp lần đầu.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSelectedHosts()">
+<h3>getSelectedHosts</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getSelectedHosts</span>()</div>
+<div class="block">Trả về tập các Host hợp lệ đang được tick chọn trên bảng "1A. Target Sources" (an toàn mọi luồng).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isHostTableEmpty()">
+<h3>isHostTableEmpty</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isHostTableEmpty</span>()</div>
+<div class="block">Kiểm tra bảng Host hiện có đang hoàn toàn trống (chưa có dữ liệu nạp từ Proxy History) hay không.</div>
 </section>
 </li>
 <li>
@@ -376,6 +501,33 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;&nbsp;allTargets)</span></div>
 <div class="block">Đổ danh sách EndpointTarget thu thập được vào bảng Injectable Inputs,
  cập nhật nhãn thống kê và kích hoạt nút "2. Start Scan" nếu có ít nhất 1 tham số.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="appendDiscoveredParameters(java.util.List)">
+<h3>appendDiscoveredParameters</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">appendDiscoveredParameters</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/HiddenParamResult.html" title="class in ptassistant.model">HiddenParamResult</a>&gt;&nbsp;selectedResults)</span></div>
+<div class="block">Bổ sung các tham số ẩn đã chọn từ Tab "2. Hidden Param Discovery" vào bảng 1B. Injectable Inputs
+ mà không ghi đè các dòng hiện có và chống trùng lặp.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>số lượng tham số mới thực sự được thêm vào bảng</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getSelectedUniqueEndpointsForBaseline()">
+<h3>getSelectedUniqueEndpointsForBaseline</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;</span>&nbsp;<span class="element-name">getSelectedUniqueEndpointsForBaseline</span>()</div>
+<div class="block">Trả về danh sách EndpointTarget duy nhất đang được tick (giữ tham chiếu gốc để cập nhật Base Status / Health).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="notifyEndpointBaselineUpdated(ptassistant.model.EndpointTarget,boolean)">
+<h3>notifyEndpointBaselineUpdated</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">notifyEndpointBaselineUpdated</span><wbr><span class="parameters">(<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&nbsp;endpoint,
+ boolean&nbsp;autoUncheckIfUnreachable)</span></div>
+<div class="block">Cập nhật bảng 1B ngay sau khi capture baseline cho 1 Endpoint và tự động bỏ tick nếu UNREACHABLE.</div>
 </section>
 </li>
 <li>
@@ -410,6 +562,18 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="getBaselineTimeoutSeconds()">
+<h3>getBaselineTimeoutSeconds</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBaselineTimeoutSeconds</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isStopOnConfirmedEnabled()">
+<h3>isStopOnConfirmedEnabled</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isStopOnConfirmedEnabled</span>()</div>
+</section>
+</li>
+<li>
 <section class="detail" id="appendLog(java.lang.String)">
 <h3>appendLog</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">appendLog</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
@@ -431,14 +595,60 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setProgressStatus</span><wbr><span class="parameters">(int&nbsp;completed,
  int&nbsp;total,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;statusText)</span></div>
-<div class="block">Cập nhật nhãn trạng thái tùy chỉnh trên thanh JProgressBar (ví dụ: Capturing Baseline / Completed / Stopped).</div>
+<div class="block">Cập nhật nhãn trạng thái tùy chỉnh trên thanh JProgressBar (ví dụ: Capturing Baselines / Completed / Stopped).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setScanState(ptassistant.ui.MainTabPanel.ScanUiState)">
+<h3>setScanState</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setScanState</span><wbr><span class="parameters">(<a href="MainTabPanel.ScanUiState.html" title="enum class in ptassistant.ui">MainTabPanel.ScanUiState</a>&nbsp;state)</span></div>
+<div class="block">Khóa/mở các điều khiển và bảng chọn tương ứng 3 trạng thái IDLE / RUNNING / PAUSED.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="setRunningState(boolean)">
 <h3>setRunningState</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRunningState</span><wbr><span class="parameters">(boolean&nbsp;isRunning)</span></div>
-<div class="block">Khóa/mở các điều khiển và bảng chọn tham số khi bắt đầu hoặc kết thúc phiên quét.</div>
+<div class="block">Tương thích ngược: chuyển tiếp sang setScanState(RUNNING / IDLE).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHealthCheckThreshold()">
+<h3>getHealthCheckThreshold</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getHealthCheckThreshold</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getRateLimitThreshold()">
+<h3>getRateLimitThreshold</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getRateLimitThreshold</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAuthExpireThreshold()">
+<h3>getAuthExpireThreshold</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getAuthExpireThreshold</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="showOperationalAlert(java.lang.String,java.lang.String)">
+<h3>showOperationalAlert</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showOperationalAlert</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;alertType,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
+<div class="block">Hiển thị thanh cảnh báo vận hành gọn 1 dòng ngay dưới thanh NORTH (không bật JOptionPane chặn luồng).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="clearOperationalAlert()">
+<h3>clearOperationalAlert</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearOperationalAlert</span>()</div>
+<div class="block">Ẩn thanh cảnh báo vận hành và khôi phục giao diện mặc định cho nút Refresh Auth <span class="invalid-tag">invalid input: '&amp;'</span> Continue.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setFilterChangedListener(java.awt.event.ActionListener)">
+<h3>setFilterChangedListener</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setFilterChangedListener</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</span></div>
 </section>
 </li>
 <li>
@@ -454,15 +664,69 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="setCaptureBaselinesListener(java.awt.event.ActionListener)">
+<h3>setCaptureBaselinesListener</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setCaptureBaselinesListener</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</span></div>
+</section>
+</li>
+<li>
 <section class="detail" id="setStartScanListener(java.awt.event.ActionListener)">
 <h3>setStartScanListener</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setStartScanListener</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</span></div>
 </section>
 </li>
 <li>
+<section class="detail" id="setPauseContinueListener(java.awt.event.ActionListener)">
+<h3>setPauseContinueListener</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setPauseContinueListener</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="setRefreshAuthListener(java.awt.event.ActionListener)">
+<h3>setRefreshAuthListener</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRefreshAuthListener</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</span></div>
+</section>
+</li>
+<li>
 <section class="detail" id="setStopListener(java.awt.event.ActionListener)">
 <h3>setStopListener</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setStopListener</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionListener.html" title="class or interface in java.awt.event" class="external-link">ActionListener</a>&nbsp;listener)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="setHiddenParamsCountSupplier(java.util.function.IntSupplier)">
+<h3>setHiddenParamsCountSupplier</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setHiddenParamsCountSupplier</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/IntSupplier.html" title="class or interface in java.util.function" class="external-link">IntSupplier</a>&nbsp;hiddenParamsCountSupplier)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="getLiveDashboardBridge()">
+<h3>getLiveDashboardBridge</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a></span>&nbsp;<span class="element-name">getLiveDashboardBridge</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getClustersSnapshotSafe()">
+<h3>getClustersSnapshotSafe</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a>&gt;</span>&nbsp;<span class="element-name">getClustersSnapshotSafe</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTotalRawRequestsCountSafe()">
+<h3>getTotalRawRequestsCountSafe</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getTotalRawRequestsCountSafe</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHiddenParamsCountSafe()">
+<h3>getHiddenParamsCountSafe</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getHiddenParamsCountSafe</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCurrentSourceLabelSafe()">
+<h3>getCurrentSourceLabelSafe</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getCurrentSourceLabelSafe</span>()</div>
 </section>
 </li>
 </ul>

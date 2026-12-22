@@ -91,9 +91,12 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">ScanManager</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Bộ điều phối quét đa luồng (Coordinator + FixedThreadPool PT-Worker-1..N).
- Quản lý thiết lập Fresh Baseline tuần tự, sinh chuỗi kiểm thử theo ngữ cảnh từng tham số
- qua ContextInputBuilder, đẩy kết quả trực tiếp lên bảng "2. Scan Results" và dừng an toàn khi bấm Stop / gỡ Extension.</div>
+<div class="block">Bộ điều phối quét đa luồng đa Host (Coordinator + Baseline Pool + Worker Pool xen kẽ).
+ - Hỗ trợ Capture Baselines độc lập (Timeout cấu hình + 1 Retry tự động, bỏ tick nếu UNREACHABLE) và tái sử dụng.
+ - Hỗ trợ Pause / Continue 3 trạng thái, chỉnh động Threads (scale-up/scale-down ThreadPoolExecutor) <span class="invalid-tag">invalid input: '&amp;'</span> Delay(ms).
+ - Hỗ trợ Stop param on Confirmed (bỏ qua payload còn lại của cặp Endpoint+Param ngay khi đạt CONFIRMED).
+ - Tích hợp Health Guard (5xx Re-probe + Exponential Backoff + Dead Demotion, 429/503 Rate-Limit Auto-Pause)
+   và Auth Expiry Detection + Refresh Auth <span class="invalid-tag">invalid input: '&amp;'</span> Continue từ Proxy History.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -118,34 +121,70 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCollectedResults()" class="member-name-link">getCollectedResults</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureBaselinesStandalone(java.util.List,long)" class="member-name-link">captureBaselinesStandalone</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;&nbsp;endpoints,
+ long&nbsp;timeoutMs)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Thu thập trước Fresh Baseline <span class="invalid-tag">invalid input: '&amp;'</span> Error Baseline độc lập theo timeout cấu hình (cộng 1 lần tự thử lại),
+ đánh dấu READY hoặc UNREACHABLE (và tự bỏ tick Inject? nếu UNREACHABLE).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCollectedResults()" class="member-name-link">getCollectedResults</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Trả về bản sao danh sách kết quả đã thu thập được một cách an toàn luồng.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isAuthExpiredResponse(burp.api.montoya.http.message.responses.HttpResponse)" class="member-name-link">isAuthExpiredResponse</a><wbr>(burp.api.montoya.http.message.responses.HttpResponse&nbsp;resp)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Kiểm tra phản hồi có dấu hiệu hết hạn phiên đăng nhập (401 hoặc Redirect tới trang login/signin/auth) hay không.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isRunning()" class="member-name-link">isRunning</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPaused()" class="member-name-link">isPaused</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isRunning()" class="member-name-link">isRunning</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pauseScan()" class="member-name-link">pauseScan</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tạm dừng phiên quét đang chạy ở bước Worker (không dừng tiến trình đang bay dở, giữ nguyên trạng thái để chỉnh Threads/Delay).</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shutdown()" class="member-name-link">shutdown</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#refreshAuthAndContinue(int,int)" class="member-name-link">refreshAuthAndContinue</a><wbr>(int&nbsp;newThreads,
+ int&nbsp;newDelayMs)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Giải phóng toàn bộ luồng ngầm an toàn khi người dùng gỡ hoặc reload Extension trong Burp Suite.</div>
+<div class="block">Làm mới Cookie/Authorization từ Proxy History (trên luồng nền) cho các Host hết hạn phiên (hoặc toàn bộ Host đang quét),
+ áp dụng vào hostAuthOverrides và tự động tiếp tục phiên quét nếu tìm thấy Auth hợp lệ mới.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startBatchScan(java.util.List,java.lang.String)" class="member-name-link">startBatchScan</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;&nbsp;targets,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;triggerTitle)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resumeScan(int,int)" class="member-name-link">resumeScan</a><wbr>(int&nbsp;newThreads,
+ int&nbsp;newDelayMs)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Khởi chạy một phiên quét mới trên luồng Coordinator-Thread.</div>
+<div class="block">Tiếp tục phiên quét đang PAUSED với cấu hình Threads và Delay (ms) mới nhất.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stopScan()" class="member-name-link">stopScan</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLiveDashboardBridge(ptassistant.integration.LiveDashboardBridge)" class="member-name-link">setLiveDashboardBridge</a><wbr>(<a href="../integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a>&nbsp;liveBridge)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shutdown()" class="member-name-link">shutdown</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Giải phóng toàn bộ luồng ngầm an toàn khi người dùng gỡ hoặc reload Extension trong Burp Suite.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startBatchScan(java.util.List,java.lang.String)" class="member-name-link">startBatchScan</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;&nbsp;targets,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;triggerTitle)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Khởi chạy một phiên quét mới trên luồng Coordinator-Thread.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stopScan()" class="member-name-link">stopScan</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Dừng phiên quét hiện tại theo yêu cầu từ nút Stop trên giao diện.</div>
 </div>
 </div>
@@ -189,10 +228,25 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="setLiveDashboardBridge(ptassistant.integration.LiveDashboardBridge)">
+<h3>setLiveDashboardBridge</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setLiveDashboardBridge</span><wbr><span class="parameters">(<a href="../integration/LiveDashboardBridge.html" title="class in ptassistant.integration">LiveDashboardBridge</a>&nbsp;liveBridge)</span></div>
+</section>
+</li>
+<li>
 <section class="detail" id="getCollectedResults()">
 <h3>getCollectedResults</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&gt;</span>&nbsp;<span class="element-name">getCollectedResults</span>()</div>
 <div class="block">Trả về bản sao danh sách kết quả đã thu thập được một cách an toàn luồng.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="captureBaselinesStandalone(java.util.List,long)">
+<h3>captureBaselinesStandalone</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">captureBaselinesStandalone</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&gt;&nbsp;endpoints,
+ long&nbsp;timeoutMs)</span></div>
+<div class="block">Thu thập trước Fresh Baseline <span class="invalid-tag">invalid input: '&amp;'</span> Error Baseline độc lập theo timeout cấu hình (cộng 1 lần tự thử lại),
+ đánh dấu READY hoặc UNREACHABLE (và tự bỏ tick Inject? nếu UNREACHABLE).</div>
 </section>
 </li>
 <li>
@@ -202,6 +256,43 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;triggerTitle)</span></div>
 <div class="block">Khởi chạy một phiên quét mới trên luồng Coordinator-Thread.
  Nếu đang có phiên quét khác chạy thì từ chối chạy chồng và ghi thông báo lên Log.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isPaused()">
+<h3>isPaused</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isPaused</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pauseScan()">
+<h3>pauseScan</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">pauseScan</span>()</div>
+<div class="block">Tạm dừng phiên quét đang chạy ở bước Worker (không dừng tiến trình đang bay dở, giữ nguyên trạng thái để chỉnh Threads/Delay).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="refreshAuthAndContinue(int,int)">
+<h3>refreshAuthAndContinue</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">refreshAuthAndContinue</span><wbr><span class="parameters">(int&nbsp;newThreads,
+ int&nbsp;newDelayMs)</span></div>
+<div class="block">Làm mới Cookie/Authorization từ Proxy History (trên luồng nền) cho các Host hết hạn phiên (hoặc toàn bộ Host đang quét),
+ áp dụng vào hostAuthOverrides và tự động tiếp tục phiên quét nếu tìm thấy Auth hợp lệ mới.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isAuthExpiredResponse(burp.api.montoya.http.message.responses.HttpResponse)">
+<h3>isAuthExpiredResponse</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAuthExpiredResponse</span><wbr><span class="parameters">(burp.api.montoya.http.message.responses.HttpResponse&nbsp;resp)</span></div>
+<div class="block">Kiểm tra phản hồi có dấu hiệu hết hạn phiên đăng nhập (401 hoặc Redirect tới trang login/signin/auth) hay không.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="resumeScan(int,int)">
+<h3>resumeScan</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">resumeScan</span><wbr><span class="parameters">(int&nbsp;newThreads,
+ int&nbsp;newDelayMs)</span></div>
+<div class="block">Tiếp tục phiên quét đang PAUSED với cấu hình Threads và Delay (ms) mới nhất.</div>
 </section>
 </li>
 <li>

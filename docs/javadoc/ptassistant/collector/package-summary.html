@@ -90,12 +90,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Tầng Động cơ Kiểm thử Đa luồng &amp; Phân tích Phản hồi 2 Lớp.</div>
 </div>
-<div class="col-first even-row-color"><a href="../model/package-summary.html">ptassistant.model</a></div>
+<div class="col-first even-row-color"><a href="../integration/package-summary.html">ptassistant.integration</a></div>
 <div class="col-last even-row-color">
+<div class="block">Optional integration bridge for syncing scan runs, live progress, clusters,
+ and operational alerts to the companion PT Assistant DevSecOps Dashboard.</div>
+</div>
+<div class="col-first odd-row-color"><a href="../model/package-summary.html">ptassistant.model</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Tầng Mô hình Dữ liệu In-Memory an toàn đa luồng.</div>
 </div>
-<div class="col-first odd-row-color"><a href="../ui/package-summary.html">ptassistant.ui</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="../ui/package-summary.html">ptassistant.ui</a></div>
+<div class="col-last even-row-color">
 <div class="block">Tầng Giao diện Người dùng Swing 3 Tầng tích hợp trong Burp Suite.</div>
 </div>
 </div>
@@ -103,7 +108,8 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="caption"><span>Classes</span></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
+<div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
@@ -111,9 +117,18 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Bộ thu thập và lọc tự động các Host <span class="invalid-tag">invalid input: '&amp;'</span> Endpoint từ Burp Proxy HTTP History.</div>
 </div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="HistoryCollector.FilterConfig.html" title="class in ptassistant.collector">HistoryCollector.FilterConfig</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Cấu hình bộ lọc thu thập đa Host và tham số đầu vào (an toàn đa luồng).</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab4"><a href="HistoryCollector.HostEntry.html" title="class in ptassistant.collector">HistoryCollector.HostEntry</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="block">Bản ghi đại diện cho 1 Host phát hiện được trong Proxy History kèm thống kê và lý do lọc (nếu có).</div>
+</div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ParamExtractor.html" title="class in ptassistant.collector">ParamExtractor</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Bộ trích xuất các tham số được hỗ trợ (URL Query và POST Body x-www-form-urlencoded) từ HTTP Request.</div>
+</div>
 </div>
 </div>
 </div>

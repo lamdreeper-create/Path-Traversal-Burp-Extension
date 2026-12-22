@@ -1,5 +1,6 @@
 ptassistant
 ptassistant.collector
 ptassistant.engine
+ptassistant.integration
 ptassistant.model
 ptassistant.ui

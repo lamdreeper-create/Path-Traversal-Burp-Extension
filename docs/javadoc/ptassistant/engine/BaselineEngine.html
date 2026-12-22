@@ -38,7 +38,7 @@ loadScripts(document, 'script');</script>
 <p>Summary:</p>
 <ul>
 <li>Nested</li>
-<li>Field</li>
+<li><a href="#field-summary">Field</a></li>
 <li><a href="#constructor-summary">Constr</a></li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
@@ -46,7 +46,7 @@ loadScripts(document, 'script');</script>
 <li>
 <p>Detail:</p>
 <ul>
-<li>Field</li>
+<li><a href="#field-detail">Field</a></li>
 <li><a href="#constructor-detail">Constr</a></li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -58,13 +58,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li>Nested&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-detail">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -92,10 +92,25 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">BaselineEngine</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Engine chịu trách nhiệm gửi lại Request gốc (đã gỡ header cache) để thiết lập Fresh Baseline
- và thu thập Error Baseline cho từng tham số mục tiêu.</div>
+ và thu thập Error Baseline cho từng tham số mục tiêu, kèm cơ chế Timeout + 1 Retry tự động.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final long</code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_BASELINE_TIMEOUT_MS" class="member-name-link">DEFAULT_BASELINE_TIMEOUT_MS</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -114,7 +129,7 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -125,14 +140,43 @@ loadScripts(document, 'script');</script>
  burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
  <a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&nbsp;param)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Thu thập Error Baseline cho một tham số cụ thể bằng chuỗi thăm dò không tồn tại chỉ gồm chữ và số an toàn.</div>
+<div class="block">Phiên bản mặc định sử dụng DEFAULT_BASELINE_TIMEOUT_MS (15 giây).</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">captureFreshBaseline</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api,
- burp.api.montoya.http.message.requests.HttpRequest&nbsp;originalRequest)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureErrorBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,long)" class="member-name-link">captureErrorBaseline</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api,
+ burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+ <a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&nbsp;param,
+ long&nbsp;timeoutMs)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gỡ bỏ các header gây cache 304 Not Modified, gửi lại Request thực tế tới mục tiêu,
- đo thời gian phản hồi và tính toán đầy đủ các chỉ số BaselineProfile.</div>
+<div class="block">Thu thập Error Baseline cho một tham số cụ thể bằng chuỗi thăm dò không tồn tại chỉ gồm chữ và số an toàn,
+ áp dụng timeout cấu hình và thử lại đúng 1 lần nếu lần đầu lỗi/timeout.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest)" class="member-name-link">captureFreshBaseline</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api,
+ burp.api.montoya.http.message.requests.HttpRequest&nbsp;originalRequest)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Phiên bản mặc định sử dụng DEFAULT_BASELINE_TIMEOUT_MS (15 giây).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,long)" class="member-name-link">captureFreshBaseline</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api,
+ burp.api.montoya.http.message.requests.HttpRequest&nbsp;originalRequest,
+ long&nbsp;timeoutMs)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Phiên bản có timeoutMs, không ghi đè AuthHeaders.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,long,ptassistant.model.AuthHeaders)" class="member-name-link">captureFreshBaseline</a><wbr>(burp.api.montoya.MontoyaApi&nbsp;api,
+ burp.api.montoya.http.message.requests.HttpRequest&nbsp;originalRequest,
+ long&nbsp;timeoutMs,
+ <a href="../model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a>&nbsp;authOverride)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gỡ bỏ các header điều kiện cache để buộc server trả về nội dung đầy đủ (tránh 304 Not Modified),
+ áp dụng AuthHeaders override (nếu có) và timeout cấu hình cùng 1 lần retry.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#formatBaseStatus(ptassistant.model.BaselineProfile)" class="member-name-link">formatBaseStatus</a><wbr>(<a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a>&nbsp;profile)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Định dạng tóm tắt trạng thái Baseline gọn để hiển thị trên cột Base Status.</div>
 </div>
 </div>
 </div>
@@ -146,6 +190,28 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="DEFAULT_BASELINE_TIMEOUT_MS">
+<h3>DEFAULT_BASELINE_TIMEOUT_MS</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">DEFAULT_BASELINE_TIMEOUT_MS</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../constant-values.html#ptassistant.engine.BaselineEngine.DEFAULT_BASELINE_TIMEOUT_MS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -170,8 +236,27 @@ loadScripts(document, 'script');</script>
 <h3>captureFreshBaseline</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></span>&nbsp;<span class="element-name">captureFreshBaseline</span><wbr><span class="parameters">(burp.api.montoya.MontoyaApi&nbsp;api,
  burp.api.montoya.http.message.requests.HttpRequest&nbsp;originalRequest)</span></div>
-<div class="block">Gỡ bỏ các header gây cache 304 Not Modified, gửi lại Request thực tế tới mục tiêu,
- đo thời gian phản hồi và tính toán đầy đủ các chỉ số BaselineProfile.</div>
+<div class="block">Phiên bản mặc định sử dụng DEFAULT_BASELINE_TIMEOUT_MS (15 giây).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,long)">
+<h3>captureFreshBaseline</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></span>&nbsp;<span class="element-name">captureFreshBaseline</span><wbr><span class="parameters">(burp.api.montoya.MontoyaApi&nbsp;api,
+ burp.api.montoya.http.message.requests.HttpRequest&nbsp;originalRequest,
+ long&nbsp;timeoutMs)</span></div>
+<div class="block">Phiên bản có timeoutMs, không ghi đè AuthHeaders.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="captureFreshBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,long,ptassistant.model.AuthHeaders)">
+<h3>captureFreshBaseline</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></span>&nbsp;<span class="element-name">captureFreshBaseline</span><wbr><span class="parameters">(burp.api.montoya.MontoyaApi&nbsp;api,
+ burp.api.montoya.http.message.requests.HttpRequest&nbsp;originalRequest,
+ long&nbsp;timeoutMs,
+ <a href="../model/AuthHeaders.html" title="class in ptassistant.model">AuthHeaders</a>&nbsp;authOverride)</span></div>
+<div class="block">Gỡ bỏ các header điều kiện cache để buộc server trả về nội dung đầy đủ (tránh 304 Not Modified),
+ áp dụng AuthHeaders override (nếu có) và timeout cấu hình cùng 1 lần retry.</div>
 </section>
 </li>
 <li>
@@ -180,7 +265,25 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></span>&nbsp;<span class="element-name">captureErrorBaseline</span><wbr><span class="parameters">(burp.api.montoya.MontoyaApi&nbsp;api,
  burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
  <a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&nbsp;param)</span></div>
-<div class="block">Thu thập Error Baseline cho một tham số cụ thể bằng chuỗi thăm dò không tồn tại chỉ gồm chữ và số an toàn.</div>
+<div class="block">Phiên bản mặc định sử dụng DEFAULT_BASELINE_TIMEOUT_MS (15 giây).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="captureErrorBaseline(burp.api.montoya.MontoyaApi,burp.api.montoya.http.message.requests.HttpRequest,ptassistant.model.TargetParameter,long)">
+<h3>captureErrorBaseline</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a></span>&nbsp;<span class="element-name">captureErrorBaseline</span><wbr><span class="parameters">(burp.api.montoya.MontoyaApi&nbsp;api,
+ burp.api.montoya.http.message.requests.HttpRequest&nbsp;baseRequest,
+ <a href="../model/TargetParameter.html" title="class in ptassistant.model">TargetParameter</a>&nbsp;param,
+ long&nbsp;timeoutMs)</span></div>
+<div class="block">Thu thập Error Baseline cho một tham số cụ thể bằng chuỗi thăm dò không tồn tại chỉ gồm chữ và số an toàn,
+ áp dụng timeout cấu hình và thử lại đúng 1 lần nếu lần đầu lỗi/timeout.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="formatBaseStatus(ptassistant.model.BaselineProfile)">
+<h3>formatBaseStatus</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">formatBaseStatus</span><wbr><span class="parameters">(<a href="../model/BaselineProfile.html" title="class in ptassistant.model">BaselineProfile</a>&nbsp;profile)</span></div>
+<div class="block">Định dạng tóm tắt trạng thái Baseline gọn để hiển thị trên cột Base Status.</div>
 </section>
 </li>
 </ul>

@@ -97,8 +97,9 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">ResultsTableModel</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/table/AbstractTableModel.html" title="class or interface in javax.swing.table" class="external-link">AbstractTableModel</a></span></div>
-<div class="block">Mô hình bảng dữ liệu cho "2. Scan Results" gồm 13 cột có kiểu dữ liệu tường minh
- để TableRowSorter sắp xếp chuẩn xác theo số học và chuỗi.</div>
+<div class="block">Mô hình bảng dữ liệu cho "2. Scan Results" lưu trữ theo Cụm đại diện (ResultCluster)
+ gồm 16 cột có kiểu dữ liệu tường minh cho TableRowSorter và hỗ trợ phân tầng 4 Tier.
+ Mọi thao tác trên Model này được thực hiện trên luồng Swing EDT.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -143,46 +144,73 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addResult(ptassistant.model.ScanResultItem)" class="member-name-link">addResult</a><wbr>(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Thêm 1 kết quả mới vào cuối bảng (gọi trên luồng Swing EDT).</div>
+<div class="block">Thêm 1 kết quả mới vào bảng theo ClusterKey (gọi trên luồng Swing EDT):
+ gộp vào cụm có sẵn nếu trùng ClusterKey hoặc tạo cụm đại diện mới.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clear()" class="member-name-link">clear</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Xóa toàn bộ dữ liệu trên bảng (gọi trên luồng Swing EDT).</div>
+<div class="block">Xóa toàn bộ dữ liệu cụm trên bảng (gọi trên luồng Swing EDT).</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;?&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColumnClass(int)" class="member-name-link">getColumnClass</a><wbr>(int&nbsp;columnIndex)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColumnCount()" class="member-name-link">getColumnCount</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#demoteEndpoint5xxToInfraError(ptassistant.model.EndpointTarget,java.lang.String)" class="member-name-link">demoteEndpoint5xxToInfraError</a><wbr>(<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&nbsp;endpoint,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;infraReason)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Hạ bậc các cụm phản hồi HTTP 5xx của một Endpoint sang Tier LOW khi phát hiện lỗi hạ tầng (dùng cho Task 8.3).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getClusterAt(int)" class="member-name-link">getClusterAt</a><wbr>(int&nbsp;modelRow)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Lấy ResultCluster theo chỉ số dòng trong Model (sau khi đã convertRowIndexToModel).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getClustersSnapshot()" class="member-name-link">getClustersSnapshot</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Lấy bản sao danh sách các cụm hiện có trong bảng (gọi trên luồng Swing EDT).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;?&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColumnClass(int)" class="member-name-link">getColumnClass</a><wbr>(int&nbsp;columnIndex)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColumnName(int)" class="member-name-link">getColumnName</a><wbr>(int&nbsp;column)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColumnCount()" class="member-name-link">getColumnCount</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColumnName(int)" class="member-name-link">getColumnName</a><wbr>(int&nbsp;column)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCountByTier(java.lang.String)" class="member-name-link">getCountByTier</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tier)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Đếm số lượng cụm thuộc một Tier chỉ định (CONFIRMED / NOTABLE / LOW / NORMAL).</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNotableCount()" class="member-name-link">getNotableCount</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Đếm số lượng bản ghi được đánh dấu là NOTABLE.</div>
+<div class="block">Đếm số lượng cụm đáng chú ý (CONFIRMED + NOTABLE) để tương thích các bộ gọi cũ.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getResultAt(int)" class="member-name-link">getResultAt</a><wbr>(int&nbsp;modelRow)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Lấy ScanResultItem theo chỉ số dòng trong Model (sau khi đã convertRowIndexToModel).</div>
+<div class="block">Lấy ScanResultItem đại diện của cụm tại chỉ số dòng trong Model.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRowCount()" class="member-name-link">getRowCount</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getValueAt(int,int)" class="member-name-link">getValueAt</a><wbr>(int&nbsp;rowIndex,
- int&nbsp;columnIndex)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCellEditable(int,int)" class="member-name-link">isCellEditable</a><wbr>(int&nbsp;rowIndex,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTotalRawRequestsCount()" class="member-name-link">getTotalRawRequestsCount</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tính tổng số gói tin thô (Raw Requests) đã gộp trong toàn bộ các cụm.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getValueAt(int,int)" class="member-name-link">getValueAt</a><wbr>(int&nbsp;rowIndex,
  int&nbsp;columnIndex)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCellEditable(int,int)" class="member-name-link">isCellEditable</a><wbr>(int&nbsp;rowIndex,
+ int&nbsp;columnIndex)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -220,29 +248,66 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="addResult(ptassistant.model.ScanResultItem)">
 <h3>addResult</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addResult</span><wbr><span class="parameters">(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item)</span></div>
-<div class="block">Thêm 1 kết quả mới vào cuối bảng (gọi trên luồng Swing EDT).</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></span>&nbsp;<span class="element-name">addResult</span><wbr><span class="parameters">(<a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a>&nbsp;item)</span></div>
+<div class="block">Thêm 1 kết quả mới vào bảng theo ClusterKey (gọi trên luồng Swing EDT):
+ gộp vào cụm có sẵn nếu trùng ClusterKey hoặc tạo cụm đại diện mới.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="clear()">
 <h3>clear</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clear</span>()</div>
-<div class="block">Xóa toàn bộ dữ liệu trên bảng (gọi trên luồng Swing EDT).</div>
+<div class="block">Xóa toàn bộ dữ liệu cụm trên bảng (gọi trên luồng Swing EDT).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getClustersSnapshot()">
+<h3>getClustersSnapshot</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a>&gt;</span>&nbsp;<span class="element-name">getClustersSnapshot</span>()</div>
+<div class="block">Lấy bản sao danh sách các cụm hiện có trong bảng (gọi trên luồng Swing EDT).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getClusterAt(int)">
+<h3>getClusterAt</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/ResultCluster.html" title="class in ptassistant.model">ResultCluster</a></span>&nbsp;<span class="element-name">getClusterAt</span><wbr><span class="parameters">(int&nbsp;modelRow)</span></div>
+<div class="block">Lấy ResultCluster theo chỉ số dòng trong Model (sau khi đã convertRowIndexToModel).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getResultAt(int)">
 <h3>getResultAt</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/ScanResultItem.html" title="class in ptassistant.model">ScanResultItem</a></span>&nbsp;<span class="element-name">getResultAt</span><wbr><span class="parameters">(int&nbsp;modelRow)</span></div>
-<div class="block">Lấy ScanResultItem theo chỉ số dòng trong Model (sau khi đã convertRowIndexToModel).</div>
+<div class="block">Lấy ScanResultItem đại diện của cụm tại chỉ số dòng trong Model.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTotalRawRequestsCount()">
+<h3>getTotalRawRequestsCount</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getTotalRawRequestsCount</span>()</div>
+<div class="block">Tính tổng số gói tin thô (Raw Requests) đã gộp trong toàn bộ các cụm.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCountByTier(java.lang.String)">
+<h3>getCountByTier</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCountByTier</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tier)</span></div>
+<div class="block">Đếm số lượng cụm thuộc một Tier chỉ định (CONFIRMED / NOTABLE / LOW / NORMAL).</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getNotableCount()">
 <h3>getNotableCount</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getNotableCount</span>()</div>
-<div class="block">Đếm số lượng bản ghi được đánh dấu là NOTABLE.</div>
+<div class="block">Đếm số lượng cụm đáng chú ý (CONFIRMED + NOTABLE) để tương thích các bộ gọi cũ.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="demoteEndpoint5xxToInfraError(ptassistant.model.EndpointTarget,java.lang.String)">
+<h3>demoteEndpoint5xxToInfraError</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">demoteEndpoint5xxToInfraError</span><wbr><span class="parameters">(<a href="../model/EndpointTarget.html" title="class in ptassistant.model">EndpointTarget</a>&nbsp;endpoint,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;infraReason)</span></div>
+<div class="block">Hạ bậc các cụm phản hồi HTTP 5xx của một Endpoint sang Tier LOW khi phát hiện lỗi hạ tầng (dùng cho Task 8.3).</div>
 </section>
 </li>
 <li>

@@ -127,19 +127,13 @@ public final class DashboardPayloadBuilder {
                 }
                 exportableClusters.add(cluster);
                 ScanResultItem rep = cluster.getRepresentativeItem();
-                String hostWithPort = formatHostWithPort(rep.getSentRequest(), rep.getHost());
+                HttpRequest base = targetRequest(rep);
+                String hostWithPort = formatHostWithPort(base, rep.getHost());
                 hostSet.add(hostWithPort);
-
-                String method = (rep.getSentRequest() != null && rep.getSentRequest().method() != null)
-                        ? rep.getSentRequest().method().toUpperCase(Locale.ROOT)
-                        : "GET";
-                String cleanPath = (rep.getSentRequest() != null)
-                        ? HistoryCollector.extractCleanPath(rep.getSentRequest())
-                        : "/";
                 String targetKey = buildTargetKey(
                         hostWithPort,
-                        method,
-                        cleanPath,
+                        base.method(),
+                        HistoryCollector.extractCleanPath(base),
                         rep.getParameter().getName(),
                         rep.getParameter().getType().name()
                 );
@@ -255,7 +249,7 @@ public final class DashboardPayloadBuilder {
         List<ResultCluster> exportable = filterExportableClusters(finalClusters, includeLowTier);
         for (ResultCluster cluster : exportable) {
             ScanResultItem rep = cluster.getRepresentativeItem();
-            String hostWithPort = formatHostWithPort(rep.getSentRequest(), rep.getHost());
+            String hostWithPort = formatHostWithPort(targetRequest(rep), rep.getHost());
             hostSet.add(hostWithPort);
         }
 
@@ -363,17 +357,21 @@ public final class DashboardPayloadBuilder {
         sb.append("}");
     }
 
+    private static HttpRequest targetRequest(ScanResultItem rep) {
+        HttpRequest base = rep.getEndpoint().getBaseRequest();
+        return base != null ? base : rep.getSentRequest();
+    }
+
     private static void appendClusterJson(StringBuilder sb, ResultCluster cluster) {
         ScanResultItem rep = cluster.getRepresentativeItem();
         HttpRequest sentReq = rep.getSentRequest();
-        String hostWithPort = formatHostWithPort(sentReq, rep.getHost());
-        String method = (sentReq != null && sentReq.method() != null)
-                ? sentReq.method().toUpperCase(Locale.ROOT)
-                : "GET";
-        String cleanPath = (sentReq != null) ? HistoryCollector.extractCleanPath(sentReq) : "/";
-        String endpointLabel = (rep.getEndpointLabel() != null && !rep.getEndpointLabel().isBlank())
-                ? rep.getEndpointLabel()
-                : (method + " " + cleanPath);
+        HttpRequest base = targetRequest(rep);
+        String hostWithPort = formatHostWithPort(base, rep.getHost());
+        String method = base.method() == null || base.method().isBlank()
+                ? "GET" : base.method().trim().toUpperCase(Locale.ROOT);
+        String cleanPath = HistoryCollector.extractCleanPath(base);
+        if (cleanPath == null || cleanPath.isBlank()) cleanPath = "/";
+        String endpointLabel = method + " " + cleanPath;
 
         String clusterKey = normalizeClusterKeyHost(cluster.getClusterKey(), rep.getHost(), hostWithPort);
         if (clusterKey.isEmpty()) {

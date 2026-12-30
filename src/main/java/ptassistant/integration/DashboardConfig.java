@@ -51,6 +51,8 @@ public class DashboardConfig {
 
     public static Path defaultConfigPath() {
         String userHome = System.getProperty("user.home", ".");
+        String override = System.getenv("PT_ASSISTANT_CONFIG_PATH");
+        if (override != null && !override.isBlank()) return Path.of(override.trim());
         return Path.of(userHome, ".pt-assistant", "dashboard.properties");
     }
 
@@ -115,6 +117,11 @@ public class DashboardConfig {
             Files.createDirectories(parent);
         }
         Properties props = new Properties();
+        if (Files.isRegularFile(configFile)) {
+            try (Reader reader = Files.newBufferedReader(configFile, StandardCharsets.UTF_8)) {
+                props.load(reader);
+            }
+        }
         props.setProperty(KEY_URL, dashboardUrl);
         props.setProperty(KEY_API_KEY, apiKey);
         props.setProperty(KEY_PROJECT_SLUG, projectSlug);

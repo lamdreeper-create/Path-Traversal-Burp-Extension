@@ -594,7 +594,7 @@ def test_periodic_digest_anti_alert_fatigue_silent_no_delta(client_ctx: TestClie
     assert d3["notification"]["payload"]["release_gate"] == "READY"
 
 
-def test_webhook_delivery_and_resilience_when_webhook_down(client_ctx: TestClient):
+def test_webhook_delivery_and_resilience_when_webhook_down(client_ctx: TestClient, monkeypatch):
     received_hooks = []
 
     class HookHandler(http.server.BaseHTTPRequestHandler):
@@ -609,10 +609,26 @@ def test_webhook_delivery_and_resilience_when_webhook_down(client_ctx: TestClien
         def log_message(self, format, *args):
             pass
 
-    server = socketserver.TCPServer(("127.0.0.1", 0), HookHandler)
-    port = server.server_address[1]
-    t = threading.Thread(target=server.serve_forever, daemon=True)
-    t.start()
+    try:
+        server = socketserver.TCPServer(("127.0.0.1", 0), HookHandler)
+    except PermissionError:
+        # Socket-restricted CI can still exercise serialization and delivery status.
+        from io import BytesIO
+
+        server = None
+        port = 8080
+
+        def receive(request, timeout):
+            assert request.get_method() == "POST"
+            received_hooks.append(json.loads(request.data))
+            response = BytesIO(b"ok")
+            response.status = 200
+            return response
+
+        monkeypatch.setattr("urllib.request.urlopen", receive)
+    else:
+        port = server.server_address[1]
+        threading.Thread(target=server.serve_forever, daemon=True).start()
 
     try:
         login_as(client_ctx, "admin", "admin123")
@@ -635,8 +651,14 @@ def test_webhook_delivery_and_resilience_when_webhook_down(client_ctx: TestClien
         notifs = client_ctx.get(f"/api/notifications?project_id={proj_a['id']}&kind=REALTIME").json()["notifications"]
         assert notifs[0]["webhook_status"] == "OK"
     finally:
-        server.shutdown()
-        server.server_close()
+        if server is not None:
+            server.shutdown()
+            server.server_close()
+        else:
+            def unavailable(request, timeout):
+                raise ConnectionRefusedError("Webhook unavailable")
+
+            monkeypatch.setattr("urllib.request.urlopen", unavailable)
 
     # 2. Webhook chết / cổng đóng -> đẩy Run mới vẫn trả 200 OK và ghi FAILED
     res_down = client_ctx.post(
@@ -938,6 +960,91 @@ def test_cvss_scoring_and_editable_poc(client_ctx: TestClient):
     assert dev_ticket["steps_to_reproduce"] == "PoC cập nhật bởi Admin"
 
 
+def test_confirmed_ticket_not_downgraded_by_notable_cluster(client_ctx: TestClient):
+    login_as(client_ctx, "admin", "admin123")
+    proj_a = get_seed_project(client_ctx, "staging-portal")
+
+    start_res = client_ctx.post(
+        "/api/runs/start",
+        headers={"X-API-Key": proj_a["api_key"]},
+        json={
+            "project_slug": "staging-portal",
+            "build_version": "v1.0",
+            "hosts": ["127.0.0.1:8090"],
+            "total_planned_requests": 3,
+        },
+    )
+    assert start_res.status_code == 200
+    run_id = start_res.json()["run_id"]
+
+    # 1. NOTABLE arrives first
+    r1 = client_ctx.post(
+        f"/api/runs/{run_id}/events",
+        headers={"X-API-Key": proj_a["api_key"]},
+        json={
+            "clusters": [
+                make_cluster(
+                    endpoint_label="GET /viewer.php",
+                    param_name="doc",
+                    tier="NOTABLE",
+                    cluster_suffix="n_first",
+                    sample_input="notable_1",
+                    observation="Length changed",
+                    raw_response="<html>notable</html>",
+                )
+            ]
+        },
+    )
+    assert r1.status_code == 200
+    assert r1.json()["realtime_alerts_created"] == 0
+
+    # 2. CONFIRMED arrives second -> must upgrade ticket to [CONFIRMED] and fire REALTIME alert
+    r2 = client_ctx.post(
+        f"/api/runs/{run_id}/events",
+        headers={"X-API-Key": proj_a["api_key"]},
+        json={
+            "clusters": [
+                make_cluster(
+                    endpoint_label="GET /viewer.php",
+                    param_name="doc",
+                    tier="CONFIRMED",
+                    cluster_suffix="c_passwd",
+                    sample_input="../../../../etc/passwd",
+                    observation="Signature Match: POSIX /etc/passwd",
+                    raw_response="root:x:0:0:root:/root:/bin/bash",
+                )
+            ]
+        },
+    )
+    assert r2.status_code == 200
+    assert r2.json()["realtime_alerts_created"] == 1
+
+    # 3. Another NOTABLE arrives later -> must NOT downgrade ticket or overwrite /etc/passwd evidence
+    r3 = client_ctx.post(
+        f"/api/runs/{run_id}/events",
+        headers={"X-API-Key": proj_a["api_key"]},
+        json={
+            "clusters": [
+                make_cluster(
+                    endpoint_label="GET /viewer.php",
+                    param_name="doc",
+                    tier="NOTABLE",
+                    cluster_suffix="n_later",
+                    sample_input="../../etc/hosts",
+                    observation="Later notable anomaly",
+                    raw_response="127.0.0.1 localhost",
+                )
+            ]
+        },
+    )
+    assert r3.status_code == 200
+    tickets = client_ctx.get(f"/api/projects/{proj_a['id']}/tickets").json()["tickets"]
+    assert len(tickets) == 1
+    assert tickets[0]["title"].startswith("[CONFIRMED]")
+    assert tickets[0]["sample_input"] == "../../../../etc/passwd"
+    assert "root:x:0:0" in tickets[0]["raw_response"]
+
+
 def test_delete_and_clear_notifications_rbac(client_ctx: TestClient):
     login_as(client_ctx, "admin", "admin123")
     proj_a = get_seed_project(client_ctx, "staging-portal")
@@ -1018,11 +1125,12 @@ def test_sse_live_bus_rbac_and_stream_endpoint(client_ctx: TestClient):
         bus.publish(1, "security_alert", {"title": "Confirmed LFI"}, target_roles=("ADMIN_LEAD", "PENTESTER"))
         bus.publish(1, "run_finished", {"run_id": 1}, target_roles=("ADMIN_LEAD", "PENTESTER"))
         bus.publish(1, "ticket_updated", {"ticket_id": 10}, target_roles=("DEVELOPER",), target_user_id=3)
+        bus.publish(1, "ticket_updated", {"ticket_id": 11}, target_user_id=3)
         await asyncio.sleep(0.02)
 
         assert sub_admin.queue.qsize() == 2   # Chỉ security_alert + run_finished (chặn operational_alert & run_progress)
         assert sub_tester.queue.qsize() == 5  # 2 operational_alerts + run_progress + security_alert + run_finished (chỉ project 1)
-        assert sub_dev1.queue.qsize() == 1    # Chỉ nhận ticket_updated cho mình, KHÔNG nhận operational_alert
+        assert sub_dev1.queue.qsize() == 2    # Chỉ nhận ticket_updated cho mình, KHÔNG nhận operational_alert
         assert sub_dev2.queue.qsize() == 0
 
     asyncio.run(check_bus())
@@ -1169,3 +1277,215 @@ def test_launch_burp_config_sync_and_dynamic_sse_membership(client_ctx: TestClie
     finally:
         if sub_tester is not None:
             live_bus.unsubscribe(sub_tester)
+
+
+@pytest.fixture()
+def project_api(client_ctx):
+    login_as(client_ctx, "admin", "admin123")
+    project = get_seed_project(client_ctx)
+    return project["id"], {"X-API-Key": project["api_key"]}
+
+
+def test_host_scope_all_payload_sources(client_ctx, project_api):
+    _, headers = project_api
+    api = lambda path, data: client_ctx.post("/api/runs" + path, headers=headers, json=data)
+    good, outside = "127.0.0.1:8090", "other.invalid"
+    body = {"build_version": "1", "hosts": [good]}
+    for update in ({"hosts": [good, outside]}, {"clusters": [make_cluster(host=outside)]},
+                   {"scanned_targets": [outside + "|GET /|id|URL"]}):
+        assert api("", {**body, **update}).status_code == 403
+    assert api("/start", {**body, "planned_targets": [outside + "|GET /|id|URL"]}).status_code == 403
+    rid = api("/start", body).json()["run_id"]
+    for action in ("events", "finish"):
+        assert api(f"/{rid}/{action}", {"clusters": [make_cluster(host=outside)]}).status_code == 403
+
+
+def test_stopped_diff_and_terminal_run(client_ctx, project_api):
+    _, headers = project_api
+    client_ctx.post("/api/runs", headers=headers, json={"build_version": "1", "clusters": [make_cluster()]})
+    rid = client_ctx.post("/api/runs/start", headers=headers, json={"build_version": "2"}).json()["run_id"]
+    base = f"/api/runs/{rid}"
+    result = client_ctx.post(base + "/finish", headers=headers, json={
+        "stopped_by_user": True, "scanned_targets": ["127.0.0.1:8090|GET /viewer.php|doc|URL"]
+    }).json()
+    assert result["diff_summary"]["not_tested"] == 1 and result["auto_resolved_count"] == 0
+    assert result["release_gate"]["status"] == "BLOCKED"
+    for action in ("/finish", "/events"):
+        assert client_ctx.post(base + action, headers=headers, json={}).status_code == 409
+
+
+def test_developer_report_excludes_private_diff_and_blockers(client_ctx, project_api):
+    pid, headers = project_api
+    for build in ("1", "2"):
+        client_ctx.post("/api/runs", headers=headers, json={"build_version": build, "clusters": [make_cluster()]})
+    login_as(client_ctx, "dev1", "dev123")
+    report = client_ctx.get(f"/api/projects/{pid}/report?format=json").json()
+    assert report["diff_with_previous"] is None
+    assert "scanned_targets_json" not in report["selected_run"]
+    assert report["release_gate"]["blocking_tickets"] == []
+    assert "viewer.php" not in json.dumps(report)
+
+
+def test_assignment_and_revoked_notification_access(client_ctx, project_api):
+    pid, headers = project_api
+    client_ctx.post("/api/runs", headers=headers, json={"build_version": "1", "clusters": [make_cluster()]})
+    url = "/api/tickets/1/triage"
+    users = {u["username"]: u["id"] for u in client_ctx.get("/api/users").json()["users"]}
+    assign = {"status": "ASSIGNED", "assignee_user_id": users["dev1"]}
+    assert client_ctx.patch(url, json={**assign, "assignee_user_id": users["tester"]}).status_code == 422
+    login_as(client_ctx, "tester", "tester123")
+    assert client_ctx.patch(url, json=assign).status_code == 403
+    login_as(client_ctx, "admin", "admin123")
+    assert client_ctx.patch(url, json=assign).status_code == 200
+    login_as(client_ctx, "dev1", "dev123")
+    nid = client_ctx.get("/api/notifications").json()["notifications"][0]["id"]
+    login_as(client_ctx, "admin", "admin123")
+    client_ctx.put(f"/api/projects/{pid}/members", json={"user_ids": []})
+    login_as(client_ctx, "dev1", "dev123")
+    assert client_ctx.get("/api/notifications").json()["notifications"] == []
+    assert client_ctx.delete(f"/api/notifications/{nid}").status_code == 403
+    assert client_ctx.delete("/api/notifications").json()["deleted_count"] == 0
+
+
+def test_session_origin_and_properties(client_ctx, project_api):
+    pid, _ = project_api
+    assert client_ctx.post("/api/auth/logout", headers={"Origin": "http://other.invalid"}).status_code == 403
+    cfg = Path(os.environ["PT_ASSISTANT_CONFIG_PATH"])
+    cfg.write_text("includeLowTier=true\ncustom=giữ lại\nprojectSlug=old\n", encoding="utf-8")
+    res = client_ctx.post(f"/api/projects/{pid}/launch-burp", headers={"Host": "other.invalid"})
+    assert res.status_code == 200
+    content = cfg.read_text(encoding="utf-8")
+    assert "other.invalid" not in content and "custom=giữ lại" in content
+    assert "includeLowTier=true" in content and content.count("projectSlug=") == 1
+    assert cfg.stat().st_mode & 0o077 == 0
+
+
+def test_ticket_html_encodes_raw_evidence(client_ctx, project_api):
+    _, headers = project_api
+    raw = "</pre><i>raw & evidence</i>"
+    client_ctx.post("/api/runs", headers=headers, json={"build_version": "1", "clusters": [make_cluster(raw_response=raw)]})
+    html = client_ctx.get("/api/tickets/1/report?format=html").text
+    assert raw not in html and "&lt;/pre&gt;&lt;i&gt;raw &amp; evidence" in html
+
+
+def test_remove_rule_restores_findings(client_ctx, project_api):
+    pid, headers = project_api
+    client_ctx.post("/api/runs", headers=headers, json={"build_version": "1", "clusters": [make_cluster()]})
+    client_ctx.patch("/api/tickets/1/triage", json={"status": "FALSE_POSITIVE"})
+    assert client_ctx.delete("/api/suppressions/1").status_code == 200
+    assert client_ctx.get("/api/tickets/1").json()["ticket"]["status"] == "NEW_TRIAGE"
+    assert not client_ctx.get(f"/api/projects/{pid}/runs/1/findings").json()["findings"][0]["suppressed_by_fp"]
+    assert client_ctx.get(f"/api/projects/{pid}/release-gate").json()["status"] == "BLOCKED"
+
+
+def test_digest_single_delivery_and_no_repeat_on_edit(client_ctx, project_api):
+    from concurrent.futures import ThreadPoolExecutor
+    from contextlib import closing
+    from app.database import open_connection
+    from app.services.notifier import trigger_periodic_digest
+
+    pid, headers = project_api
+    client_ctx.post("/api/runs", headers=headers, json={"build_version": "1", "clusters": [make_cluster()]})
+    client_ctx.patch("/api/tickets/1/triage", json={"status": "VERIFIED_FIXED"})
+
+    def digest(_):
+        with closing(open_connection()) as conn:
+            return trigger_periodic_digest(conn, pid)["triggered"]
+
+    with ThreadPoolExecutor(2) as pool:
+        assert sum(pool.map(digest, range(2))) == 1
+    client_ctx.patch("/api/tickets/1/triage", json={"triage_note": "Đã xem"})
+    assert not digest(0)
+
+
+@pytest.mark.parametrize("live", [False, True])
+def test_confirmed_retest_ignores_notable_noise(client_ctx, project_api, live):
+    pid, headers = project_api
+    users = client_ctx.get("/api/users").json()["users"]
+    dev = next(u["id"] for u in users if u["username"] == "dev1")
+    target = "127.0.0.1:8090|GET /viewer.php|doc|URL"
+
+    def push(build, clusters):
+        response = client_ctx.post("/api/runs", headers=headers, json={
+            "build_version": build, "scanned_targets": [target], "clusters": clusters,
+        })
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    push("1", [make_cluster()])
+    login_as(client_ctx, "tester", "tester123")
+    ticket, = client_ctx.get(f"/api/projects/{pid}/tickets").json()["tickets"]
+    assert ticket["sample_input"].endswith("/etc/passwd")
+    url = f"/api/tickets/{ticket['id']}"
+    assert client_ctx.patch(url + "/triage", json={"status": "OPEN", "clear_assignee": True}).status_code == 200
+    assert client_ctx.patch(url + "/dev-status", json={}).status_code == 403
+    login_as(client_ctx, "admin", "admin123")
+    assigned = client_ctx.patch(url + "/triage", json={
+        "cvss_score": 9.8, "assignee_user_id": dev, "status": "ASSIGNED",
+    }).json()["ticket"]
+    assert assigned["severity"] == "CRITICAL"
+    login_as(client_ctx, "dev1", "dev123")
+    assert client_ctx.patch(url + "/dev-status", json={}).json()["ticket"]["status"] == "FIXED_PENDING_RETEST"
+
+    noise = [make_cluster(tier="NOTABLE", status_code=code, sample_input="noise",
+                          observation="Anomaly", raw_response="") for code in (0, 503)]
+    if live:
+        rid = client_ctx.post("/api/runs/start", headers=headers, json={"build_version": "2"}).json()["run_id"]
+        events = client_ctx.post(f"/api/runs/{rid}/events", headers=headers, json={"clusters": noise})
+        assert events.json()["realtime_alerts_created"] == 0
+        assert client_ctx.get(url).json()["ticket"]["status"] == "FIXED_PENDING_RETEST"
+        result = client_ctx.post(f"/api/runs/{rid}/finish", headers=headers,
+                                 json={"scanned_targets": [target]}).json()
+    else:
+        result = push("2", noise)
+    assert result["auto_resolved_count"] == result["diff_summary"]["resolved"] == 1
+    assert result["reopened_count"] == result["diff_summary"]["reopened"] == 0
+    assert result["diff_summary"]["persistent"] == 0
+    assert push("3", noise)["reopened_count"] == 0
+    fixed = client_ctx.get(url).json()["ticket"]
+    assert fixed["status"] == "VERIFIED_FIXED"
+    assert fixed["sample_input"] == ticket["sample_input"]
+    assert client_ctx.patch(url + "/dev-status", json={}).status_code == 409
+    assert "[RE-OPENED]" not in client_ctx.get("/api/notifications").text
+    real = push("4", [make_cluster()])
+    assert real["reopened_count"] == real["diff_summary"]["reopened"] == 1
+    assert "[RE-OPENED]" in client_ctx.get("/api/notifications").text
+
+
+def test_transport_failures_do_not_create_or_keep_tickets(client_ctx, project_api):
+    pid, headers = project_api
+    def push(build, clusters):
+        return client_ctx.post("/api/runs", headers=headers,
+                               json={"build_version": build, "clusters": clusters}).json()
+
+    noise = [make_cluster(status_code=0), make_cluster(tier="NOTABLE", status_code=-1)]
+    assert push("1", noise)["diff_summary"]["new"] == 0
+    assert client_ctx.get(f"/api/projects/{pid}/tickets").json()["tickets"] == []
+    notable = [make_cluster(tier="NOTABLE")]
+    push("2", notable)
+    assert push("3", notable)["diff_summary"]["persistent"] == 1
+    assert push("4", noise)["auto_resolved_count"] == 1
+    assert push("5", noise)["reopened_count"] == 0
+    assert push("6", notable)["reopened_count"] == 1
+
+
+def test_unassigned_retest_history_stays_private(client_ctx, project_api):
+    pid, headers = project_api
+    target = "127.0.0.1:8090|GET /viewer.php|doc|URL"
+    runs = []
+    for build, clusters in enumerate(([make_cluster()], [], [make_cluster()])):
+        result = client_ctx.post("/api/runs", headers=headers, json={
+            "build_version": str(build), "scanned_targets": [target], "clusters": clusters,
+        }).json()
+        runs.append(result["run_id"])
+    login_as(client_ctx, "tester", "tester123")
+    ticket, = client_ctx.get(f"/api/projects/{pid}/tickets").json()["tickets"]
+    assert ticket["status"] == "REOPENED"
+    url = f"/api/tickets/{ticket['id']}"
+    assert client_ctx.patch(url + "/triage", json={"status": "FIXED_PENDING_RETEST"}).status_code == 403
+    login_as(client_ctx, "dev1", "dev123")
+    assert client_ctx.get(url).status_code == client_ctx.get(url + "/report").status_code == 403
+    assert client_ctx.get(f"/api/projects/{pid}/tickets").json()["tickets"] == []
+    assert "viewer.php" not in client_ctx.get(f"/api/projects/{pid}/report?format=json").text
+    diff = client_ctx.get(f"/api/projects/{pid}/diff?run_a={runs[1]}&run_b={runs[2]}").json()
+    assert diff["counts"]["reopened"] == 0

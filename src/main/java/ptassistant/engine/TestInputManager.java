@@ -1,28 +1,24 @@
 package ptassistant.engine;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Quản lý danh sách chuỗi đầu vào kiểm thử (nạp từ danh sách mẫu tích hợp sẵn hoặc từ file .txt bên ngoài).
+ * Quản lý danh sách chuỗi đầu vào kiểm thử (nạp từ bộ SecLists LFI-Jhaddix.txt tích hợp sẵn hoặc từ file .txt bên ngoài).
  * Đảm bảo an toàn đa luồng khi các Worker đọc danh sách trong lúc quét.
  */
 public class TestInputManager {
 
-    private static final List<String> DEFAULT_SAMPLE_INPUTS = List.of(
-            "sample_check_1",
-            "./sample_check_2",
-            "../sample_check_3",
-            "folder/sample_4",
-            "invalid_path_5"
-    );
-
-    private static final String DEFAULT_SOURCE_DESC =
-            "Built-in Sample List (" + DEFAULT_SAMPLE_INPUTS.size() + " items)";
+    private static final String BUILTIN_RESOURCE_PATH = "/wordlists/LFI-Jhaddix.txt";
+    private static final String BUILTIN_FILE_NAME = "LFI-Jhaddix.txt";
 
     private List<String> currentInputs;
     private String sourceDescription;
@@ -32,11 +28,42 @@ public class TestInputManager {
     }
 
     /**
-     * Khôi phục về danh sách 5 chuỗi kiểm tra định dạng an toàn mặc định.
+     * Khôi phục về danh sách payload LFI-Jhaddix.txt tích hợp sẵn trong Extension (fallback về Desktop/SecLists-master nếu cần).
      */
     public synchronized void resetToDefault() {
-        this.currentInputs = List.copyOf(DEFAULT_SAMPLE_INPUTS);
-        this.sourceDescription = DEFAULT_SOURCE_DESC;
+        List<String> loaded = loadBuiltinLines();
+        this.currentInputs = List.copyOf(loaded);
+        this.sourceDescription = "Built-in: " + BUILTIN_FILE_NAME + " (" + this.currentInputs.size() + " items)";
+    }
+
+    private static List<String> loadBuiltinLines() {
+        try (InputStream is = TestInputManager.class.getResourceAsStream(BUILTIN_RESOURCE_PATH)) {
+            if (is != null) {
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+                    List<String> rawLines = new ArrayList<>();
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        rawLines.add(line);
+                    }
+                    return parseLines(rawLines);
+                }
+            }
+        } catch (IOException ignored) {
+            // Fall through to Desktop fallback
+        }
+
+        Path fallback = Path.of(
+                System.getProperty("user.home", "."),
+                "Desktop", "SecLists-master", "Fuzzing", "LFI", BUILTIN_FILE_NAME
+        );
+        if (Files.isRegularFile(fallback)) {
+            try {
+                return parseLines(Files.readAllLines(fallback, StandardCharsets.UTF_8));
+            } catch (IOException ignored) {
+                // Fall through to empty list
+            }
+        }
+        return List.of();
     }
 
     /**
@@ -53,29 +80,32 @@ public class TestInputManager {
         }
 
         List<String> rawLines = Files.readAllLines(file.toPath(), StandardCharsets.UTF_8);
-        List<String> validInputs = new ArrayList<>();
+        this.currentInputs = parseLines(rawLines);
+        int count = this.currentInputs.size();
+        this.sourceDescription = file.getName() + " (" + count + " items)";
+        return count;
+    }
 
+    public static List<String> parseLines(List<String> rawLines) {
+        if (rawLines == null || rawLines.isEmpty()) {
+            return List.of();
+        }
+        List<String> validInputs = new ArrayList<>();
         for (int i = 0; i < rawLines.size(); i++) {
             String line = rawLines.get(i);
             if (line == null) {
                 continue;
             }
-            // Loại bỏ ký tự UTF-8 BOM ở đầu dòng đầu tiên (nếu file tạo trên Windows Notepad)
             if (i == 0 && line.startsWith("\uFEFF")) {
                 line = line.substring(1);
             }
-
             String trimmed = line.trim();
             if (trimmed.isEmpty() || trimmed.startsWith("#")) {
                 continue;
             }
             validInputs.add(trimmed);
         }
-
-        this.currentInputs = List.copyOf(validInputs);
-        int count = this.currentInputs.size();
-        this.sourceDescription = file.getName() + " (" + count + " items)";
-        return count;
+        return List.copyOf(validInputs);
     }
 
     /**

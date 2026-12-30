@@ -217,6 +217,11 @@ public final class ResponseAnalyzer {
         // (KHÔNG đụng vào HttpResponse gốc và KHÔNG tự gán NORMAL chỉ vì có phản xạ)
         String scrubbedBody = scrubReflectedInput(bodyText, testInput);
         item.setClusterKey(buildClusterKey(item, scrubbedBody));
+        if (status <= 0) {
+            item.setFlag(ScanResultItem.TIER_LOW);
+            item.setReason("Connection dropped / No HTTP response (HTTP " + status + ")");
+            return;
+        }
 
         // =====================================================================
         // LỚP 1 — BƯỚC A: Khớp dấu hiệu mục tiêu (Target Signature Match) -> CONFIRMED

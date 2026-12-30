@@ -152,9 +152,31 @@
     const data = contentType.includes("application/json") ? await resp.json() : await resp.text();
     if (!resp.ok) {
       const msg = (data && data.detail) ? data.detail : (typeof data === "string" ? data : "Thao tác thất bại");
-      throw new Error(msg);
+      throw new Error(Array.isArray(msg)
+        ? msg.map(e => (e.loc || []).slice(1).join(".") + " — " + e.msg).join("\n")
+        : msg);
     }
     return data;
+  }
+
+  async function copyText(text) {
+    if (!text) return showToast("Không có nội dung để sao chép.", "WARNING");
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = text;
+      document.body.appendChild(field);
+      try {
+        field.select();
+        if (!document.execCommand("copy")) throw new Error();
+      } catch {
+        return showToast("Trình duyệt chặn sao chép. Hãy chọn nội dung rồi nhấn Ctrl+C.", "WARNING");
+      } finally {
+        field.remove();
+      }
+    }
+    showToast("Đã sao chép.");
   }
 
   function showToast(message, severity = "INFO") {
@@ -243,7 +265,7 @@
         state.activeRun = env.data;
         renderActiveScanBanner();
       }
-      showToast(`Burp bắt đầu quét: ${env.data.build_version || "Live"} (${(env.data.hosts || []).join(", ") || "target"})`, "INFO");
+      showToast(`Burp bắt đầu quét (${(env.data.hosts || []).join(", ") || "target"})`, "INFO");
       scheduleLiveRefresh();
     }));
 
@@ -289,7 +311,7 @@
         renderActiveScanBanner();
       }
       const st = env.data.status || "COMPLETED";
-      showToast(`Đợt quét #${env.data.run_id} (${env.data.build_version || ""}): ${labelRunStatus(st)}`, st === "STOPPED" ? "WARNING" : "INFO");
+      showToast(`Đợt quét #${env.data.run_id}: ${labelRunStatus(st)}`, st === "STOPPED" ? "WARNING" : "INFO");
       scheduleLiveRefresh();
     }));
 
@@ -299,6 +321,18 @@
 
   function showLogin() {
     disconnectSse();
+    clearTimeout(state.refreshTimer);
+    $("cfg-api-key").textContent = "";
+    $("create-project-modal").classList.add("hidden");
+    state.currentProjectId = null;
+    state.projects = [];
+    state.users = [];
+    state.tickets = [];
+    state.runs = [];
+    state.rawFindings = [];
+    state.notifications = [];
+    state.overview = null;
+    state.diffData = null;
     state.user = null;
     state.activeRun = null;
     state.selectedTicketId = null;
@@ -343,6 +377,7 @@
       $("sidebar-burp-sync-hint").classList.add("hidden");
     }
     $("btn-sidebar-create-project").classList.toggle("hidden", !isAdmin);
+    $("btn-sidebar-delete-project").classList.toggle("hidden", !isAdmin);
     $("btn-open-create-project").classList.toggle("hidden", !isAdmin);
 
     $("notif-kind-tabs").classList.toggle("hidden", isDev);
@@ -419,6 +454,17 @@
     state.projects = data.projects || [];
     if (state.projects.length === 0) {
       state.currentProjectId = null;
+      state.overview = null;
+      state.runs = [];
+      state.tickets = [];
+      state.activeRun = null;
+      $("cfg-api-key").textContent = "";
+      $("members-editor-list").replaceChildren();
+      $("edit-project-form").reset();
+      renderWorkbenchView();
+      renderDiffSelectors();
+      renderRunsView();
+      renderPortfolioView();
       syncProjectSelectDom();
       return;
     }
@@ -438,12 +484,14 @@
 
   async function refreshCurrentProjectData() {
     if (!state.currentProjectId) return;
+    const viewer = state.user;
     const pid = state.currentProjectId;
     const [overview, runsRes, ticketsRes] = await Promise.all([
       api(`/api/projects/${pid}/overview`),
       api(`/api/projects/${pid}/runs`),
       api(`/api/projects/${pid}/tickets`),
     ]);
+    if (pid !== state.currentProjectId || viewer !== state.user) return;
     state.overview = overview;
     state.activeRun = overview.active_run || null;
     state.runs = runsRes.runs || [];
@@ -511,7 +559,7 @@
       return state.tickets.filter((t) => t.assignee_user_id === state.user.id && ["ASSIGNED", "REOPENED"].includes(t.status));
     }
     if (role === "PENTESTER") {
-      return state.tickets.filter((t) => ["NEW_TRIAGE", "FIXED_PENDING_RETEST", "REOPENED"].includes(t.status));
+      return state.tickets.filter((t) => (["NEW_TRIAGE", "FIXED_PENDING_RETEST"].includes(t.status) || (t.status === "REOPENED" && !t.assignee_user_id)));
     }
     return state.tickets.filter((t) => ["OPEN", "REOPENED"].includes(t.status));
   }
@@ -591,7 +639,7 @@
     pill.className = `live-state-pill ${isPaused ? "paused" : "running"}`;
 
     const runId = run.run_id || run.id || "-";
-    $("active-scan-title").textContent = `Đợt quét #${runId} — ${run.build_version || "Live"} (${run.environment || "Staging"})`;
+    $("active-scan-title").textContent = `Đợt quét #${runId}`;
     $("active-scan-meta").textContent = (run.hosts && run.hosts.length) ? `Hosts: ${run.hosts.join(", ")}` : "";
     $("active-scan-confirmed").textContent = String(run.confirmed_clusters || 0);
     $("active-scan-notable").textContent = String(run.notable_clusters || 0);
@@ -651,7 +699,7 @@
 
       const st = ov.status_counts || {};
       $("kpi-needs-triage").textContent = String(st.OPEN || 0);
-      $("kpi-resolved-count").textContent = `Đã giao Dev: ${st.ASSIGNED || 0} · Đã vá: ${(st.VERIFIED_FIXED || 0) + (st.FIXED_PENDING_RETEST || 0)}`;
+      $("kpi-resolved-count").textContent = `Đã giao Dev: ${st.ASSIGNED || 0} · Đã vá: ${st.VERIFIED_FIXED || 0}`;
       $("kpi-unread-alerts").textContent = String(state.unreadCount || 0);
       $("portfolio-cur-proj-name").textContent = ov.project ? ov.project.name : "-";
       const blockersCount = ((ov.release_gate && ov.release_gate.blocking_tickets) || []).length;
@@ -681,13 +729,13 @@
           <div><small class="muted-text"><code>${esc(p.slug)}</code> · ${(p.members || []).length} thành viên</small></div>
         </td>
         <td><code>${esc(hostsText)}</code></td>
-        <td>${esc(p.release_gate.latest_build || "-")}</td>
         <td>${p.runs_count || 0}</td>
         <td><strong>${p.open_tickets_count || 0}</strong></td>
         <td class="actions-cell">
           <div class="btn-row">
             <button type="button" class="btn btn-primary btn-xs btn-proj-triage">Duyệt lỗi</button>
             <a class="btn btn-ghost btn-xs btn-proj-html" href="/api/projects/${p.id}/report?format=html" target="_blank">HTML</a>
+            <button type="button" class="btn btn-danger-outline btn-xs btn-proj-del">Xóa</button>
           </div>
         </td>
       `;
@@ -702,6 +750,10 @@
       });
       tr.querySelector(".btn-proj-html").addEventListener("click", (e) => {
         e.stopPropagation();
+      });
+      tr.querySelector(".btn-proj-del").addEventListener("click", (e) => {
+        e.stopPropagation();
+        deleteProjectById(p.id);
       });
       tbody.appendChild(tr);
     }
@@ -747,10 +799,10 @@
         card.className = "trend-item";
         card.innerHTML = `
           <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
-            <strong>${esc(r.build_version)}</strong>
+            <strong>Đợt quét #${r.id}</strong>
             <span class="badge st-${esc(stName)}">${esc(labelRunStatus(stName))}</span>
           </div>
-          <small class="muted-text">${esc(r.environment)} · Đợt #${r.id}</small>
+          <small class="muted-text">${esc(formatTime(r.created_at))}</small>
           <div class="btn-row">
             <span class="badge sev-CRITICAL">${r.confirmed_clusters} xác nhận</span>
             <span class="badge sev-MEDIUM">${r.notable_clusters} đáng chú ý</span>
@@ -802,6 +854,16 @@
   /* =========================================================================
    * VIEW 2: WORKBENCH (MASTER-DETAIL SPLIT PANE)
    * ========================================================================= */
+  function isConfirmedTicket(t) {
+    return /^\[(CONFIRMED|Path Traversal)\]/i.test((t && t.title) || "");
+  }
+
+  function formatDetectionBadge(t) {
+    return isConfirmedTicket(t)
+      ? { cls: "badge sev-CRITICAL", text: "CONFIRMED" }
+      : { cls: "badge sev-MEDIUM", text: "NOTABLE" };
+  }
+
   function cvssToSeverity(score) {
     if (score >= 9.0) return "CRITICAL";
     if (score >= 7.0) return "HIGH";
@@ -818,9 +880,15 @@
         text: `CVSS ${score.toFixed(1)} · ${labelSeverity(sev)}`,
       };
     }
+    if (isConfirmedTicket(t)) {
+      return {
+        cls: "badge sev-CRITICAL",
+        text: "CONFIRMED · Chưa chấm CVSS",
+      };
+    }
     return {
-      cls: "badge st-DEFERRED",
-      text: "Chưa chấm CVSS",
+      cls: "badge sev-MEDIUM",
+      text: "NOTABLE · Chưa chấm CVSS",
     };
   }
 
@@ -850,13 +918,13 @@
     if (role === "DEVELOPER") {
       return [
         { key: "MY_OPEN", label: "Cần tôi sửa", match: (t) => t.assignee_user_id === state.user.id && ["ASSIGNED", "REOPENED"].includes(t.status) },
-        { key: "VERIFIED_FIXED", label: "Đã vá xong", match: (t) => ["FIXED_PENDING_RETEST", "VERIFIED_FIXED"].includes(t.status) },
+        { key: "VERIFIED_FIXED", label: "Đã báo vá", match: (t) => ["FIXED_PENDING_RETEST", "VERIFIED_FIXED"].includes(t.status) },
         { key: "ALL", label: "Tất cả", match: () => true },
       ];
     }
     if (role === "PENTESTER") {
       return [
-        { key: "NEEDS_SCREENING", label: "Cần lọc", match: (t) => ["NEW_TRIAGE", "REOPENED"].includes(t.status) },
+        { key: "NEEDS_SCREENING", label: "Cần lọc", match: (t) => (t.status === "NEW_TRIAGE" || (t.status === "REOPENED" && !t.assignee_user_id)) },
         { key: "SENT_ADMIN", label: "Đã gửi Admin", match: (t) => t.status === "OPEN" },
         { key: "ALL", label: "Tất cả", match: (t) => t.status !== "FALSE_POSITIVE" },
       ];
@@ -864,7 +932,7 @@
     return [
       { key: "PENDING_ADMIN", label: "Chờ duyệt", match: (t) => ["OPEN", "REOPENED"].includes(t.status) },
       { key: "ASSIGNED", label: "Đã giao Dev", match: (t) => t.status === "ASSIGNED" },
-      { key: "VERIFIED_FIXED", label: "Đã vá", match: (t) => ["FIXED_PENDING_RETEST", "VERIFIED_FIXED"].includes(t.status) },
+      { key: "VERIFIED_FIXED", label: "Đã vá", match: (t) => t.status === "VERIFIED_FIXED" },
       { key: "DEFERRED", label: "Tạm hoãn", match: (t) => t.status === "DEFERRED" },
       { key: "ALL", label: "Tất cả", match: (t) => !["NEW_TRIAGE", "FALSE_POSITIVE"].includes(t.status) },
     ];
@@ -897,9 +965,13 @@
         (t.title || "").toLowerCase().includes(q) ||
         (t.endpoint_label || "").toLowerCase().includes(q) ||
         (t.param_name || "").toLowerCase().includes(q) ||
-        (t.host || "").toLowerCase().includes(q) ||
-        (t.last_seen_build || "").toLowerCase().includes(q)
+        (t.host || "").toLowerCase().includes(q)
       );
+    }).sort((a, b) => {
+      const ca = isConfirmedTicket(a) ? 0 : 1;
+      const cb = isConfirmedTicket(b) ? 0 : 1;
+      if (ca !== cb) return ca - cb;
+      return (b.id || 0) - (a.id || 0);
     });
   }
 
@@ -969,21 +1041,23 @@
       const card = document.createElement("div");
       const isActive = t.id === state.selectedTicketId;
       card.dataset.ticketId = String(t.id);
-      const sevBadge = !isPentesterRole ? formatCvssBadge(t) : null;
-      const stripeSev = (t.cvss_score !== null && t.cvss_score !== undefined) ? cvssToSeverity(Number(t.cvss_score)) : "MEDIUM";
-      card.className = `ticket-row-card ${isPentesterRole ? "" : `sev-stripe-${stripeSev}`} ${isActive ? "active" : ""}`;
+      const tierBadge = isPentesterRole ? formatDetectionBadge(t) : formatCvssBadge(t);
+      const stripeSev = isPentesterRole
+        ? (isConfirmedTicket(t) ? "CRITICAL" : "MEDIUM")
+        : ((t.cvss_score !== null && t.cvss_score !== undefined) ? cvssToSeverity(Number(t.cvss_score)) : (isConfirmedTicket(t) ? "CRITICAL" : "MEDIUM"));
+      card.className = `ticket-row-card sev-stripe-${stripeSev} ${isActive ? "active" : ""}`;
       card.innerHTML = `
         <div class="ticket-card-top">
           <div class="btn-row">
             <strong>#${t.id}</strong>
-            ${sevBadge ? `<span class="${sevBadge.cls}">${esc(sevBadge.text)}</span>` : ""}
+            <span class="${tierBadge.cls}">${esc(tierBadge.text)}</span>
           </div>
           <span class="badge st-${esc(t.status)}">${esc(labelStatus(t.status))}</span>
         </div>
         <div class="ticket-card-endpoint">${esc(t.endpoint_label)} <small class="muted-text">(${esc(t.param_name)})</small></div>
         <div class="ticket-card-meta">
           <span><code>${esc(t.host)}</code></span>
-          <span>${esc(t.last_seen_build || "-")} · ${esc(formatTicketOwner(t))}</span>
+          <span>${esc(formatTicketOwner(t))}</span>
         </div>
       `;
       card.addEventListener("click", () => {
@@ -1031,16 +1105,11 @@
 
     $("insp-id-badge").textContent = `#${t.id}`;
     const inspSevEl = $("insp-sev-badge");
-    if (isPentester) {
-      inspSevEl.classList.add("hidden");
-    } else {
-      const cvssBadge = formatCvssBadge(t);
-      inspSevEl.className = cvssBadge.cls;
-      inspSevEl.textContent = cvssBadge.text;
-    }
+    const headerBadge = isPentester ? formatDetectionBadge(t) : formatCvssBadge(t);
+    inspSevEl.className = headerBadge.cls;
+    inspSevEl.textContent = headerBadge.text;
     $("insp-status-badge").className = `badge st-${esc(t.status)}`;
     $("insp-status-badge").textContent = labelStatus(t.status);
-    $("insp-env-badge").textContent = t.environment || "Staging";
     $("insp-title").textContent = t.title || `${t.endpoint_label} (${t.param_name})`;
     $("insp-btn-html").href = `/api/tickets/${t.id}/report?format=html`;
     $("insp-btn-md").href = `/api/tickets/${t.id}/report?format=md&download=1`;
@@ -1048,7 +1117,7 @@
     $("insp-meta-row").innerHTML = `
       <span class="meta-chip">Host: <code>${esc(t.host)}</code></span>
       <span class="meta-chip">Tham số: <code>${esc(t.param_name)}</code> (${esc(t.param_location)})</span>
-      <span class="meta-chip">Build: ${esc(t.first_seen_build || "-")} &rarr; ${esc(t.last_seen_build || "-")}</span>
+      <span class="meta-chip">Đợt quét: <strong>#${esc(t.last_seen_run_id || "-")}</strong></span>
       <span class="meta-chip">Luồng xử lý: <strong>${esc(formatTicketOwner(t))}</strong></span>
     `;
 
@@ -1058,18 +1127,13 @@
     $("insp-dev-bar").classList.toggle("hidden", !isDev);
 
     if (isPentester) {
-      const isScreening = ["NEW_TRIAGE", "REOPENED"].includes(t.status);
+      const isScreening = (t.status === "NEW_TRIAGE" || (t.status === "REOPENED" && !t.assignee_user_id));
       const isRetest = t.status === "FIXED_PENDING_RETEST";
       const isSummary = !isScreening && !isRetest;
 
       $("pentester-triage-form").classList.toggle("hidden", !isScreening);
       $("pentester-retest-form").classList.toggle("hidden", !isRetest);
       $("pentester-status-banner").classList.toggle("hidden", !isSummary);
-
-      if (!preserveFormInputs) {
-        $("pentester-note").value = t.triage_note || "";
-        $("pentester-retest-note").value = t.triage_note || "";
-      }
 
       if (isSummary) {
         const statusTexts = {
@@ -1142,9 +1206,9 @@
       }
     }
 
-    if (isDev && !preserveFormInputs) {
+    if (isDev) {
       const isMine = t.assignee_user_id === state.user.id;
-      const canDevAct = isMine && !["NEW_TRIAGE", "FALSE_POSITIVE"].includes(t.status);
+      const canDevAct = isMine && ["ASSIGNED", "REOPENED"].includes(t.status);
       $("btn-dev-mark-fixed").disabled = !canDevAct;
       const hint = $("insp-dev-readonly-hint");
       if (!canDevAct) {
@@ -1229,7 +1293,7 @@
       card.className = `run-card ${isActive ? "active" : ""}`;
       card.innerHTML = `
         <div class="run-card-top">
-          <strong>#${r.id} · ${esc(r.build_version)}</strong>
+          <strong>Đợt quét #${r.id}</strong>
           <span class="badge st-${esc(stName)}">${esc(labelRunStatus(stName))}</span>
         </div>
         <div class="btn-row">
@@ -1254,6 +1318,7 @@
     if (!runId || !state.currentProjectId || state.user.role === "DEVELOPER") return;
     try {
       const data = await api(`/api/projects/${state.currentProjectId}/runs/${runId}/findings`);
+      if (runId !== state.selectedRunId || state.user?.role !== "PENTESTER") return;
       state.rawFindings = data.findings || [];
       renderRawClustersPane();
     } catch (_e) {
@@ -1383,6 +1448,12 @@
     selA.innerHTML = "";
     selB.innerHTML = "";
 
+    if (state.diffData?.project_id !== state.currentProjectId) {
+      state.diffData = null;
+      $("diff-summary-cards").replaceChildren();
+      $("diff-empty-summary").textContent = "";
+      $("diff-groups-container").replaceChildren();
+    }
     const btnRunDiff = $("btn-run-diff");
     const btnSwapDiff = $("btn-swap-diff");
     if (state.runs.length < 2) {
@@ -1398,7 +1469,7 @@
     if (btnSwapDiff) btnSwapDiff.disabled = false;
 
     for (const r of state.runs) {
-      const text = `#${r.id} — ${r.build_version} (${r.environment})`;
+      const text = `Đợt quét #${r.id} (${formatTime(r.created_at)})`;
       selA.add(new Option(text, String(r.id)));
       selB.add(new Option(text, String(r.id)));
     }
@@ -1420,7 +1491,11 @@
     if (!pid || !runA || !runB) return;
 
     try {
-      state.diffData = await api(`/api/projects/${pid}/diff?run_a=${runA}&run_b=${runB}`);
+      const viewer = state.user;
+      const data = await api(`/api/projects/${pid}/diff?run_a=${runA}&run_b=${runB}`);
+      if (viewer !== state.user || pid !== state.currentProjectId ||
+          runA !== Number($("diff-run-a").value) || runB !== Number($("diff-run-b").value)) return;
+      state.diffData = data;
       renderDiffResults();
     } catch (err) {
       showToast(err.message, "ERROR");
@@ -1629,15 +1704,10 @@
     if (isAdmin) {
       $("edit-proj-name").value = proj.name || "";
       $("edit-proj-hosts").value = (proj.allowed_hosts || []).join(", ");
-      $("edit-proj-env").value = proj.default_environment || "Staging";
-      $("edit-proj-build").value = proj.default_build_version || "v1.0";
     } else {
       $("edit-project-readonly").innerHTML = `
         <div><strong>Tên Dự án:</strong> ${esc(proj.name)}</div>
         <div><strong>Hosts cho phép:</strong> <code>${esc((proj.allowed_hosts || []).join(", ") || "(Mọi host)")}</code></div>
-        <div><strong>Môi trường / Build mặc định:</strong> <code>${esc(proj.default_environment || "Staging")}</code> · <code>${esc(proj.default_build_version || "v1.0")}</code></div>
-        <div><strong>Real-time Alert:</strong> ${proj.notify_realtime_enabled ? "Đang bật" : "Đang tắt"}</div>
-        <div><strong>Periodic Digest:</strong> ${proj.notify_periodic_enabled ? `Bật (${proj.notify_interval_minutes} phút/lần)` : "Đang tắt"}</div>
         <small class="muted-text">Chỉ Admin / Security Lead mới được chỉnh sửa cấu hình dự án.</small>
       `;
     }
@@ -1675,7 +1745,7 @@
     if (viewKey === "diff" && state.user && state.user.role === "PENTESTER") {
       viewKey = "workbench";
     }
-    if (viewKey === "settings" && state.user && state.user.role !== "ADMIN_LEAD") {
+    if (["portfolio", "settings"].includes(viewKey) && state.user?.role !== "ADMIN_LEAD") {
       viewKey = "workbench";
     }
     state.activeView = viewKey;
@@ -1768,13 +1838,31 @@
       showToast(res.message || "Đã đồng bộ cấu hình sang Burp Suite.", res.executable_missing ? "WARNING" : "INFO");
       const hint = $("sidebar-burp-sync-hint");
       if (hint) {
-        hint.textContent = `✓ Đã đồng bộ Burp: ${res.project_slug} (${res.build_version})`;
+        hint.textContent = `✓ Đã đồng bộ Burp: ${res.project_slug}`;
         hint.classList.remove("hidden");
       }
     } catch (err) {
       showToast(err.message, "ERROR");
     } finally {
       if (btnSidebar) btnSidebar.disabled = false;
+    }
+  }
+
+  async function deleteProjectById(projectId) {
+    if (!projectId) return;
+    const proj = state.projects.find((p) => p.id === projectId);
+    if (!window.confirm(`Xác nhận xóa vĩnh viễn dự án '${proj ? proj.name : projectId}' và toàn bộ dữ liệu liên quan?`)) {
+      return;
+    }
+    try {
+      await api(`/api/projects/${projectId}`, { method: "DELETE" });
+      if (state.currentProjectId === projectId) {
+        state.currentProjectId = null;
+      }
+      showToast("Đã xóa dự án.");
+      await loadProjectsAndSelect(state.currentProjectId);
+    } catch (err) {
+      showToast(err.message, "ERROR");
     }
   }
 
@@ -1927,10 +2015,7 @@
       btn.addEventListener("click", async () => {
         const el = $(btn.dataset.target);
         const text = el ? ((el.tagName === "TEXTAREA" || el.tagName === "INPUT") ? el.value : el.textContent) : "";
-        if (el && navigator.clipboard && text) {
-          await navigator.clipboard.writeText(text);
-          showToast("Đã sao chép vào Clipboard.");
-        }
+        await copyText(text);
       });
     });
 
@@ -2137,10 +2222,7 @@
     document.querySelectorAll(".btn-copy").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const el = $(btn.dataset.copy);
-        if (el && navigator.clipboard && el.textContent) {
-          await navigator.clipboard.writeText(el.textContent);
-          showToast("Đã sao chép vào Clipboard.");
-        }
+        await copyText(el?.value ?? el?.textContent);
       });
     });
 
@@ -2155,21 +2237,12 @@
       }
     });
 
-    $("btn-delete-project").addEventListener("click", async () => {
-      if (!state.currentProjectId) return;
-      const proj = state.projects.find((p) => p.id === state.currentProjectId);
-      if (!window.confirm(`Xác nhận xóa vĩnh viễn dự án '${proj ? proj.name : state.currentProjectId}' và toàn bộ dữ liệu liên quan?`)) {
-        return;
-      }
-      try {
-        await api(`/api/projects/${state.currentProjectId}`, { method: "DELETE" });
-        state.currentProjectId = null;
-        showToast("Đã xóa dự án.");
-        await loadProjectsAndSelect();
-      } catch (err) {
-        showToast(err.message, "ERROR");
-      }
-    });
+    const btnSidebarDel = $("btn-sidebar-delete-project");
+    if (btnSidebarDel) {
+      btnSidebarDel.addEventListener("click", () => deleteProjectById(state.currentProjectId));
+    }
+
+    $("btn-delete-project").addEventListener("click", () => deleteProjectById(state.currentProjectId));
 
     const openCreateModal = () => $("create-project-modal").classList.remove("hidden");
     $("btn-open-create-project").addEventListener("click", openCreateModal);
@@ -2201,8 +2274,8 @@
             name: $("new-proj-name").value.trim(),
             description: "",
             allowed_hosts: hosts,
-            default_environment: $("new-proj-env").value.trim() || "Staging",
-            default_build_version: $("new-proj-build").value.trim() || "v1.0",
+            default_environment: "Staging",
+            default_build_version: "v1.0",
             webhook_url: null,
           },
         });
@@ -2219,20 +2292,12 @@
       e.preventDefault();
       if (!state.currentProjectId) return;
       try {
-        const proj = state.projects.find((p) => p.id === state.currentProjectId);
         const hosts = $("edit-proj-hosts").value.split(",").map((s) => s.trim()).filter(Boolean);
         await api(`/api/projects/${state.currentProjectId}`, {
           method: "PUT",
           body: {
             name: $("edit-proj-name").value.trim(),
-            description: (proj && proj.description) ? proj.description : "",
             allowed_hosts: hosts,
-            default_environment: $("edit-proj-env").value.trim() || "Staging",
-            default_build_version: $("edit-proj-build").value.trim() || "v1.0",
-            notify_interval_minutes: (proj && proj.notify_interval_minutes) ? proj.notify_interval_minutes : 60,
-            webhook_url: (proj && proj.webhook_url) ? proj.webhook_url : "",
-            notify_realtime_enabled: true,
-            notify_periodic_enabled: false,
           },
         });
         showToast("Đã lưu cấu hình dự án.");

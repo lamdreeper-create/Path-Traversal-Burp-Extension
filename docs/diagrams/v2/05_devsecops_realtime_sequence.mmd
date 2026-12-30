@@ -1,0 +1,17 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"DejaVu Sans","fontSize":"19px","primaryColor":"#F8FAFC","primaryTextColor":"#1F2937","primaryBorderColor":"#CBD5E1","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#F8FAFC","titleColor":"#1B365D","edgeLabelBackground":"#F8FAFC","noteBkgColor":"#F8FAFC","noteTextColor":"#1F2937","noteBorderColor":"#B45309"}}}%%
+sequenceDiagram
+  participant P0 as Burp / Pentester
+  participant P1 as Dashboard / FastAPI
+  participant P2 as Trình duyệt / Admin / Dev
+  P0->>P1: Gửi kết quả quét
+  P1-->>P2: SSE · security_alert (Admin)
+  P2->>P1: Admin phân loại · OPEN
+  P2->>P1: Admin giao việc · ASSIGNED
+  P1-->>P2: SSE · ASSIGNED
+  P2->>P1: Dev báo đã sửa
+  P1-->>P2: SSE · FIXED_PENDING_RETEST
+  P0->>P1: Gửi kết quả kiểm thử lại
+  P1-->>P2: SSE · run_finished (Admin)
+  P1-->>P2: SSE · ticket_updated (Dev)
+  P2->>P1: Tải lại ticket
+  P1->>P2: VERIFIED_FIXED nếu đủ điều kiện

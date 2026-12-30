@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT Assistant — Quản lý Kiểm thử Path Traversal</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20261222f" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261230a" />
 </head>
 <body>
   <!-- LOGIN VIEW -->
@@ -67,7 +67,10 @@
       <div class="sidebar-project">
         <div class="sidebar-label-row">
           <label for="project-select" class="sidebar-section-label">Dự án đang chọn</label>
-          <button type="button" id="btn-sidebar-create-project" class="btn-link-sm hidden">+ Tạo mới</button>
+          <div class="btn-row" style="gap:6px;">
+            <button type="button" id="btn-sidebar-create-project" class="btn-link-sm hidden">+ Tạo mới</button>
+            <button type="button" id="btn-sidebar-delete-project" class="btn-link-sm text-danger hidden">Xóa</button>
+          </div>
         </div>
         <select id="project-select" class="sidebar-select"></select>
         <button type="button" id="btn-launch-burp" class="btn btn-primary btn-sm btn-full hidden" style="margin-top:8px;">⚡ Mở / Kết nối Burp</button>
@@ -202,7 +205,6 @@
                   <tr>
                     <th>Dự án</th>
                     <th>Hosts mục tiêu</th>
-                    <th>Phiên bản</th>
                     <th>Đợt quét</th>
                     <th>Ticket mở</th>
                     <th>Thao tác</th>
@@ -270,7 +272,7 @@
               <div class="pane-toolbar">
                 <div id="workbench-status-chips" class="chip-bar"></div>
                 <div class="filter-controls-row">
-                  <input type="text" id="ticket-search" class="flex-1" placeholder="Tìm endpoint, param, host, build..." />
+                  <input type="text" id="ticket-search" class="flex-1" placeholder="Tìm endpoint, param, host..." />
                   <select id="ticket-host-filter" title="Lọc theo Host">
                     <option value="ALL">Mọi Host</option>
                   </select>
@@ -303,7 +305,6 @@
                       <span id="insp-id-badge" class="badge st-DEFERRED">#-</span>
                       <span id="insp-sev-badge" class="badge">-</span>
                       <span id="insp-status-badge" class="badge">-</span>
-                      <span id="insp-env-badge" class="badge st-DEFERRED">-</span>
                     </div>
                     <h2 id="insp-title">-</h2>
                     <div id="insp-meta-row" class="meta-chips"></div>
@@ -585,8 +586,6 @@
               <form id="edit-project-form" class="grid-form hidden">
                 <label><span>Tên Dự án</span><input type="text" id="edit-proj-name" required /></label>
                 <label><span>Allowed Hosts (cách dấu phẩy)</span><input type="text" id="edit-proj-hosts" /></label>
-                <label><span>Môi trường mặc định</span><input type="text" id="edit-proj-env" placeholder="Staging / Local / Pre-Prod" /></label>
-                <label><span>Build mặc định</span><input type="text" id="edit-proj-build" placeholder="v1.0" /></label>
                 <div class="full-span">
                   <button type="submit" class="btn btn-primary btn-sm">Lưu cấu hình</button>
                 </div>
@@ -622,8 +621,6 @@
           <label><span>Slug (duy nhất)</span><input type="text" id="new-proj-slug" required placeholder="vd: billing-api" pattern="[a-z0-9][a-z0-9\-_]*" /></label>
           <label><span>Tên Dự án</span><input type="text" id="new-proj-name" required placeholder="vd: Billing API Staging" /></label>
           <label class="full-span"><span>Allowed Hosts (cách dấu phẩy)</span><input type="text" id="new-proj-hosts" placeholder="127.0.0.1:8090" /></label>
-          <label><span>Môi trường mặc định</span><input type="text" id="new-proj-env" value="Staging" placeholder="Staging / Local" /></label>
-          <label><span>Build mặc định</span><input type="text" id="new-proj-build" value="v1.0" placeholder="v1.0" /></label>
           <div class="full-span btn-row" style="justify-content:flex-end;">
             <button type="button" id="create-proj-cancel" class="btn btn-secondary">Hủy</button>
             <button type="submit" class="btn btn-primary">Tạo Dự án &amp; Sinh API Key</button>
@@ -633,6 +630,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=20261222f"></script>
+  <script src="/static/app.js?v=20261230a"></script>
 </body>
 </html>

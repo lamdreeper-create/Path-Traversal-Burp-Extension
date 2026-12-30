@@ -18,6 +18,7 @@ def filter_tickets_for_user(
             FROM tickets t
             LEFT JOIN users u ON u.id = t.assignee_user_id
             WHERE t.project_id = ?
+              AND t.assignee_user_id IS NOT NULL
               AND t.status NOT IN ('NEW_TRIAGE', 'OPEN', 'FALSE_POSITIVE')
             ORDER BY
               CASE WHEN t.assignee_user_id = ? THEN 0 ELSE 1 END,
@@ -172,7 +173,12 @@ def render_project_report(
 
     prev_run = None
     diff_data = None
-    if selected_run is not None:
+    if user["role"] == "DEVELOPER":
+        gate["blocking_tickets"] = [t for t in gate["blocking_tickets"] if t["assignee_user_id"] is not None and t["status"] not in ("NEW_TRIAGE", "OPEN")]
+        if selected_run:
+            selected_run.pop("scanned_targets_json", None)
+            selected_run["low_clusters"] = 0
+    elif selected_run is not None:
         pr = conn.execute(
             "SELECT * FROM scan_runs WHERE project_id = ? AND id < ? ORDER BY id DESC LIMIT 1",
             (project_id, int(selected_run["id"])),
@@ -200,7 +206,8 @@ def render_project_report(
         lines = [
             f"# Báo cáo Bảo mật Path Traversal — {project['name']} (`{project['slug']}`)",
             "",
-            f"- **Lỗi nghiêm trọng đang mở:** {gate['blocking_count']} (Critical / High)",
+            f"- **Release Gate:** `{gate['status']}`",
+            f"- **Lỗi nghiêm trọng đang mở:** {gate['blocking_count']} (Blocker / Critical / High)",
             f"- **Phiên bản mới nhất:** `{gate.get('latest_build') or 'Chưa có'}`",
         ]
         if selected_run:
@@ -270,7 +277,8 @@ def render_project_report(
 <body>
   <h1>Báo cáo Đánh giá An toàn Path Traversal — {esc(project['name'])}</h1>
   <div class="summary">
-    <p><strong>Lỗi nghiêm trọng đang mở:</strong> <strong>{gate['blocking_count']}</strong> (Critical / High)</p>
+    <span class="gate">Release Gate: {esc(gate['status'])}</span>
+    <p><strong>Lỗi nghiêm trọng đang mở:</strong> <strong>{gate['blocking_count']}</strong> (Blocker / Critical / High)</p>
     <p><strong>Phiên bản mới nhất:</strong> {esc(gate.get('latest_build') or 'Chưa có')} | <strong>Người xuất:</strong> {esc(user['username'])} ({esc(user['role'])})</p>
     {diff_html}
   </div>

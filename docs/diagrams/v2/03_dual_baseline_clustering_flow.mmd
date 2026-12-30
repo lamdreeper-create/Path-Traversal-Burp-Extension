@@ -1,0 +1,27 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"DejaVu Sans","fontSize":"19px","primaryColor":"#F8FAFC","primaryTextColor":"#1F2937","primaryBorderColor":"#CBD5E1","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#F8FAFC","titleColor":"#1B365D","edgeLabelBackground":"#F8FAFC","noteBkgColor":"#F8FAFC","noteTextColor":"#1F2937","noteBorderColor":"#B45309"}}}%%
+flowchart TB
+  R["ResponseAnalyzer<br/>Loại phản xạ trên bản sao, tạo ClusterKey"]
+  Q0{"Signature Match?"}
+  T0["CONFIRMED"]
+  R --> Q0
+  Q0 -->|Có| T0
+  T0 --> G
+  Q1{"Matches Error/Valid Baseline?<br/>Bỏ qua từng mốc bị thiếu"}
+  T1["NORMAL"]
+  Q0 -->|Không| Q1
+  Q1 -->|Có| T1
+  T1 --> G
+  Q2{"HTTP 400, 405 hoặc 414?"}
+  T2["LOW"]
+  Q1 -->|Không| Q2
+  Q2 -->|Có| T2
+  T2 --> G
+  Q3{"Thiếu Error Baseline<br/>và HTTP 403 hoặc 404?"}
+  T3["NORMAL"]
+  Q2 -->|Không| Q3
+  Q3 -->|Có| T3
+  T3 --> G
+  T4["NOTABLE"]
+  Q3 -->|Không| T4
+  G["ResultCluster   /   Chọn mẫu đại diện và mức ưu tiên"]
+  T4 --> G

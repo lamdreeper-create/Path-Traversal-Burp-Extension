@@ -1,0 +1,46 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"DejaVu Sans","fontSize":"19px","primaryColor":"#F8FAFC","primaryTextColor":"#1F2937","primaryBorderColor":"#CBD5E1","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#F8FAFC","titleColor":"#1B365D","edgeLabelBackground":"#F8FAFC","noteBkgColor":"#F8FAFC","noteTextColor":"#1F2937","noteBorderColor":"#B45309"}}}%%
+erDiagram
+  projects {
+    int id PK
+  }
+  users {
+    int id PK
+  }
+  suppression_rules {
+    int id PK
+    int project_id FK
+  }
+  project_members {
+    int project_id PK, FK
+    int user_id PK, FK
+  }
+  notifications {
+    int id PK
+    int project_id FK
+    int target_user_id FK
+  }
+  tickets {
+    int id PK
+    int project_id FK
+    int assignee_user_id FK
+    text status_changed_at
+  }
+  scan_runs {
+    int id PK
+    int project_id FK
+  }
+  run_findings {
+    int id PK
+    int run_id FK
+    int ticket_id FK
+  }
+  projects ||--o{ suppression_rules : project_id
+  projects ||--o{ project_members : project_id
+  projects ||--o{ notifications : project_id
+  projects ||--o{ tickets : project_id
+  users ||--o{ project_members : user_id
+  users |o--o{ notifications : target_user_id
+  users |o--o{ tickets : assignee_user_id
+  projects ||--o{ scan_runs : project_id
+  scan_runs ||--o{ run_findings : run_id
+  tickets |o--o{ run_findings : ticket_id

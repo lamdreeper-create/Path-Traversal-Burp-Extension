@@ -150,6 +150,7 @@ CREATE TABLE IF NOT EXISTS tickets (
     last_seen_run_id INTEGER NOT NULL,
     severity TEXT NOT NULL CHECK(severity IN ('BLOCKER', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW')),
     cvss_score REAL,
+    status_changed_at TEXT,
     status TEXT NOT NULL CHECK(status IN (
         'NEW_TRIAGE', 'OPEN', 'ASSIGNED', 'FIXED_PENDING_RETEST',
         'VERIFIED_FIXED', 'REOPENED', 'DEFERRED', 'FALSE_POSITIVE'
@@ -228,6 +229,12 @@ CREATE TABLE IF NOT EXISTS notifications (
     FOREIGN KEY (target_user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE TRIGGER IF NOT EXISTS track_ticket_status AFTER UPDATE OF status ON tickets
+WHEN NEW.status != OLD.status
+BEGIN
+    UPDATE tickets SET status_changed_at = NEW.updated_at WHERE id = NEW.id;
+END;
+
 CREATE INDEX IF NOT EXISTS idx_runs_project ON scan_runs(project_id, id DESC);
 CREATE INDEX IF NOT EXISTS idx_findings_run ON run_findings(run_id);
 CREATE INDEX IF NOT EXISTS idx_tickets_project ON tickets(project_id, updated_at DESC);
@@ -258,6 +265,9 @@ def _migrate_schema(conn: sqlite3.Connection) -> None:
             conn.execute(f"ALTER TABLE scan_runs ADD COLUMN {col_name} {col_def}")
 
     ticket_cols = {row[1] for row in conn.execute("PRAGMA table_info(tickets)").fetchall()}
+    if "status_changed_at" not in ticket_cols:
+        conn.execute("ALTER TABLE tickets ADD COLUMN status_changed_at TEXT")
+        conn.execute("UPDATE tickets SET status_changed_at = updated_at")
     if "cvss_score" not in ticket_cols:
         conn.execute("ALTER TABLE tickets ADD COLUMN cvss_score REAL")
 

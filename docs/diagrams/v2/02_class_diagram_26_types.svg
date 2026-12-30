@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1090" viewBox="0 0 900 1090" role="img" aria-labelledby="title desc"><title id="title">Quan hệ giữa 25 lớp và một record Java</title><desc id="desc">Quan hệ giữa 25 lớp và một record Java trong PT Assistant.</desc>
+<rect x="0" y="0" width="900" height="1090" fill="#F8FAFC" stroke="none"/>
+<text x="22" y="1072" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Hình 2. Quan hệ giữa 25 lớp và một record Java</text>
+<polyline points="22,1036 878,1036" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="18" y="16" width="394" height="92" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="18" y="16" width="394" height="46" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="215.0" y="45.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">ptassistant</text>
+<text x="36" y="91" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Extension</text>
+<rect x="488" y="16" width="394" height="230" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="488" y="16" width="394" height="46" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="685.0" y="45.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">ui</text>
+<text x="506" y="91" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">MainTabPanel</text>
+<text x="506" y="137" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">HiddenParamPanel</text>
+<polyline points="488,108 882,108" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="183" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ResultsTableModel</text>
+<polyline points="488,154 882,154" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="229" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">SelectableInputTableModel</text>
+<polyline points="488,200 882,200" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="18" y="160" width="394" height="138" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="18" y="160" width="394" height="46" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="215.0" y="189.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">collector</text>
+<text x="36" y="235" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">HistoryCollector</text>
+<text x="36" y="281" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ParamExtractor</text>
+<polyline points="18,252 412,252" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="18" y="354" width="394" height="414" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="18" y="354" width="394" height="46" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="215.0" y="383.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">engine</text>
+<text x="36" y="429" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ScanManager</text>
+<text x="36" y="475" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">BaselineEngine</text>
+<polyline points="18,446 412,446" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="36" y="521" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ResponseAnalyzer</text>
+<polyline points="18,492 412,492" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="36" y="567" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">RequestMutator</text>
+<polyline points="18,538 412,538" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="36" y="613" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">HiddenParamMiner</text>
+<polyline points="18,584 412,584" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="36" y="659" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ParamWordlistManager</text>
+<polyline points="18,630 412,630" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="36" y="705" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ContextInputBuilder</text>
+<polyline points="18,676 412,676" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="36" y="751" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">TestInputManager</text>
+<polyline points="18,722 412,722" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="488" y="354" width="394" height="230" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="488" y="354" width="394" height="46" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="685.0" y="383.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">integration</text>
+<text x="506" y="429" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">LiveDashboardBridge</text>
+<text x="506" y="475" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">DashboardClient</text>
+<polyline points="488,446 882,446" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="521" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">DashboardConfig</text>
+<polyline points="488,492 882,492" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="567" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">DashboardPayloadBuilder</text>
+<polyline points="488,538 882,538" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="488" y="644" width="394" height="368" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="488" y="644" width="394" height="46" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="685.0" y="673.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">model</text>
+<text x="506" y="719" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">HiddenParamResult</text>
+<text x="506" y="765" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">BaselineProfile</text>
+<polyline points="488,736 882,736" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="811" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">AuthHeaders  «record»</text>
+<polyline points="488,782 882,782" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="857" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">EndpointTarget</text>
+<polyline points="488,828 882,828" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="903" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">TargetParameter</text>
+<polyline points="488,874 882,874" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="949" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ResultCluster</text>
+<polyline points="488,920 882,920" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<text x="506" y="995" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ScanResultItem</text>
+<polyline points="488,966 882,966" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<polyline points="412,85 488,85" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M478 80 L488 85 L478 90" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="18,85 6,85 6,229 18,229" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M8 224 L18 229 L8 234" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="412,99 455,99 455,409 412,409" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M422 414 L412 409 L422 404" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="412,432 488,432" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M478 427 L488 432 L478 437" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="412,229 436,229 436,275 412,275" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M422 280 L412 275 L422 270" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="18,423 6,423 6,469 18,469" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M8 464 L18 469 L8 474" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="882,423 894,423 894,469 882,469" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M892 474 L882 469 L892 464" stroke="#64748B" fill="none" stroke-width="2"/>
+<path d="M488 851 l-9 -5 -9 5 9 5 Z" stroke="#64748B" fill="#F8FAFC" stroke-width="2"/>
+<polyline points="470,851 448,851 448,897 488,897" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M488 943 l-9 -5 -9 5 9 5 Z" stroke="#64748B" fill="#F8FAFC" stroke-width="2"/>
+<polyline points="470,943 448,943 448,989 488,989" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<polyline points="412,607 450,607 450,713 488,713" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M478 708 L488 713 L478 718" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="28" y="848" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Ký hiệu UML</text>
+<polyline points="30,894 108,894" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M98 889 L108 894 L98 899" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="134" y="900" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Liên kết có hướng</text>
+<path d="M30 946 l9 -5 9 5 -9 5 Z M48 946 H108" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="134" y="952" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Quan hệ kết tập</text></svg>

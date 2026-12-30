@@ -1,7 +1,8 @@
 import asyncio
+import os
 import json
 import sqlite3
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
 from typing import Any
 
@@ -16,6 +17,7 @@ from .auth import (
     require_admin_lead,
     require_project_access,
     sign_session_token,
+    verify_session_token,
     user_has_project_access,
 )
 from .config import STATIC_DIR, get_digest_poll_seconds, is_scheduler_enabled
@@ -81,7 +83,7 @@ async def _periodic_digest_loop() -> None:
                     if anchor is not None:
                         elapsed_min = (now_dt - anchor).total_seconds() / 60.0
                         if elapsed_min >= interval_min:
-                            trigger_periodic_digest(conn, int(p["id"]))
+                            await asyncio.to_thread(trigger_periodic_digest, conn, int(p["id"]))
             finally:
                 conn.close()
         except Exception:
@@ -110,6 +112,27 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+@app.middleware("http")
+async def protect_browser_writes(request: Request, call_next):
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        origin = request.headers.get("origin")
+        if (origin and origin != str(request.base_url).rstrip("/")) or request.headers.get("sec-fetch-site") in {"cross-site", "same-site"}:
+            return Response("Origin không hợp lệ.", status_code=403)
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+def _burp_url(request: Request) -> str:
+    # Không dùng Host do trình khách gửi làm địa chỉ nhận API key.
+    port = (request.scope.get("server") or (None, 8787))[1] or 8787
+    return os.getenv("DASHBOARD_PUBLIC_URL") or f"http://127.0.0.1:{port}"
+
 
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -193,6 +216,7 @@ def health_check():
 @app.post("/api/auth/login")
 def login(
     body: LoginRequest,
+    request: Request,
     response: Response,
     conn: sqlite3.Connection = Depends(get_db),
 ):
@@ -211,7 +235,8 @@ def login(
         key=SESSION_COOKIE_NAME,
         value=token,
         httponly=True,
-        samesite="lax",
+        samesite="strict",
+        secure=request.url.scheme == "https",
         path="/",
         max_age=86400 * 7,
     )
@@ -393,7 +418,7 @@ def update_project(
     )
     conn.commit()
     updated = conn.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone()
-    sync_if_active_project(str(request.base_url).rstrip("/"), dict(updated))
+    sync_if_active_project(_burp_url(request), dict(updated))
     return {"project": _serialize_project(conn, updated, admin)}
 
 
@@ -439,7 +464,7 @@ def rotate_project_key(
     )
     conn.commit()
     updated = conn.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone()
-    sync_if_active_project(str(request.base_url).rstrip("/"), dict(updated))
+    sync_if_active_project(_burp_url(request), dict(updated))
     return {"project": _serialize_project(conn, updated, admin), "api_key": new_key}
 
 
@@ -489,7 +514,7 @@ def launch_burp_for_project(
             detail="Developer không có quyền kết nối hoặc khởi chạy Burp Suite.",
         )
     proj = require_project_access(conn, project_id, user)
-    dashboard_url = str(request.base_url).rstrip("/")
+    dashboard_url = _burp_url(request)
     return launch_or_sync_burp(dashboard_url, proj)
 
 
@@ -514,7 +539,7 @@ def get_release_gate(
     gate = compute_release_gate(conn, project_id)
     if user["role"] == "DEVELOPER":
         gate["blocking_tickets"] = [
-            t for t in gate["blocking_tickets"] if t.get("status") not in ("NEW_TRIAGE", "OPEN")
+            t for t in gate["blocking_tickets"] if t["assignee_user_id"] is not None and t["status"] not in ("NEW_TRIAGE", "OPEN")
         ]
     return gate
 
@@ -547,6 +572,8 @@ def get_project_overview(
             d["hosts"] = json.loads(d.pop("hosts_json") or "[]")
         except Exception:
             d["hosts"] = []
+        if user["role"] == "DEVELOPER":
+            d["low_clusters"] = 0
         runs.append(d)
 
     active_run: dict[str, Any] | None = None
@@ -609,7 +636,7 @@ def get_project_overview(
         "project": _serialize_project(conn, proj, user),
         "release_gate": gate if user["role"] != "DEVELOPER" else {
             **gate,
-            "blocking_tickets": [t for t in gate["blocking_tickets"] if t.get("status") not in ("NEW_TRIAGE", "OPEN")],
+            "blocking_tickets": [t for t in gate["blocking_tickets"] if t["assignee_user_id"] is not None and t["status"] not in ("NEW_TRIAGE", "OPEN")],
         },
         "active_run": active_run,
         "recent_operational_alerts": recent_operational_alerts,
@@ -752,10 +779,11 @@ def diff_runs(
     require_project_access(conn, project_id, user)
     diff = compute_run_diff(conn, project_id, run_a, run_b)
     if user["role"] == "DEVELOPER":
+        visible_ids = {t["id"] for t in filter_tickets_for_user(conn, project_id, user)}
         for bucket in ("new", "reopened", "persistent", "resolved", "not_tested"):
             diff[bucket] = [
                 item for item in diff[bucket]
-                if item.get("ticket_status") not in (None, "NEW_TRIAGE", "OPEN", "FALSE_POSITIVE")
+                if item["ticket_id"] in visible_ids
             ]
             diff["counts"][bucket] = len(diff[bucket])
         diff["suppressed_fp"] = []
@@ -794,7 +822,9 @@ def get_ticket_detail(
     ticket = dict(row)
     require_project_access(conn, int(ticket["project_id"]), user)
 
-    if user["role"] == "DEVELOPER" and ticket["status"] in ("NEW_TRIAGE", "OPEN", "FALSE_POSITIVE"):
+    if user["role"] == "DEVELOPER" and (
+        ticket["assignee_user_id"] is None or ticket["status"] in ("NEW_TRIAGE", "OPEN", "FALSE_POSITIVE")
+    ):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Developer không thể xem cụm chưa qua Triage hoặc đã đánh dấu False Positive.",
@@ -833,16 +863,24 @@ def triage_ticket(
     project_id = int(ticket["project_id"])
     require_project_access(conn, project_id, user)
 
-    if user["role"] == "PENTESTER" and body.status == "DEFERRED":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Chỉ Tech Lead / Security Lead (ADMIN_LEAD) mới được phép chuyển Ticket sang DEFERRED.",
-        )
-    if user["role"] == "PENTESTER" and body.cvss_score is not None:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Chỉ Admin mới được chấm điểm CVSS.",
-        )
+    if body.status == "FIXED_PENDING_RETEST":
+        raise HTTPException(403, "Chỉ Developer được giao Ticket mới có thể báo đã vá.")
+    if body.clear_assignee and body.assignee_user_id is not None:
+        raise HTTPException(422, "Không thể vừa giao vừa bỏ phân công.")
+    if user["role"] == "PENTESTER":
+        if body.assignee_user_id is not None or (body.clear_assignee and ticket["assignee_user_id"] is not None):
+            raise HTTPException(403, "Chỉ Admin được phân công Developer.")
+        if body.cvss_score is not None or (body.severity and ticket["cvss_score"] is not None):
+            raise HTTPException(403, "Chỉ Admin được chấm điểm CVSS.")
+        transitions = {
+            "NEW_TRIAGE": {"OPEN", "FALSE_POSITIVE"},
+            "OPEN": {"NEW_TRIAGE", "FALSE_POSITIVE"},
+            "FIXED_PENDING_RETEST": {"VERIFIED_FIXED", "REOPENED"},
+            "REOPENED": {"OPEN", "FALSE_POSITIVE"} if ticket["assignee_user_id"] is None else set(),
+            "FALSE_POSITIVE": {"NEW_TRIAGE"},
+        }
+        if body.status and body.status != ticket["status"] and body.status not in transitions.get(ticket["status"], set()):
+            raise HTTPException(403, "Pentester không thể chuyển Ticket sang trạng thái này.")
 
     new_cvss_score = (
         round(float(body.cvss_score), 1)
@@ -850,7 +888,7 @@ def triage_ticket(
         else ticket.get("cvss_score")
     )
     new_severity = body.severity or ticket["severity"]
-    if body.cvss_score is not None and body.severity is None:
+    if new_cvss_score is not None:
         new_severity = _cvss_to_severity(float(new_cvss_score))
     new_status = body.status or ticket["status"]
     new_triage_note = body.triage_note if body.triage_note is not None else ticket["triage_note"]
@@ -867,12 +905,20 @@ def triage_ticket(
         ).fetchone()
         if assignee_row is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Không tìm thấy người được phân công.")
+        if assignee_row["role"] != "DEVELOPER" or not user_has_project_access(conn, project_id, dict(assignee_row)):
+            raise HTTPException(422, "Chọn Developer thuộc dự án.")
         if int(body.assignee_user_id) != ticket["assignee_user_id"]:
             assignee_changed = True
         new_assignee_id = int(body.assignee_user_id)
-        if body.status is None and new_status == "NEW_TRIAGE":
+        if body.status is None and new_status in ("NEW_TRIAGE", "OPEN"):
             new_status = "ASSIGNED"
 
+    if new_status in ("NEW_TRIAGE", "OPEN", "FALSE_POSITIVE", "DEFERRED"):
+        if body.assignee_user_id is not None:
+            raise HTTPException(422, "Trạng thái này không cho phép giao Developer.")
+        new_assignee_id = None
+    if new_status == "ASSIGNED" and new_assignee_id is None:
+        raise HTTPException(422, "Cần chọn Developer để giao việc.")
     now = utc_now_iso()
     conn.execute(
         """
@@ -916,7 +962,7 @@ def triage_ticket(
             (int(ticket["last_seen_run_id"]), ticket["latest_cluster_key"]),
         )
 
-    if assignee_changed and new_assignee_id is not None and new_status not in ("FALSE_POSITIVE", "DEFERRED", "OPEN", "NEW_TRIAGE"):
+    if assignee_changed and new_status in ("ASSIGNED", "REOPENED"):
         create_notification(
             conn=conn,
             project_id=project_id,
@@ -991,27 +1037,22 @@ def update_dev_status(
     project_id = int(ticket["project_id"])
     require_project_access(conn, project_id, user)
 
-    if user["role"] == "DEVELOPER":
-        if ticket["status"] in ("NEW_TRIAGE", "OPEN", "FALSE_POSITIVE"):
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Không có quyền thao tác trên Ticket chưa Triage.",
-            )
-        if ticket["assignee_user_id"] != int(user["id"]):
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Developer chỉ được cập nhật trạng thái trên Ticket được giao cho chính mình.",
-            )
+    if user["role"] != "DEVELOPER" or ticket["assignee_user_id"] != int(user["id"]):
+        raise HTTPException(403, "Chỉ Developer được giao Ticket mới có thể báo đã vá.")
+    if ticket["status"] not in ("ASSIGNED", "REOPENED"):
+        raise HTTPException(409, "Ticket không còn ở trạng thái cần vá.")
 
     now = utc_now_iso()
-    conn.execute(
+    changed = conn.execute(
         """
         UPDATE tickets
         SET status = ?, fix_note = ?, updated_at = ?
-        WHERE id = ?
+        WHERE id = ? AND assignee_user_id = ? AND status IN ('ASSIGNED', 'REOPENED')
         """,
-        (body.status, body.fix_note.strip(), now, ticket_id),
+        (body.status, body.fix_note.strip(), now, ticket_id, user["id"]),
     )
+    if not changed.rowcount:
+        raise HTTPException(409, "Ticket đã thay đổi. Vui lòng tải lại.")
     conn.commit()
     live_bus.publish(
         project_id=project_id,
@@ -1068,6 +1109,10 @@ def delete_suppression(
     require_project_access(conn, int(rule["project_id"]), user)
 
     conn.execute("DELETE FROM suppression_rules WHERE id = ?", (rule_id,))
+    conn.execute("""
+        UPDATE run_findings SET suppressed_by_fp = 0
+        WHERE cluster_key = ? AND run_id IN (SELECT id FROM scan_runs WHERE project_id = ?)
+    """, (rule["cluster_key"], rule["project_id"]))
     conn.execute(
         """
         UPDATE tickets
@@ -1118,7 +1163,9 @@ def export_ticket_report(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Không tìm thấy Ticket.")
     ticket = dict(row)
     project = require_project_access(conn, int(ticket["project_id"]), user)
-    if user["role"] == "DEVELOPER" and ticket["status"] in ("NEW_TRIAGE", "OPEN", "FALSE_POSITIVE"):
+    if user["role"] == "DEVELOPER" and (
+        ticket["assignee_user_id"] is None or ticket["status"] in ("NEW_TRIAGE", "OPEN", "FALSE_POSITIVE")
+    ):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Developer không có quyền xuất báo cáo Ticket chưa Triage hoặc False Positive.",
@@ -1128,6 +1175,36 @@ def export_ticket_report(
     if download:
         headers["Content-Disposition"] = f'attachment; filename="ticket-{ticket_id}.{format}"'
     return Response(content=content, media_type=media_type, headers=headers)
+
+
+def _notification_scope(user):
+    params: list[Any] = []
+    clauses: list[str] = []
+
+    if user["role"] == "ADMIN_LEAD":
+        clauses.append("target_role = 'ADMIN_LEAD' AND kind IN ('REALTIME', 'PERIODIC_DIGEST', 'TICKET_EVENT')")
+    elif user["role"] == "PENTESTER":
+        clauses.append(
+            "project_id IN (SELECT project_id FROM project_members WHERE user_id = ?) "
+            "AND ((kind = 'OPERATIONAL' AND target_role = 'PENTESTER') "
+            "OR kind = 'REALTIME' "
+            "OR (kind = 'TICKET_EVENT' AND target_role = 'PENTESTER'))"
+        )
+        params.append(int(user["id"]))
+    else:
+        clauses.append("target_role = 'DEVELOPER' AND kind = 'TICKET_EVENT' AND target_user_id = ? "
+                       "AND project_id IN (SELECT project_id FROM project_members WHERE user_id = ?)")
+        params.append(int(user["id"]))
+        params.append(int(user["id"]))
+
+    return clauses, params
+
+
+def _check_notification(conn, notif_id, user):
+    clauses, params = _notification_scope(user)
+    where = " AND ".join(clauses)
+    if not conn.execute(f"SELECT 1 FROM notifications WHERE id = ? AND {where}", (notif_id, *params)).fetchone():
+        raise HTTPException(403, "Không có quyền truy cập thông báo này.")
 
 
 @app.get("/api/notifications")
@@ -1140,23 +1217,7 @@ def list_notifications(
     if project_id is not None:
         require_project_access(conn, project_id, user)
 
-    params: list[Any] = []
-    clauses: list[str] = []
-
-    if user["role"] == "ADMIN_LEAD":
-        clauses.append("n.target_role = 'ADMIN_LEAD' AND n.kind IN ('REALTIME', 'PERIODIC_DIGEST', 'TICKET_EVENT')")
-    elif user["role"] == "PENTESTER":
-        clauses.append(
-            "n.project_id IN (SELECT project_id FROM project_members WHERE user_id = ?) "
-            "AND ((n.kind = 'OPERATIONAL' AND n.target_role = 'PENTESTER') "
-            "OR n.kind = 'REALTIME' "
-            "OR (n.kind = 'TICKET_EVENT' AND n.target_role = 'PENTESTER'))"
-        )
-        params.append(int(user["id"]))
-    else:
-        clauses.append("n.target_user_id = ?")
-        params.append(int(user["id"]))
-
+    clauses, params = _notification_scope(user)
     if project_id is not None:
         clauses.append("n.project_id = ?")
         params.append(project_id)
@@ -1202,15 +1263,7 @@ def mark_notification_read(
     row = conn.execute("SELECT * FROM notifications WHERE id = ?", (notif_id,)).fetchone()
     if row is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Không tìm thấy thông báo.")
-    notif = dict(row)
-
-    if user["role"] == "DEVELOPER":
-        if notif["target_user_id"] != int(user["id"]):
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Không có quyền truy cập thông báo này.")
-    elif user["role"] == "PENTESTER":
-        if not user_has_project_access(conn, int(notif["project_id"]), user) or notif["target_role"] == "DEVELOPER":
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Không có quyền truy cập thông báo này.")
-
+    _check_notification(conn, notif_id, user)
     conn.execute("UPDATE notifications SET is_read = 1 WHERE id = ?", (notif_id,))
     conn.commit()
     return {"id": notif_id, "is_read": True}
@@ -1225,22 +1278,8 @@ def mark_all_notifications_read(
     if project_id is not None:
         require_project_access(conn, project_id, user)
 
-    params: list[Any] = []
-    clauses: list[str] = ["is_read = 0"]
-    if user["role"] == "ADMIN_LEAD":
-        clauses.append("target_role = 'ADMIN_LEAD' AND kind IN ('REALTIME', 'PERIODIC_DIGEST', 'TICKET_EVENT')")
-    elif user["role"] == "PENTESTER":
-        clauses.append(
-            "project_id IN (SELECT project_id FROM project_members WHERE user_id = ?) "
-            "AND ((kind = 'OPERATIONAL' AND target_role = 'PENTESTER') "
-            "OR kind = 'REALTIME' "
-            "OR (kind = 'TICKET_EVENT' AND target_role = 'PENTESTER'))"
-        )
-        params.append(int(user["id"]))
-    else:
-        clauses.append("target_user_id = ?")
-        params.append(int(user["id"]))
-
+    clauses, params = _notification_scope(user)
+    clauses.append("is_read = 0")
     if project_id is not None:
         clauses.append("project_id = ?")
         params.append(project_id)
@@ -1260,19 +1299,7 @@ def delete_notification(
     row = conn.execute("SELECT * FROM notifications WHERE id = ?", (notif_id,)).fetchone()
     if row is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Không tìm thấy thông báo.")
-    notif = dict(row)
-
-    if user["role"] == "DEVELOPER":
-        if notif["target_user_id"] != int(user["id"]):
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Không có quyền xóa thông báo này.")
-    elif user["role"] == "PENTESTER":
-        if (
-            not user_has_project_access(conn, int(notif["project_id"]), user)
-            or notif["target_role"] == "DEVELOPER"
-            or notif["kind"] not in ("REALTIME", "TICKET_EVENT", "OPERATIONAL")
-        ):
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Không có quyền xóa thông báo này.")
-
+    _check_notification(conn, notif_id, user)
     conn.execute("DELETE FROM notifications WHERE id = ?", (notif_id,))
     conn.commit()
     return {"deleted": True, "id": notif_id}
@@ -1288,22 +1315,7 @@ def clear_notifications(
     if project_id is not None:
         require_project_access(conn, project_id, user)
 
-    params: list[Any] = []
-    clauses: list[str] = []
-    if user["role"] == "ADMIN_LEAD":
-        clauses.append("target_role = 'ADMIN_LEAD' AND kind IN ('REALTIME', 'PERIODIC_DIGEST', 'TICKET_EVENT')")
-    elif user["role"] == "PENTESTER":
-        clauses.append(
-            "project_id IN (SELECT project_id FROM project_members WHERE user_id = ?) "
-            "AND ((kind = 'OPERATIONAL' AND target_role = 'PENTESTER') "
-            "OR kind = 'REALTIME' "
-            "OR (kind = 'TICKET_EVENT' AND target_role = 'PENTESTER'))"
-        )
-        params.append(int(user["id"]))
-    else:
-        clauses.append("target_user_id = ?")
-        params.append(int(user["id"]))
-
+    clauses, params = _notification_scope(user)
     if project_id is not None:
         clauses.append("project_id = ?")
         params.append(project_id)
@@ -1345,10 +1357,15 @@ async def stream_events(
             if once:
                 return
             while True:
-                if await request.is_disconnected():
+                if not verify_session_token(request.cookies.get(SESSION_COOKIE_NAME)) or await request.is_disconnected():
                     break
                 try:
                     evt = await asyncio.wait_for(sub.queue.get(), timeout=15.0)
+                    with closing(open_connection()) as check:
+                        if not verify_session_token(request.cookies.get(SESSION_COOKIE_NAME)):
+                            break
+                        if not user_has_project_access(check, evt["project_id"], user):
+                            continue
                     yield f"event: {evt['type']}\ndata: {json.dumps(evt, ensure_ascii=False)}\n\n"
                 except asyncio.TimeoutError:
                     yield ": keepalive\n\n"

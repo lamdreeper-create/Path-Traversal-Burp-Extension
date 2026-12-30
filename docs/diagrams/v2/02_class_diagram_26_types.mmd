@@ -1,0 +1,51 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"DejaVu Sans","fontSize":"19px","primaryColor":"#F8FAFC","primaryTextColor":"#1F2937","primaryBorderColor":"#CBD5E1","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#F8FAFC","titleColor":"#1B365D","edgeLabelBackground":"#F8FAFC","noteBkgColor":"#F8FAFC","noteTextColor":"#1F2937","noteBorderColor":"#B45309"}}}%%
+classDiagram
+namespace ptassistant {
+  class Extension
+}
+namespace ui {
+  class MainTabPanel
+  class HiddenParamPanel
+  class ResultsTableModel
+  class SelectableInputTableModel
+}
+namespace collector {
+  class HistoryCollector
+  class ParamExtractor
+}
+namespace engine {
+  class ScanManager
+  class BaselineEngine
+  class ResponseAnalyzer
+  class RequestMutator
+  class HiddenParamMiner
+  class ParamWordlistManager
+  class ContextInputBuilder
+  class TestInputManager
+}
+namespace integration {
+  class LiveDashboardBridge
+  class DashboardClient
+  class DashboardConfig
+  class DashboardPayloadBuilder
+}
+namespace model {
+  class HiddenParamResult
+  class BaselineProfile
+  class AuthHeaders
+  class EndpointTarget
+  class TargetParameter
+  class ResultCluster
+  class ScanResultItem
+}
+AuthHeaders : <<record>>
+Extension --> MainTabPanel
+Extension --> HistoryCollector
+Extension --> ScanManager
+ScanManager --> LiveDashboardBridge
+HistoryCollector --> ParamExtractor
+ScanManager --> BaselineEngine
+LiveDashboardBridge --> DashboardClient
+EndpointTarget o-- TargetParameter
+ResultCluster o-- ScanResultItem
+HiddenParamMiner --> HiddenParamResult

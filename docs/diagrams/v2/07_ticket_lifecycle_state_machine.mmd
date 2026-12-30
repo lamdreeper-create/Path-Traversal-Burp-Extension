@@ -1,0 +1,25 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"DejaVu Sans","fontSize":"19px","primaryColor":"#F8FAFC","primaryTextColor":"#1F2937","primaryBorderColor":"#CBD5E1","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#F8FAFC","titleColor":"#1B365D","edgeLabelBackground":"#F8FAFC","noteBkgColor":"#F8FAFC","noteTextColor":"#1F2937","noteBorderColor":"#B45309"}}}%%
+stateDiagram-v2
+  NEW_TRIAGE --> OPEN : Duyệt
+  OPEN --> ASSIGNED : Giao việc
+  ASSIGNED --> FIXED_PENDING_RETEST : Dev báo đã sửa
+  FIXED_PENDING_RETEST --> REOPENED : Còn lỗi
+  [*] --> NEW_TRIAGE
+  NEW_TRIAGE --> VERIFIED_FIXED
+  OPEN --> VERIFIED_FIXED
+  ASSIGNED --> VERIFIED_FIXED
+  FIXED_PENDING_RETEST --> VERIFIED_FIXED
+  REOPENED --> VERIFIED_FIXED
+  FALSE_POSITIVE --> NEW_TRIAGE : Cụm mới
+  OPEN --> FALSE_POSITIVE : Tạo quy tắc
+  FALSE_POSITIVE --> OPEN
+  OPEN --> DEFERRED : Lead hoãn
+  DEFERRED --> OPEN
+  REOPENED --> ASSIGNED : Giao lại
+  VERIFIED_FIXED --> REOPENED : Tái xuất hiện
+  note right of VERIFIED_FIXED
+    Đã quét đúng finding_key và không còn ghi nhận lỗi tương ứng.
+  end note
+  note left of FALSE_POSITIVE
+    Cụm mới cùng finding_key phải nằm ngoài quy tắc bỏ qua.
+  end note

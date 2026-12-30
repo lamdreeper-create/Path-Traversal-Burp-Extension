@@ -72,6 +72,7 @@ public class HiddenParamPanel extends JPanel {
 
     // NORTH controls
     private final JButton btnLoadWordlist;
+    private final JButton btnResetWordlist;
     private final JLabel lblWordlistStatus;
     private final JTextField txtProbeValue;
     private final JCheckBox chkUrlQuery;
@@ -143,6 +144,9 @@ public class HiddenParamPanel extends JPanel {
         btnLoadWordlist = new JButton("Load Wordlist (.txt)...");
         btnLoadWordlist.setToolTipText("Nạp tệp danh sách tên tham số .txt (UTF-8), ví dụ burp-parameter-names.txt");
 
+        btnResetWordlist = new JButton("Built-in");
+        btnResetWordlist.setToolTipText("Khôi phục danh sách mặc định burp-parameter-names.txt (SecLists)");
+
         lblWordlistStatus = new JLabel(wordlistManager.getSourceSummary());
         lblWordlistStatus.setFont(lblWordlistStatus.getFont().deriveFont(Font.BOLD));
 
@@ -157,6 +161,7 @@ public class HiddenParamPanel extends JPanel {
         chkPostBody.setToolTipText("Chỉ áp dụng cho POST/PUT/PATCH không phải application/json hay multipart/form-data");
 
         row1.add(btnLoadWordlist);
+        row1.add(btnResetWordlist);
         row1.add(lblWordlistStatus);
         row1.add(vSep1);
         row1.add(new JLabel("Probe Value:"));
@@ -394,6 +399,12 @@ public class HiddenParamPanel extends JPanel {
 
     private void wireInternalEvents() {
         btnLoadWordlist.addActionListener(e -> handleLoadWordlist());
+        btnResetWordlist.addActionListener(e -> {
+            int count = wordlistManager.resetToDefault();
+            lblWordlistStatus.setText(wordlistManager.getSourceSummary());
+            lblWordlistStatus.setToolTipText(null);
+            forwardLog("[*] Đã khôi phục wordlist mặc định: " + wordlistManager.getSourceSummary() + " (" + count + " params).");
+        });
 
         cmbEndpointFilter.addActionListener(e -> applyEndpointFilterOnEdt());
         btnSelectAllEndpoints.addActionListener(e -> setVisibleEndpointsSelectedOnEdt(true));
@@ -488,6 +499,7 @@ public class HiddenParamPanel extends JPanel {
         lastDirectory = chosenFile.getParentFile();
 
         btnLoadWordlist.setEnabled(false);
+        btnResetWordlist.setEnabled(false);
         lblWordlistStatus.setText("Loading " + chosenFile.getName() + "...");
 
         Thread loader = new Thread(() -> {
@@ -497,6 +509,7 @@ public class HiddenParamPanel extends JPanel {
                     lblWordlistStatus.setText(wordlistManager.getSourceSummary());
                     lblWordlistStatus.setToolTipText(wordlistManager.getLastFilePath());
                     btnLoadWordlist.setEnabled(currentState == HiddenParamMiner.MinerState.IDLE);
+                    btnResetWordlist.setEnabled(currentState == HiddenParamMiner.MinerState.IDLE);
                 });
                 forwardLog("[+] Đã nạp Parameter Wordlist: " + chosenFile.getName()
                         + " (" + count + " tên tham số duy nhất).");
@@ -504,6 +517,7 @@ public class HiddenParamPanel extends JPanel {
                 runOnEdtAsync(() -> {
                     lblWordlistStatus.setText(wordlistManager.getSourceSummary());
                     btnLoadWordlist.setEnabled(currentState == HiddenParamMiner.MinerState.IDLE);
+                    btnResetWordlist.setEnabled(currentState == HiddenParamMiner.MinerState.IDLE);
                     JOptionPane.showMessageDialog(
                             SwingUtilities.getWindowAncestor(this),
                             "Không thể đọc file wordlist:\n" + ex.getMessage(),
@@ -711,6 +725,7 @@ public class HiddenParamPanel extends JPanel {
 
             endpointTableModel.setEditable(!active);
             btnLoadWordlist.setEnabled(!active);
+            btnResetWordlist.setEnabled(!active);
             txtProbeValue.setEnabled(!active);
             chkUrlQuery.setEnabled(!active);
             chkPostBody.setEnabled(!active);

@@ -1,3 +1,5 @@
+> **Lưu trữ giữa kỳ V1.** Thông số, hình, nhật ký và kết quả dưới đây chỉ có giá trị lịch sử. Bản V2 dùng 26 kiểu Java, 5 mẫu Built-in và danh sách tham số ẩn nạp ngoài. Xem C.2.2 và D.3.2.
+
 # TÀI LIỆU THIẾT KẾ KIẾN TRÚC HỆ THỐNG, MÔ HÌNH DỮ LIỆU & LƯU ĐỒ THUẬT TOÁN
 **(Mã giao nộp: `R.4.1 - Thiết kế`, `C.2.2 - Project Description`, `C.3.1 - Mô hình dữ liệu In-Memory`)**
 

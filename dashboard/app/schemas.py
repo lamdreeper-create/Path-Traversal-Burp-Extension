@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class LoginRequest(BaseModel):
@@ -48,13 +48,19 @@ class ClusterPayload(BaseModel):
     tier: Literal["CONFIRMED", "NOTABLE", "LOW", "NORMAL"] = "NOTABLE"
     count: int = Field(default=1, ge=1)
     sample_input: str = Field(default="", max_length=4000)
-    status_code: int = Field(default=0, ge=0, le=999)
+    status_code: int = Field(default=0, ge=-2147483648, le=999)
     content_length: int = Field(default=0, ge=0)
     length_diff_percent: float = 0.0
     observation: str = Field(default="", max_length=2000)
     raw_request: str = ""
     raw_response: str = ""
     baseline_response: str = ""
+
+    @model_validator(mode="after")
+    def normalize_transport_failure(self):
+        if self.status_code <= 0:
+            self.tier = "LOW"
+        return self
 
 
 class RunPushRequest(BaseModel):

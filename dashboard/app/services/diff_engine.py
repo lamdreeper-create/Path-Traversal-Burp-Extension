@@ -89,6 +89,7 @@ def _was_resolved_before_run(
     project_id: int,
     finding_key: str,
     run_b_id: int,
+    first_confirmed: int | None,
 ) -> bool:
     prior_findings = conn.execute(
         """
@@ -99,10 +100,12 @@ def _was_resolved_before_run(
           AND rf.finding_key = ?
           AND rf.run_id < ?
           AND rf.tier IN ('CONFIRMED', 'NOTABLE')
+          AND rf.status_code > 0
+          AND (rf.tier = 'CONFIRMED' OR ? IS NULL OR rf.run_id < ?)
           AND rf.suppressed_by_fp = 0
         ORDER BY rf.run_id ASC
         """,
-        (project_id, finding_key, run_b_id),
+        (project_id, finding_key, run_b_id, first_confirmed, first_confirmed),
     ).fetchall()
     if not prior_findings:
         return False
@@ -117,6 +120,7 @@ def _was_resolved_before_run(
         SELECT id, scanned_targets_json
         FROM scan_runs
         WHERE project_id = ?
+          AND status = 'COMPLETED'
           AND id > ?
           AND id < ?
         ORDER BY id ASC
@@ -133,13 +137,6 @@ def _was_resolved_before_run(
         if finding_key in scanned:
             return True
 
-    ticket = conn.execute(
-        "SELECT status, first_seen_run_id FROM tickets WHERE project_id = ? AND finding_key = ?",
-        (project_id, finding_key),
-    ).fetchone()
-    if ticket and int(ticket["first_seen_run_id"]) < run_b_id:
-        if ticket["status"] in ("REOPENED", "VERIFIED_FIXED", "FIXED_PENDING_RETEST"):
-            return True
     return False
 
 
@@ -189,14 +186,14 @@ def compute_run_diff(
     findings_a_rows = conn.execute(
         """
         SELECT * FROM run_findings
-        WHERE run_id = ? AND tier IN ('CONFIRMED', 'NOTABLE') AND suppressed_by_fp = 0
+        WHERE run_id = ? AND status_code > 0 AND tier IN ('CONFIRMED', 'NOTABLE') AND suppressed_by_fp = 0
         """,
         (run_a_id,),
     ).fetchall()
     findings_b_rows = conn.execute(
         """
         SELECT * FROM run_findings
-        WHERE run_id = ? AND tier IN ('CONFIRMED', 'NOTABLE')
+        WHERE run_id = ? AND status_code > 0 AND tier IN ('CONFIRMED', 'NOTABLE')
         """,
         (run_b_id,),
     ).fetchall()
@@ -207,9 +204,23 @@ def compute_run_diff(
     ).fetchall()
     ticket_map = {r["finding_key"]: dict(r) for r in tickets_rows}
 
+    # Use the tier established at the time of each run, never a future upgrade.
+    first_confirmed = dict(conn.execute(
+        """
+        SELECT rf.finding_key, MIN(rf.run_id)
+        FROM run_findings rf JOIN scan_runs sr ON sr.id = rf.run_id
+        WHERE sr.project_id = ? AND rf.run_id <= ? AND rf.status_code > 0
+          AND rf.tier = 'CONFIRMED' AND rf.suppressed_by_fp = 0
+        GROUP BY rf.finding_key
+        """,
+        (project_id, max(run_a_id, run_b_id)),
+    ))
+
     fa: dict[str, sqlite3.Row] = {}
     for row in findings_a_rows:
         fk = row["finding_key"]
+        if row["tier"] == "NOTABLE" and fk in first_confirmed and first_confirmed[fk] <= run_a_id:
+            continue
         existing = fa.get(fk)
         if existing is None or (row["tier"] == "CONFIRMED" and existing["tier"] != "CONFIRMED"):
             fa[fk] = row
@@ -221,6 +232,8 @@ def compute_run_diff(
             suppressed_fp.append(_serialize_diff_item(row, ticket_map, "SUPPRESSED_FP"))
             continue
         fk = row["finding_key"]
+        if row["tier"] == "NOTABLE" and fk in first_confirmed and first_confirmed[fk] <= run_b_id:
+            continue
         existing = fb.get(fk)
         if existing is None or (row["tier"] == "CONFIRMED" and existing["tier"] != "CONFIRMED"):
             fb[fk] = row
@@ -240,14 +253,14 @@ def compute_run_diff(
         if fk in fa:
             persistent_items.append(_serialize_diff_item(row_b, ticket_map, "PERSISTENT"))
         else:
-            if _was_resolved_before_run(conn, project_id, fk, run_b_id):
-                reopened_items.append(_serialize_diff_item(row_b, ticket_map, "RE-OPENED"))
+            if _was_resolved_before_run(conn, project_id, fk, run_b_id, first_confirmed.get(fk)):
+                reopened_items.append(_serialize_diff_item(row_b, ticket_map, "REOPENED"))
             else:
                 new_items.append(_serialize_diff_item(row_b, ticket_map, "NEW"))
 
     for fk, row_a in fa.items():
         if fk not in fb:
-            if fk in scanned_b:
+            if run_b["status"] == "COMPLETED" and fk in scanned_b:
                 resolved_items.append(_serialize_diff_item(row_a, ticket_map, "RESOLVED"))
             else:
                 not_tested_items.append(_serialize_diff_item(row_a, ticket_map, "NOT_TESTED"))

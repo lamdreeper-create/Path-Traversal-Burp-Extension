@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="868" viewBox="0 0 900 868" role="img" aria-labelledby="title desc"><title id="title">Tự điều chỉnh cỡ lô khi tìm tham số ẩn</title><desc id="desc">Tự điều chỉnh cỡ lô khi tìm tham số ẩn trong PT Assistant.</desc>
+<rect x="0" y="0" width="900" height="868" fill="#F8FAFC" stroke="none"/>
+<text x="22" y="850" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Hình 4. Tự điều chỉnh cỡ lô khi tìm tham số ẩn</text>
+<polyline points="22,814 878,814" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="30" y="22" width="480" height="76" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="270.0" y="53.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">Thiết lập mẫu đơn A và B</text>
+<text x="270.0" y="78.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#F8FAFC">Cỡ lô ban đầu k = 32</text>
+<rect x="30" y="152" width="480" height="60" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="270.0" y="188.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Gửi mẫu thử theo lô</text>
+<rect x="30" y="268" width="480" height="122" fill="#F8FAFC" stroke="#B45309"/>
+<text x="270.0" y="297.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#B45309">Lô bị từ chối?</text>
+<text x="270.0" y="322.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">HTTP 414/413/431/400 hoặc lỗi, hết giờ</text>
+<text x="270.0" y="347.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Chỉ tính 400 nếu cả hai mẫu đơn</text>
+<text x="270.0" y="372.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">đều trả mã khác 400</text>
+<rect x="588" y="280" width="288" height="98" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="732.0" y="322.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Giảm một nửa</text>
+<text x="732.0" y="347.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">32 → 16 → 8 → 4 → 2 → 1</text>
+<rect x="588" y="448" width="288" height="68" fill="#F8FAFC" stroke="#B45309"/>
+<text x="732.0" y="488.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#B45309">k &gt; 1?</text>
+<rect x="30" y="448" width="480" height="68" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="270.0" y="475.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Chia đôi lô có sai khác</text>
+<text x="270.0" y="500.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Giữ đủ số tham số bằng phần đệm</text>
+<rect x="588" y="574" width="288" height="68" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="732.0" y="614.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Thử từng tham số</text>
+<rect x="30" y="574" width="480" height="68" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="270.0" y="601.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Kiểm tra lại với Fresh Dummy</text>
+<text x="270.0" y="626.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Đổi giá trị của tham số ứng viên</text>
+<rect x="30" y="704" width="480" height="68" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="270.0" y="731.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">HiddenParamResult</text>
+<text x="270.0" y="756.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#F8FAFC">LIKELY hoặc LOW</text>
+<polyline points="270,98 270,152" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M275 142 L270 152 L265 142" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="270,212 270,268" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M275 258 L270 268 L265 258" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="270,390 270,448" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M275 438 L270 448 L265 438" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="320" y="426" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Không</text>
+<polyline points="270,516 270,574" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M275 564 L270 574 L265 564" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="270,642 270,704" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M275 694 L270 704 L265 694" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="510,329 588,329" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<path d="M578 324 L588 329 L578 334" stroke="#B45309" fill="none" stroke-width="2"/>
+<text x="549" y="313" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#B45309">Có</text>
+<polyline points="732,378 732,448" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M737 438 L732 448 L727 438" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="876,482 888,482 888,182 510,182" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<path d="M520 187 L510 182 L520 177" stroke="#B45309" fill="none" stroke-width="2"/>
+<text x="699" y="166" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#B45309">Có</text>
+<polyline points="732,516 732,574" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M737 564 L732 574 L727 564" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="779" y="550" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Không</text>
+<polyline points="588,608 510,608" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M520 613 L510 608 L520 603" stroke="#64748B" fill="none" stroke-width="2"/></svg>

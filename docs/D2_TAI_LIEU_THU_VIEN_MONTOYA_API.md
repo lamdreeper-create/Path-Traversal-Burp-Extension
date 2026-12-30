@@ -1,3 +1,5 @@
+> **Lưu trữ giữa kỳ V1.** Thông số, hình, nhật ký và kết quả dưới đây chỉ có giá trị lịch sử. Bản V2 dùng 26 kiểu Java, 5 mẫu Built-in và danh sách tham số ẩn nạp ngoài. Xem C.2.2 và D.3.2.
+
 # TÀI LIỆU HƯỚNG DẪN CÀI ĐẶT, SỬ DỤNG THƯ VIỆN BURP SUITE MONTOYA API & BÁO CÁO ÁP DỤNG
 **(Mã giao nộp: `D.2.1 - Hướng dẫn cài đặt & sử dụng thư viện`, `D.2.2 - Project Description theo bối cảnh & Kết quả chạy thử`)**
 

@@ -45,7 +45,12 @@ def _infer_confirmed_severity(cluster: ClusterPayload) -> str:
     return "HIGH"
 
 
+def _is_confirmed_ticket(row: sqlite3.Row | dict[str, Any]) -> bool:
+    return str(row["title"] or "").startswith(("[CONFIRMED]", "[Path Traversal]"))
+
+
 def _build_steps_to_reproduce(environment: str, build_version: str, cluster: ClusterPayload) -> str:
+    del environment, build_version
     scheme = "http"
     host = cluster.host or "target-host"
     path = cluster.path or "/"
@@ -66,7 +71,7 @@ def _build_steps_to_reproduce(environment: str, build_version: str, cluster: Clu
             cmd += " # (giữ nguyên query gốc)"
     return "\n".join(
         [
-            f"1. Khởi chạy môi trường `{environment}` (Build `{build_version}`) tại host `{host}`.",
+            f"1. Mục tiêu kiểm thử: {scheme}://{host}",
             f"2. Gửi request `{cluster.method.upper()} {path}` với tham số `{cluster.param_name}` ({cluster.param_location}) mang chuỗi kiểm thử `{sample}`.",
             "3. Quan sát HTTP Response (bằng chứng đính kèm) và đối chiếu với Baseline gốc.",
             "",
@@ -77,17 +82,23 @@ def _build_steps_to_reproduce(environment: str, build_version: str, cluster: Clu
 
 
 def _host_matches_allowed(allowed_hosts: list[str], actual_hosts: list[str]) -> bool:
-    if not allowed_hosts or not actual_hosts:
-        return True
-    normalized_allowed = {h.strip().lower() for h in allowed_hosts if h and h.strip()}
-    if not normalized_allowed:
-        return True
-    for h in actual_hosts:
-        low = h.strip().lower()
-        host_only = low.split(":", 1)[0]
-        if low in normalized_allowed or host_only in normalized_allowed:
-            return True
-    return False
+    allowed = {h.strip().lower() for h in allowed_hosts}
+    for raw in actual_hosts:
+        host = raw.strip().lower()
+        if host in allowed:
+            continue
+        name, sep, port = host.rpartition(":")
+        if not (sep and name in allowed and port.isascii() and port.isdigit()
+                and len(port) <= 5 and 0 < int(port) <= 65535):
+            return False
+    return True
+
+
+def _target_hosts(targets: list[str]) -> list[str]:
+    hosts = [t.strip().partition("|")[0] for t in targets if t.strip()]
+    if any(not h.strip() for h in hosts):
+        raise HTTPException(422, "Thiếu host trong khóa mục tiêu.")
+    return hosts
 
 
 def validate_project_slug_and_hosts(
@@ -98,9 +109,11 @@ def validate_project_slug_and_hosts(
     del project_slug  # X-API-Key là khóa định danh duy nhất cho Project
     try:
         allowed_hosts = json.loads(project.get("allowed_hosts_json") or "[]")
-    except Exception:
-        allowed_hosts = []
+    except ValueError:
+        raise HTTPException(500, "Cấu hình allowed_hosts không hợp lệ.")
 
+    if not isinstance(allowed_hosts, list) or any(not isinstance(h, str) or not h.strip() for h in allowed_hosts):
+        raise HTTPException(500, "Cấu hình allowed_hosts không hợp lệ.")
     hosts_list = list(dict.fromkeys(h.strip() for h in (hosts or []) if h and h.strip()))
     if allowed_hosts and hosts_list and not _host_matches_allowed(allowed_hosts, hosts_list):
         raise HTTPException(
@@ -130,7 +143,7 @@ def _upsert_clusters_into_run(
     build_version: str,
     clusters: list[ClusterPayload],
     now: str,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int, set[str]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int, set[str], set[str]]:
     suppression_rows = conn.execute(
         "SELECT cluster_key FROM suppression_rules WHERE project_id = ?",
         (project_id,),
@@ -140,9 +153,12 @@ def _upsert_clusters_into_run(
     newly_created_confirmed: list[dict[str, Any]] = []
     reopened_tickets: list[dict[str, Any]] = []
     suppressed_count = 0
-    seen_active_finding_keys: set[str] = set()
+    seen_confirmed_finding_keys: set[str] = set()
+    seen_notable_finding_keys: set[str] = set()
 
     for cluster in clusters:
+        if not cluster.host.strip():
+            raise HTTPException(422, "Host của cụm không được để trống.")
         finding_key = f"{cluster.host}|{cluster.endpoint_label}|{cluster.param_name}|{cluster.param_location}"
         is_suppressed = cluster.cluster_key in suppressed_cluster_keys
         if is_suppressed:
@@ -151,7 +167,10 @@ def _upsert_clusters_into_run(
         ticket_id: int | None = None
 
         if cluster.tier in ("CONFIRMED", "NOTABLE") and not is_suppressed:
-            seen_active_finding_keys.add(finding_key)
+            if cluster.tier == "CONFIRMED":
+                seen_confirmed_finding_keys.add(finding_key)
+            else:
+                seen_notable_finding_keys.add(finding_key)
             existing_ticket = conn.execute(
                 "SELECT * FROM tickets WHERE project_id = ? AND finding_key = ?",
                 (project_id, finding_key),
@@ -174,9 +193,9 @@ def _upsert_clusters_into_run(
                     else "MEDIUM"
                 )
                 title = (
-                    f"[Path Traversal] {cluster.endpoint_label} — param `{cluster.param_name}`"
+                    f"[CONFIRMED] {cluster.endpoint_label} — param `{cluster.param_name}`"
                     if cluster.tier == "CONFIRMED"
-                    else f"[Notable Anomaly] {cluster.endpoint_label} — param `{cluster.param_name}`"
+                    else f"[NOTABLE] {cluster.endpoint_label} — param `{cluster.param_name}`"
                 )
                 t_cur = conn.execute(
                     """
@@ -235,61 +254,139 @@ def _upsert_clusters_into_run(
                 prev_status = existing_ticket["status"]
                 new_status = prev_status
                 new_severity = existing_ticket["severity"]
+                existing_is_confirmed = _is_confirmed_ticket(existing_ticket)
 
-                if prev_status in ("VERIFIED_FIXED", "FIXED_PENDING_RETEST"):
-                    new_status = "REOPENED"
-                    reopened_tickets.append(
-                        {
-                            "id": ticket_id,
-                            "title": existing_ticket["title"],
-                            "severity": existing_ticket["severity"],
-                            "host": cluster.host,
-                            "endpoint_label": cluster.endpoint_label,
-                            "param_name": cluster.param_name,
-                            "assignee_user_id": existing_ticket["assignee_user_id"],
-                        }
-                    )
-                elif prev_status == "FALSE_POSITIVE":
-                    new_status = "NEW_TRIAGE"
+                # Keep weaker observations and stale live events in run history only.
+                weaker = existing_is_confirmed and cluster.tier != "CONFIRMED"
+                if not weaker and existing_ticket["last_seen_run_id"] <= run_id:
+                    if prev_status in ("VERIFIED_FIXED", "FIXED_PENDING_RETEST"):
+                        new_status = "REOPENED"
+                        reopened_tickets.append(
+                            {
+                                "id": ticket_id,
+                                "title": existing_ticket["title"],
+                                "severity": existing_ticket["severity"],
+                                "host": cluster.host,
+                                "endpoint_label": cluster.endpoint_label,
+                                "param_name": cluster.param_name,
+                                "assignee_user_id": existing_ticket["assignee_user_id"],
+                            }
+                        )
+                    elif prev_status == "FALSE_POSITIVE":
+                        new_status = "NEW_TRIAGE"
 
-                if cluster.tier == "CONFIRMED" and existing_ticket["severity"] in ("MEDIUM", "LOW"):
-                    new_severity = _infer_confirmed_severity(cluster)
-
-                conn.execute(
-                    """
-                    UPDATE tickets
-                    SET latest_cluster_key = ?,
-                        environment = ?,
-                        last_seen_build = ?,
-                        last_seen_run_id = ?,
-                        severity = ?,
-                        status = ?,
-                        steps_to_reproduce = ?,
-                        actual_behavior = ?,
-                        sample_input = ?,
-                        raw_request = ?,
-                        raw_response = ?,
-                        baseline_response = ?,
-                        updated_at = ?
-                    WHERE id = ?
-                    """,
-                    (
-                        cluster.cluster_key,
-                        environment,
-                        build_version,
-                        run_id,
-                        new_severity,
-                        new_status,
-                        steps_md,
-                        actual_txt,
-                        cluster.sample_input,
-                        cluster.raw_request,
-                        cluster.raw_response,
-                        cluster.baseline_response,
-                        now,
-                        ticket_id,
-                    ),
-                )
+                    if not existing_is_confirmed and cluster.tier == "CONFIRMED":
+                        # Case B: Upgrade NOTABLE -> CONFIRMED and trigger REALTIME alert
+                        upgraded_title = f"[CONFIRMED] {cluster.endpoint_label} — param `{cluster.param_name}`"
+                        if existing_ticket["cvss_score"] is None:
+                            new_severity = _infer_confirmed_severity(cluster)
+                        conn.execute(
+                            """
+                            UPDATE tickets
+                            SET latest_cluster_key = ?,
+                                title = ?,
+                                environment = ?,
+                                last_seen_build = ?,
+                                last_seen_run_id = ?,
+                                severity = ?,
+                                status = ?,
+                                steps_to_reproduce = ?,
+                                actual_behavior = ?,
+                                sample_input = ?,
+                                raw_request = ?,
+                                raw_response = ?,
+                                baseline_response = ?,
+                                updated_at = ?
+                            WHERE id = ?
+                            """,
+                            (
+                                cluster.cluster_key,
+                                upgraded_title,
+                                environment,
+                                build_version,
+                                run_id,
+                                new_severity,
+                                new_status,
+                                steps_md,
+                                actual_txt,
+                                cluster.sample_input,
+                                cluster.raw_request,
+                                cluster.raw_response,
+                                cluster.baseline_response,
+                                now,
+                                ticket_id,
+                            ),
+                        )
+                        newly_created_confirmed.append(
+                            {
+                                "id": ticket_id,
+                                "title": upgraded_title,
+                                "severity": new_severity,
+                                "host": cluster.host,
+                                "endpoint_label": cluster.endpoint_label,
+                                "param_name": cluster.param_name,
+                            }
+                        )
+                    else:
+                        # Case C: Same tier — preserve better/shorter CONFIRMED evidence and triaged PoC notes
+                        existing_sample = existing_ticket["sample_input"] or ""
+                        should_replace_evidence = True
+                        if existing_is_confirmed and cluster.tier == "CONFIRMED":
+                            should_replace_evidence = (
+                                not existing_ticket["raw_response"]
+                                or len(cluster.sample_input or "") <= len(existing_sample)
+                            )
+                        keep_steps = bool(existing_ticket["triaged_by"])
+                        final_steps = existing_ticket["steps_to_reproduce"] if keep_steps else steps_md
+                        if should_replace_evidence:
+                            conn.execute(
+                                """
+                                UPDATE tickets
+                                SET latest_cluster_key = ?,
+                                    environment = ?,
+                                    last_seen_build = ?,
+                                    last_seen_run_id = ?,
+                                    severity = ?,
+                                    status = ?,
+                                    steps_to_reproduce = ?,
+                                    actual_behavior = ?,
+                                    sample_input = ?,
+                                    raw_request = ?,
+                                    raw_response = ?,
+                                    baseline_response = ?,
+                                    updated_at = ?
+                                WHERE id = ?
+                                """,
+                                (
+                                    cluster.cluster_key,
+                                    environment,
+                                    build_version,
+                                    run_id,
+                                    new_severity,
+                                    new_status,
+                                    final_steps,
+                                    actual_txt,
+                                    cluster.sample_input,
+                                    cluster.raw_request,
+                                    cluster.raw_response,
+                                    cluster.baseline_response,
+                                    now,
+                                    ticket_id,
+                                ),
+                            )
+                        else:
+                            conn.execute(
+                                """
+                                UPDATE tickets
+                                SET environment = ?,
+                                    last_seen_build = ?,
+                                    last_seen_run_id = ?,
+                                    status = ?,
+                                    updated_at = ?
+                                WHERE id = ?
+                                """,
+                                (environment, build_version, run_id, new_status, now, ticket_id),
+                            )
 
         if cluster.tier in ("CONFIRMED", "NOTABLE", "LOW"):
             existing_finding = conn.execute(
@@ -366,7 +463,7 @@ def _upsert_clusters_into_run(
                     ),
                 )
 
-    return newly_created_confirmed, reopened_tickets, suppressed_count, seen_active_finding_keys
+    return newly_created_confirmed, reopened_tickets, suppressed_count, seen_confirmed_finding_keys, seen_notable_finding_keys
 
 
 def _dispatch_security_notifications(
@@ -445,7 +542,7 @@ def _dispatch_security_notifications(
                 payload_dict={"ticket_id": rt["id"], "build_version": build_version, "event": "REOPENED"},
                 webhook_url=None,
             )
-            pending_sse.append(("ticket_updated", {"ticket_id": rt["id"], "status": "REOPENED", "notification": dev_notif}, None, int(assignee_id)))
+            pending_sse.append(("ticket_updated", {"ticket_id": rt["id"], "status": "REOPENED", "notification": dev_notif}, ("DEVELOPER",), int(assignee_id)))
 
     return realtime_alerts_created, pending_sse
 
@@ -465,7 +562,8 @@ def _auto_resolve_scanned_tickets(
     run_id: int,
     build_version: str,
     scanned_targets: set[str],
-    seen_active_finding_keys: set[str],
+    seen_confirmed_finding_keys: set[str],
+    seen_notable_finding_keys: set[str],
     now: str,
 ) -> list[dict[str, Any]]:
     auto_resolved_tickets: list[dict[str, Any]] = []
@@ -479,19 +577,22 @@ def _auto_resolve_scanned_tickets(
     ).fetchall()
     for t in open_tickets:
         fk = t["finding_key"]
-        if fk not in seen_active_finding_keys and fk in scanned_targets:
-            conn.execute(
-                """
-                UPDATE tickets
-                SET status = 'VERIFIED_FIXED',
-                    last_seen_build = ?,
-                    last_seen_run_id = ?,
-                    updated_at = ?
-                WHERE id = ?
-                """,
-                (build_version, run_id, now, int(t["id"])),
-            )
-            auto_resolved_tickets.append({"id": int(t["id"]), "finding_key": fk, "title": t["title"]})
+        if t["last_seen_run_id"] > run_id or fk not in scanned_targets:
+            continue
+        if fk in seen_confirmed_finding_keys or (not _is_confirmed_ticket(t) and fk in seen_notable_finding_keys):
+            continue
+        conn.execute(
+            """
+            UPDATE tickets
+            SET status = 'VERIFIED_FIXED',
+                last_seen_build = ?,
+                last_seen_run_id = ?,
+                updated_at = ?
+            WHERE id = ?
+            """,
+            (build_version, run_id, now, int(t["id"])),
+        )
+        auto_resolved_tickets.append({"id": int(t["id"]), "assignee_user_id": t["assignee_user_id"]})
     return auto_resolved_tickets
 
 
@@ -587,7 +688,7 @@ def start_live_run(
     payload: RunStartRequest,
     pushed_by: str = "burp-extension-live",
 ) -> dict[str, Any]:
-    hosts_list = validate_project_slug_and_hosts(project, payload.project_slug, payload.hosts)
+    hosts_list = validate_project_slug_and_hosts(project, payload.project_slug, payload.hosts + _target_hosts(payload.planned_targets))
     project_id = int(project["id"])
     now = utc_now_iso()
 
@@ -661,6 +762,8 @@ def ingest_run_events(
     payload: RunEventsRequest,
 ) -> dict[str, Any]:
     project_id = int(project["id"])
+    if not conn.in_transaction:
+        conn.execute("BEGIN IMMEDIATE")
     run_row = conn.execute(
         "SELECT * FROM scan_runs WHERE id = ? AND project_id = ?",
         (run_id, project_id),
@@ -671,6 +774,8 @@ def ingest_run_events(
             detail=f"Không tìm thấy phiên quét #{run_id} thuộc dự án '{project['slug']}'.",
         )
     run = dict(run_row)
+    if run["status"] not in ("RUNNING", "PAUSED"):
+        raise HTTPException(409, "Phiên quét đã kết thúc.")
     cluster_hosts = [c.host.strip() for c in payload.clusters if c.host and c.host.strip()]
     alert_hosts = [a.host.strip() for a in payload.operational_alerts if a.host and a.host.strip()]
     validate_project_slug_and_hosts(project, None, [*cluster_hosts, *alert_hosts])
@@ -682,7 +787,7 @@ def ingest_run_events(
     reopened_tickets: list[dict[str, Any]] = []
     suppressed_count = 0
     if payload.clusters:
-        newly_created_confirmed, reopened_tickets, suppressed_count, _ = _upsert_clusters_into_run(
+        newly_created_confirmed, reopened_tickets, suppressed_count, _, _ = _upsert_clusters_into_run(
             conn=conn,
             project_id=project_id,
             run_id=run_id,
@@ -824,6 +929,8 @@ def finish_live_run(
     payload: RunFinishRequest,
 ) -> dict[str, Any]:
     project_id = int(project["id"])
+    if not conn.in_transaction:
+        conn.execute("BEGIN IMMEDIATE")
     run_row = conn.execute(
         "SELECT * FROM scan_runs WHERE id = ? AND project_id = ?",
         (run_id, project_id),
@@ -834,7 +941,9 @@ def finish_live_run(
             detail=f"Không tìm thấy phiên quét #{run_id} thuộc dự án '{project['slug']}'.",
         )
     run = dict(run_row)
-    validate_project_slug_and_hosts(project, None, payload.hosts)
+    if run["status"] not in ("RUNNING", "PAUSED"):
+        raise HTTPException(409, "Phiên quét đã kết thúc.")
+    validate_project_slug_and_hosts(project, None, payload.hosts + [c.host for c in payload.clusters] + _target_hosts(payload.scanned_targets))
 
     now = utc_now_iso()
     prev_gate = compute_release_gate(conn, project_id)
@@ -848,7 +957,7 @@ def finish_live_run(
     reopened_tickets: list[dict[str, Any]] = []
     suppressed_count = 0
     if payload.clusters:
-        newly_created_confirmed, reopened_tickets, suppressed_count, _ = _upsert_clusters_into_run(
+        newly_created_confirmed, reopened_tickets, suppressed_count, _, _ = _upsert_clusters_into_run(
             conn=conn,
             project_id=project_id,
             run_id=run_id,
@@ -864,16 +973,21 @@ def finish_live_run(
 
     scanned_targets = list(dict.fromkeys(t.strip() for t in payload.scanned_targets if t and t.strip()))
     run_findings_rows = conn.execute(
-        "SELECT finding_key, tier, suppressed_by_fp FROM run_findings WHERE run_id = ?",
+        "SELECT finding_key, tier, status_code, suppressed_by_fp FROM run_findings WHERE run_id = ?",
         (run_id,),
     ).fetchall()
-    seen_active_finding_keys: set[str] = set()
+    seen_confirmed_finding_keys: set[str] = set()
+    seen_notable_finding_keys: set[str] = set()
     for rf in run_findings_rows:
         fk = rf["finding_key"]
         if fk not in scanned_targets:
             scanned_targets.append(fk)
-        if rf["tier"] in ("CONFIRMED", "NOTABLE") and int(rf["suppressed_by_fp"]) == 0:
-            seen_active_finding_keys.add(fk)
+        if rf["status_code"] <= 0 or rf["suppressed_by_fp"]:
+            continue
+        if rf["tier"] == "CONFIRMED":
+            seen_confirmed_finding_keys.add(fk)
+        elif rf["tier"] == "NOTABLE":
+            seen_notable_finding_keys.add(fk)
 
     auto_resolved_tickets: list[dict[str, Any]] = []
     if not payload.stopped_by_user:
@@ -883,7 +997,8 @@ def finish_live_run(
             run_id=run_id,
             build_version=run["build_version"],
             scanned_targets=set(scanned_targets),
-            seen_active_finding_keys=seen_active_finding_keys,
+            seen_confirmed_finding_keys=seen_confirmed_finding_keys,
+            seen_notable_finding_keys=seen_notable_finding_keys,
             now=now,
         )
 
@@ -964,15 +1079,12 @@ def finish_live_run(
         },
     }
     pending_sse.append(("run_finished", finish_payload, ("ADMIN_LEAD", "PENTESTER"), None))
-    if auto_resolved_tickets:
-        pending_sse.append(
-            (
-                "ticket_updated",
-                {"run_id": run_id, "auto_resolved_count": len(auto_resolved_tickets)},
-                ("DEVELOPER",),
-                None,
-            )
-        )
+    for ticket in auto_resolved_tickets:
+        if ticket["assignee_user_id"] is not None:
+            pending_sse.append((
+                "ticket_updated", {"ticket_id": ticket["id"], "status": "VERIFIED_FIXED"},
+                ("DEVELOPER",), ticket["assignee_user_id"],
+            ))
     _flush_sse(project_id, pending_sse)
 
     return {
@@ -987,7 +1099,7 @@ def finish_live_run(
         "reopened_count": len(reopened_tickets),
         "auto_resolved_count": len(auto_resolved_tickets),
         "diff_summary": diff_summary["counts"] if diff_summary else {
-            "new": len(seen_active_finding_keys),
+            "new": len(seen_confirmed_finding_keys | seen_notable_finding_keys),
             "reopened": len(reopened_tickets),
             "persistent": 0,
             "resolved": len(auto_resolved_tickets),
@@ -1009,8 +1121,8 @@ def ingest_run(
     pushed_by: str = "burp-extension",
 ) -> dict[str, Any]:
     hosts_list = [h.strip() for h in payload.hosts if h and h.strip()]
-    if not hosts_list:
-        hosts_list = sorted({c.host.strip() for c in payload.clusters if c.host and c.host.strip()})
+    hosts_list.extend(c.host for c in payload.clusters)
+    hosts_list.extend(_target_hosts(payload.scanned_targets))
     hosts_list = validate_project_slug_and_hosts(project, payload.project_slug, hosts_list)
 
     project_id = int(project["id"])
@@ -1065,7 +1177,7 @@ def ingest_run(
     )
     run_id = int(run_cur.lastrowid)
 
-    newly_created_confirmed, reopened_tickets, suppressed_count, seen_active_finding_keys = (
+    newly_created_confirmed, reopened_tickets, suppressed_count, seen_confirmed_finding_keys, seen_notable_finding_keys = (
         _upsert_clusters_into_run(
             conn=conn,
             project_id=project_id,
@@ -1083,7 +1195,8 @@ def ingest_run(
         run_id=run_id,
         build_version=payload.build_version,
         scanned_targets=set(scanned_targets),
-        seen_active_finding_keys=seen_active_finding_keys,
+        seen_confirmed_finding_keys=seen_confirmed_finding_keys,
+        seen_notable_finding_keys=seen_notable_finding_keys,
         now=now,
     )
 
@@ -1124,6 +1237,12 @@ def ingest_run(
             None,
         )
     )
+    for ticket in auto_resolved_tickets:
+        if ticket["assignee_user_id"] is not None:
+            pending_sse.append((
+                "ticket_updated", {"ticket_id": ticket["id"], "status": "VERIFIED_FIXED"},
+                ("DEVELOPER",), ticket["assignee_user_id"],
+            ))
     _flush_sse(project_id, pending_sse)
 
     return {
@@ -1137,7 +1256,7 @@ def ingest_run(
         "reopened_count": len(reopened_tickets),
         "auto_resolved_count": len(auto_resolved_tickets),
         "diff_summary": diff_summary["counts"] if diff_summary else {
-            "new": len(seen_active_finding_keys),
+            "new": len(seen_confirmed_finding_keys | seen_notable_finding_keys),
             "reopened": len(reopened_tickets),
             "persistent": 0,
             "resolved": len(auto_resolved_tickets),

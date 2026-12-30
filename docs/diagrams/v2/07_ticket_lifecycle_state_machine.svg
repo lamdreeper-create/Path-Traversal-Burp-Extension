@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="926" viewBox="0 0 900 926" role="img" aria-labelledby="title desc"><title id="title">Vòng đời ticket và điều kiện xác minh bản sửa</title><desc id="desc">Vòng đời ticket và điều kiện xác minh bản sửa trong PT Assistant.</desc>
+<rect x="0" y="0" width="900" height="926" fill="#F8FAFC" stroke="none"/>
+<text x="22" y="908" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Hình 7. Vòng đời ticket và điều kiện xác minh bản sửa</text>
+<polyline points="22,872 878,872" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="260" y="78" width="288" height="66" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="404.0" y="117.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">NEW_TRIAGE</text>
+<rect x="260" y="210" width="288" height="66" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="404.0" y="249.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">OPEN</text>
+<polyline points="404,144 404,210" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M409 200 L404 210 L399 200" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="491" y="183" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Duyệt</text>
+<rect x="260" y="342" width="288" height="66" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="404.0" y="381.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">ASSIGNED</text>
+<polyline points="404,276 404,342" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M409 332 L404 342 L399 332" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="491" y="315" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Giao việc</text>
+<rect x="260" y="474" width="288" height="66" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="404.0" y="513.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">FIXED_PENDING_RETEST</text>
+<polyline points="404,408 404,474" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M409 464 L404 474 L399 464" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="491" y="447" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Dev báo đã sửa</text>
+<rect x="260" y="606" width="288" height="66" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="404.0" y="645.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">REOPENED</text>
+<polyline points="404,540 404,606" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M409 596 L404 606 L399 596" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="491" y="579" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Còn lỗi</text>
+<circle cx="404" cy="25" r="9" fill="#1B365D"/>
+<polyline points="404,34 404,78" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M409 68 L404 78 L399 68" stroke="#64748B" fill="none" stroke-width="2"/>
+<rect x="672" y="78" width="210" height="594" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="777.0" y="381.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">VERIFIED_FIXED</text>
+<polyline points="548,111 672,111" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<path d="M662 106 L672 111 L662 116" stroke="#B45309" fill="none" stroke-width="2"/>
+<polyline points="548,243 672,243" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<path d="M662 238 L672 243 L662 248" stroke="#B45309" fill="none" stroke-width="2"/>
+<polyline points="548,375 672,375" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<path d="M662 370 L672 375 L662 380" stroke="#B45309" fill="none" stroke-width="2"/>
+<polyline points="548,507 672,507" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<path d="M662 502 L672 507 L662 512" stroke="#B45309" fill="none" stroke-width="2"/>
+<polyline points="548,639 672,639" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<path d="M662 634 L672 639 L662 644" stroke="#B45309" fill="none" stroke-width="2"/>
+<rect x="14" y="78" width="206" height="66" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="117.0" y="117.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">FALSE_POSITIVE</text>
+<rect x="14" y="342" width="206" height="66" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="117.0" y="381.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">DEFERRED</text>
+<polyline points="117,78 117,28 284,28 284,78" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M289 68 L284 78 L279 68" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="199" y="60" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Cụm mới</text>
+<polyline points="260,235 55,235 55,144" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M50 154 L55 144 L60 154" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="144" y="217" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Tạo quy tắc</text>
+<polyline points="220,134 240,134 240,219 260,219" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M250 214 L260 219 L250 224" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="260,250 55,250 55,342" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M60 332 L55 342 L50 332" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="141" y="299" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Lead hoãn</text>
+<polyline points="220,375 237,375 237,268 260,268" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M250 263 L260 268 L250 273" stroke="#64748B" fill="none" stroke-width="2"/>
+<polyline points="260,639 125,639 125,421 285,421 285,408" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M280 418 L285 408 L290 418" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="180" y="537" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Giao lại</text>
+<polyline points="776,672 776,721 404,721 404,672" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<path d="M399 682 L404 672 L409 682" stroke="#64748B" fill="none" stroke-width="2"/>
+<text x="582" y="708" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Tái xuất hiện</text>
+<polyline points="30,783 98,783" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<path d="M88 778 L98 783 L88 788" stroke="#B45309" fill="none" stroke-width="2"/>
+<text x="116" y="789" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Đã quét đúng finding_key và không còn ghi nhận lỗi tương ứng.</text>
+<text x="30" y="839" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">Cụm mới cùng finding_key phải nằm ngoài quy tắc bỏ qua.</text></svg>

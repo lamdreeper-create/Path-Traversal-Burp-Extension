@@ -1,0 +1,93 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Tám bảng nghiệp vụ trong SQLite ở chế độ WAL</title><style>body{margin:0;background:#F8FAFC}svg{display:block;max-width:100%;height:auto;margin:auto}</style><body><svg xmlns="http://www.w3.org/2000/svg" width="900" height="950" viewBox="0 0 900 950" role="img" aria-labelledby="title desc"><title id="title">Tám bảng nghiệp vụ trong SQLite ở chế độ WAL</title><desc id="desc">Quan hệ giữa tám bảng nghiệp vụ và trường status_changed_at của tickets.</desc>
+<rect x="0" y="0" width="900" height="950" fill="#F8FAFC" stroke="none"/>
+<text x="22" y="932" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Hình 6. Tám bảng nghiệp vụ trong SQLite ở chế độ WAL</text>
+<polyline points="22,896 878,896" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="18" y="38" width="150" height="608" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="18" y="38" width="150" height="44" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="93.0" y="66.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">projects</text>
+<text x="32" y="109" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK</text>
+<text x="154" y="109" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">id</text>
+<rect x="732" y="231" width="150" height="455" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="732" y="231" width="150" height="44" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="807.0" y="259.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">users</text>
+<text x="746" y="302" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK</text>
+<text x="868" y="302" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">id</text>
+<rect x="272" y="22" width="356" height="120" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="272" y="22" width="356" height="44" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="450.0" y="50.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">suppression_rules</text>
+<text x="286" y="93" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK</text>
+<text x="614" y="93" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">id</text>
+<text x="286" y="127" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">FK</text>
+<text x="614" y="127" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">project_id</text>
+<rect x="272" y="186" width="356" height="120" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="272" y="186" width="356" height="44" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="450.0" y="214.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">project_members</text>
+<text x="286" y="257" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK,FK</text>
+<text x="614" y="257" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">project_id</text>
+<text x="286" y="291" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK,FK</text>
+<text x="614" y="291" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">user_id</text>
+<rect x="272" y="344" width="356" height="154" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="272" y="344" width="356" height="44" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="450.0" y="372.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">notifications</text>
+<text x="286" y="415" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK</text>
+<text x="614" y="415" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">id</text>
+<text x="286" y="449" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">FK</text>
+<text x="614" y="449" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">project_id</text>
+<text x="286" y="483" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">FK</text>
+<text x="614" y="483" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">target_user_id</text>
+<rect x="272" y="532" width="356" height="174" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="272" y="532" width="356" height="44" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="450.0" y="560.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">tickets</text>
+<text x="286" y="603" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK</text>
+<text x="614" y="603" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">id</text>
+<text x="286" y="637" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">FK</text>
+<text x="614" y="637" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">project_id</text>
+<text x="286" y="671" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">FK</text>
+<text x="614" y="671" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">assignee_user_id</text>
+<text x="614" y="695" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">status_changed_at</text>
+<rect x="18" y="728" width="223" height="120" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="18" y="728" width="223" height="44" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="129.5" y="756.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">scan_runs</text>
+<text x="32" y="799" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK</text>
+<text x="227" y="799" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">id</text>
+<text x="32" y="833" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">FK</text>
+<text x="227" y="833" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">project_id</text>
+<rect x="376" y="728" width="356" height="154" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="376" y="728" width="356" height="44" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="554.0" y="756.0" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">run_findings</text>
+<text x="390" y="799" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">PK</text>
+<text x="718" y="799" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">id</text>
+<text x="390" y="833" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">FK</text>
+<text x="718" y="833" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">run_id</text>
+<text x="390" y="867" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#64748B">FK</text>
+<text x="718" y="867" text-anchor="end" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">ticket_id</text>
+<polyline points="168,121 272,121" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="195" y="110" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">1</text>
+<text x="244" y="110" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="168,251 272,251" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="195" y="240" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">1</text>
+<text x="244" y="240" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="168,443 272,443" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="195" y="432" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">1</text>
+<text x="244" y="432" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="168,631 272,631" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="195" y="620" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">1</text>
+<text x="244" y="620" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="732,285 628,285" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="705" y="274" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">1</text>
+<text x="656" y="274" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="732,477 628,477" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="705" y="466" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..1</text>
+<text x="656" y="466" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="732,665 628,665" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="705" y="654" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..1</text>
+<text x="656" y="654" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="94,646 94,728" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="68" y="671" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">1</text>
+<text x="124" y="718" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="241,827 376,827" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="268" y="816" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">1</text>
+<text x="348" y="816" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text>
+<polyline points="543,706 543,728" fill="none" stroke="#64748B" stroke-width="1.8"/>
+<text x="514" y="725" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..1</text>
+<text x="573" y="718" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1B365D">0..*</text></svg></body></html>

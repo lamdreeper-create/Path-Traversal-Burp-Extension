@@ -1,4 +1,7 @@
 import os
+import secrets
+
+_LOCAL_SECRET = secrets.token_hex(32)
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -13,10 +16,7 @@ def get_db_path() -> Path:
 
 
 def get_secret_key() -> str:
-    return os.environ.get(
-        "DASHBOARD_SECRET",
-        "pt-assistant-devsecops-local-hmac-secret-2026",
-    )
+    return os.environ.get("DASHBOARD_SECRET", "").strip() or _LOCAL_SECRET
 
 
 def is_scheduler_enabled() -> bool:

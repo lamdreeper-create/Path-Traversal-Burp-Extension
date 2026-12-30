@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="914" viewBox="0 0 900 914" role="img" aria-labelledby="title desc"><title id="title">Đồng bộ phiên quét và kiểm thử lại qua Dashboard</title><desc id="desc">Đồng bộ phiên quét và kiểm thử lại qua Dashboard trong PT Assistant.</desc>
+<rect x="0" y="0" width="900" height="914" fill="#F8FAFC" stroke="none"/>
+<text x="22" y="896" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1B365D">Hình 5. Đồng bộ phiên quét và kiểm thử lại qua Dashboard</text>
+<polyline points="22,860 878,860" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="6" y="16" width="200" height="76" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="106.0" y="47.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">Burp</text>
+<text x="106.0" y="72.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#F8FAFC">Pentester</text>
+<polyline points="106,92 106,832" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 5"/>
+<rect x="333" y="16" width="200" height="76" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="433.0" y="47.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">Dashboard</text>
+<text x="433.0" y="72.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#F8FAFC">FastAPI</text>
+<polyline points="433,92 433,832" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 5"/>
+<rect x="673" y="16" width="200" height="76" fill="#1B365D" stroke="#CBD5E1"/>
+<text x="773.0" y="47.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#F8FAFC">Trình duyệt</text>
+<text x="773.0" y="72.5" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#F8FAFC">Admin / Dev</text>
+<polyline points="773,92 773,832" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="269.5" y="127" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Gửi kết quả quét</text>
+<polyline points="106,144 433,144" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+<path d="M423 139 L433 144 L423 149" stroke="#1B365D" fill="none" stroke-width="2"/>
+<text x="603.0" y="187" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#B45309">SSE · security_alert (Admin)</text>
+<polyline points="433,204 773,204" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M763 199 L773 204 L763 209" stroke="#B45309" fill="none" stroke-width="2"/>
+<text x="603.0" y="247" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Admin phân loại · OPEN</text>
+<polyline points="773,264 433,264" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+<path d="M443 269 L433 264 L443 259" stroke="#1B365D" fill="none" stroke-width="2"/>
+<text x="603.0" y="307" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Admin giao việc · ASSIGNED</text>
+<polyline points="773,324 433,324" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+<path d="M443 329 L433 324 L443 319" stroke="#1B365D" fill="none" stroke-width="2"/>
+<text x="603.0" y="367" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#B45309">SSE · ASSIGNED</text>
+<polyline points="433,384 773,384" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M763 379 L773 384 L763 389" stroke="#B45309" fill="none" stroke-width="2"/>
+<text x="603.0" y="427" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Dev báo đã sửa</text>
+<polyline points="773,444 433,444" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+<path d="M443 449 L433 444 L443 439" stroke="#1B365D" fill="none" stroke-width="2"/>
+<text x="603.0" y="487" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#B45309">SSE · FIXED_PENDING_RETEST</text>
+<polyline points="433,504 773,504" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M763 499 L773 504 L763 509" stroke="#B45309" fill="none" stroke-width="2"/>
+<text x="269.5" y="547" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Gửi kết quả kiểm thử lại</text>
+<polyline points="106,564 433,564" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+<path d="M423 559 L433 564 L423 569" stroke="#1B365D" fill="none" stroke-width="2"/>
+<text x="603.0" y="607" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#B45309">SSE · run_finished (Admin)</text>
+<polyline points="433,624 773,624" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M763 619 L773 624 L763 629" stroke="#B45309" fill="none" stroke-width="2"/>
+<text x="603.0" y="667" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#B45309">SSE · ticket_updated (Dev)</text>
+<polyline points="433,684 773,684" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M763 679 L773 684 L763 689" stroke="#B45309" fill="none" stroke-width="2"/>
+<text x="603.0" y="727" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">Tải lại ticket</text>
+<polyline points="773,744 433,744" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+<path d="M443 749 L433 744 L443 739" stroke="#1B365D" fill="none" stroke-width="2"/>
+<text x="603.0" y="787" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#1F2937">VERIFIED_FIXED nếu đủ điều kiện</text>
+<polyline points="433,804 773,804" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+<path d="M763 799 L773 804 L763 809" stroke="#1B365D" fill="none" stroke-width="2"/></svg>

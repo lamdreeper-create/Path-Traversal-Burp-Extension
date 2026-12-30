@@ -41,6 +41,11 @@ class ParamWordlistManagerTest {
         Files.writeString(wordlistFile, content, StandardCharsets.UTF_8);
 
         ParamWordlistManager manager = new ParamWordlistManager();
+        assertTrue(manager.hasWordlist());
+        assertTrue(manager.getWordCount() > 1000);
+        assertEquals("Built-in: burp-parameter-names.txt", manager.getSourceName());
+
+        manager.clear();
         assertFalse(manager.hasWordlist());
         assertEquals(0, manager.getWordCount());
         assertEquals("No wordlist loaded", manager.getSourceSummary());
@@ -58,6 +63,18 @@ class ParamWordlistManagerTest {
         manager.clear();
         assertFalse(manager.hasWordlist());
         assertEquals(0, manager.getWordCount());
+
+        int restored = manager.resetToDefault();
+        assertTrue(restored > 1000);
+        assertEquals("Built-in: burp-parameter-names.txt", manager.getSourceName());
+    }
+
+    @Test
+    void testInputManagerLoadsBuiltinLfiJhaddix() {
+        TestInputManager inputManager = new TestInputManager();
+        assertTrue(inputManager.getInputCount() > 500);
+        assertTrue(inputManager.getSourceDescription().startsWith("Built-in: LFI-Jhaddix.txt ("));
+        assertTrue(inputManager.getInputs().stream().anyMatch(s -> s.contains("etc/passwd")));
     }
 
     @Test

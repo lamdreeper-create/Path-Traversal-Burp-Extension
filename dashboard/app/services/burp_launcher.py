@@ -1,6 +1,8 @@
 import json
 import os
 import shutil
+import tempfile
+import re
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -18,7 +20,8 @@ def _escape_prop_value(value: str) -> str:
         value.replace("\\", "\\\\")
         .replace(":", "\\:")
         .replace("=", "\\=")
-        .replace("\r", "")
+        .replace("\r", "\\r")
+        .replace("\t", "\\t")
         .replace("\n", "\\n")
     )
 
@@ -63,8 +66,21 @@ def write_burp_dashboard_config(dashboard_url: str, project: dict[str, Any]) -> 
     config_path = get_burp_config_path()
     config_path.parent.mkdir(parents=True, exist_ok=True)
 
-    existing = _read_existing_properties(config_path)
-    include_low = "true" if existing.get("includeLowTier", "false").lower() == "true" else "false"
+    if config_path.is_symlink():
+        raise ValueError("Không ghi API key qua liên kết tượng trưng.")
+    original = config_path.read_text(encoding="utf-8") if config_path.exists() else ""
+    # Giữ nguyên chú thích, thuộc tính riêng và các dòng nối tiếp của Java Properties.
+    preserved = []
+    continuation = False
+    managed = False
+    for line in original.splitlines():
+        if not continuation:
+            managed = bool(re.match(r"^\s*(dashboardUrl|apiKey|projectSlug|environment|buildVersion|allowedHosts|liveSyncEnabled)(?:[\s=:]|$)", line))
+        if not managed:
+            preserved.append(line)
+        continuation = (len(line) - len(line.rstrip("\\"))) % 2 == 1 and not line.lstrip().startswith(("#", "!"))
+    if continuation:
+        preserved.append("")
     allowed_hosts = _extract_allowed_hosts(project)
 
     clean_url = (dashboard_url or "http://127.0.0.1:8787").strip().rstrip("/")
@@ -73,21 +89,25 @@ def write_burp_dashboard_config(dashboard_url: str, project: dict[str, Any]) -> 
     api_key = (project.get("api_key_value") or project.get("api_key") or "").strip()
 
     lines = [
-        "#PT Assistant Dashboard Integration Config (Auto-Synced)",
+        *preserved,
         f"dashboardUrl={_escape_prop_value(clean_url)}",
         f"apiKey={_escape_prop_value(api_key)}",
         f"projectSlug={_escape_prop_value(str(project['slug']).strip())}",
         f"environment={_escape_prop_value(env_val)}",
         f"buildVersion={_escape_prop_value(build_val)}",
         f"allowedHosts={_escape_prop_value(','.join(allowed_hosts))}",
-        f"includeLowTier={include_low}",
+
         "liveSyncEnabled=true",
         "",
     ]
 
-    tmp_path = config_path.with_suffix(".properties.tmp")
-    tmp_path.write_text("\n".join(lines), encoding="utf-8")
-    os.replace(tmp_path, config_path)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=config_path.parent, delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+    try:
+        tmp_path.write_text("\n".join(lines), encoding="utf-8")
+        os.replace(tmp_path, config_path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
     return config_path
 
 

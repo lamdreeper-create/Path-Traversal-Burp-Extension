@@ -1,3 +1,5 @@
+> **Lưu trữ giữa kỳ V1.** Thông số, hình, nhật ký và kết quả dưới đây chỉ có giá trị lịch sử. Bản V2 dùng 26 kiểu Java, 5 mẫu Built-in và danh sách tham số ẩn nạp ngoài. Xem C.2.2 và D.3.2.
+
 # BÁO CÁO KẾT QUẢ THỬ NGHIỆM CÔNG CỤ PATH TRAVERSAL ASSISTANT
 **(Mã giao nộp: `D.3.2 - Báo cáo kết quả thử nghiệm với dữ liệu tương ứng` & `C.3.2 - Dữ liệu vào ra kiểm thử`)**
 

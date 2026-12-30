@@ -1,0 +1,21 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"DejaVu Sans","fontSize":"19px","primaryColor":"#F8FAFC","primaryTextColor":"#1F2937","primaryBorderColor":"#CBD5E1","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#F8FAFC","titleColor":"#1B365D","edgeLabelBackground":"#F8FAFC","noteBkgColor":"#F8FAFC","noteTextColor":"#1F2937","noteBorderColor":"#B45309"}}}%%
+flowchart TB
+  S["Thiết lập mẫu đơn A và B<br/>Cỡ lô ban đầu k = 32"]
+  P["Gửi mẫu thử theo lô"]
+  Q{"Lô bị từ chối?<br/>HTTP 414/413/431/400 hoặc lỗi, hết giờ<br/>Chỉ tính 400 nếu cả hai mẫu đơn<br/>đều trả mã khác 400"}
+  K["Giảm một nửa<br/>32 → 16 → 8 → 4 → 2 → 1"]
+  H{"k > 1?"}
+  B["Chia đôi lô có sai khác<br/>Giữ đủ số tham số bằng phần đệm"]
+  U["Thử từng tham số"]
+  C["Kiểm tra lại với Fresh Dummy<br/>Đổi giá trị của tham số ứng viên"]
+  R["HiddenParamResult<br/>LIKELY hoặc LOW"]
+  S --> P
+  P --> Q
+  Q -->|Không| B
+  B --> C
+  C --> R
+  Q -->|Có| K
+  K --> H
+  H -->|Có| P
+  H -->|Không| U
+  U --> C

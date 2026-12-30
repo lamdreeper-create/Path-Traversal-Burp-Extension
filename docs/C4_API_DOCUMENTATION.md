@@ -3,12 +3,12 @@
 > **Dự án**: Path Traversal Assistant (PT Assistant) — Burp Suite Extension & Optional DevSecOps Dashboard  
 > **Sinh viên thực hiện**: Trần Viết Tùng Lâm  
 > **Công cụ sinh tự động**:
-> - **Burp Extension (Java 21)**: Standard Javadoc (`./gradlew javadoc`) → [`docs/javadoc/index.html`](javadoc/index.html)
-> - **Dashboard (FastAPI / Python 3.12)**: OpenAPI 3.1 (`app.openapi()`) → [`docs/api/openapi.json`](api/openapi.json) | [`docs/api/dashboard_api_swagger.html`](api/dashboard_api_swagger.html)
+> - **Burp Extension (Java 21)**: Standard Javadoc (`./gradlew javadoc`) → [`javadoc/index.html`](javadoc/index.html)
+> - **Dashboard (FastAPI / Python 3.12)**: OpenAPI 3.1 (`app.openapi()`) → [`api/openapi.json`](./api/openapi.json) | [`api/dashboard_api_swagger.html`](./api/dashboard_api_swagger.html)
 
 ---
 
-## PHẦN I: BURP SUITE EXTENSION API (JAVA 21 — 26 CLASSES, 6 PACKAGES)
+## PHẦN I: BURP SUITE EXTENSION API (JAVA 21 — 26 KIỂU CẤP CAO NHẤT, 6 PACKAGES)
 
 ### 1. Tổng quan Các Gói (Packages Summary)
 
@@ -21,7 +21,7 @@
 | **`ptassistant.model`** | Mô hình dữ liệu In-Memory an toàn đa luồng lưu trữ trạng thái Endpoint, tham số, Baseline, kết quả lượt bắn, cụm kết quả, kết quả tham số ẩn và auth headers. | `AuthHeaders`, `BaselineProfile`, `EndpointTarget`, `HiddenParamResult`, `ResultCluster`, `ScanResultItem`, `TargetParameter` |
 | **`ptassistant.ui`** | Giao diện Swing tích hợp trong Burp Suite gồm 2 tab con: `1. Path Traversal Scanner` (3 tầng + Evidence Inspector + Mini Log) và `2. Hidden Param Discovery`. | `HiddenParamPanel`, `MainTabPanel`, `ResultsTableModel`, `SelectableInputTableModel` |
 
-### 2. Danh mục Chi tiết 26 Lớp (Xem đầy đủ chữ ký phương thức trong Javadoc HTML)
+### 2. Danh mục Chi tiết 26 kiểu (25 class + 1 record AuthHeaders) (Xem đầy đủ chữ ký phương thức trong Javadoc HTML)
 
 - **`ptassistant.Extension`**: `initialize(MontoyaApi)` — đăng ký UI 2 tab, context menu `Send to PT Assistant` và hook dọn luồng khi unload.
 - **`ptassistant.collector.HistoryCollector`**: thu thập host & endpoint duy nhất từ Proxy History, lọc tài nguyên tĩnh, khử trùng lặp theo `METHOD | cleanPath | sortedParamNames`.
@@ -33,7 +33,7 @@
 - **`ptassistant.engine.RequestMutator`**: biến đổi `HttpRequest` bất biến (thêm/sửa tham số `URL`/`BODY`, cập nhật auth headers).
 - **`ptassistant.engine.ResponseAnalyzer`**: phân tích 2 lớp (Signature Match & Dual-Baseline có bù độ dài phản xạ), hỗ trợ phân tầng `CONFIRMED` / `NOTABLE` / `LOW` / `NORMAL`.
 - **`ptassistant.engine.ScanManager`**: điều phối `Coordinator-Thread` & `ThreadPoolExecutor` (`Pause/Continue`, chỉnh động `Threads`/`Delay`, `Health Guard`, `Auth Expiry Detection`).
-- **`ptassistant.engine.TestInputManager`**: quản lý danh sách payload tích hợp sẵn (`Built-in`) và wordlist ngoài (`.txt`).
+- **`ptassistant.engine.TestInputManager`**: quản lý bộ payload tích hợp sẵn `LFI-Jhaddix.txt` (930 dòng trong JAR) và wordlist ngoài (`.txt`).
 - **`ptassistant.integration.DashboardConfig`**: đọc/ghi cấu hình `~/.pt-assistant/dashboard.properties` (`dashboardUrl`, `apiKey`, `projectSlug`, `environment`, `buildVersion`, `liveSyncEnabled`).
 - **`ptassistant.integration.DashboardClient`**: gửi HTTP JSON (`HTTP_1_1`) tới `/api/runs`, `/api/runs/start`, `/api/runs/{run_id}/events`, `/api/runs/{run_id}/finish`, `/api/alerts`.
 - **`ptassistant.integration.DashboardPayloadBuilder`**: đóng gói `ResultCluster`, `scanned_targets` và cắt gọn HTTP evidence (≤ 16KB).
@@ -41,7 +41,7 @@
 - **`ptassistant.model.*`**: `AuthHeaders`, `BaselineProfile`, `EndpointTarget`, `HiddenParamResult`, `ResultCluster`, `ScanResultItem`, `TargetParameter`.
 - **`ptassistant.ui.*`**: `MainTabPanel`, `HiddenParamPanel`, `ResultsTableModel`, `SelectableInputTableModel`.
 
-> Để tra cứu toàn bộ `@param`, `@return` và mô tả từng phương thức, mở trực tiếp [`docs/javadoc/allclasses-index.html`](javadoc/allclasses-index.html).
+> Để tra cứu toàn bộ `@param`, `@return` và mô tả từng phương thức, mở trực tiếp [`javadoc/allclasses-index.html`](javadoc/allclasses-index.html).
 
 ---
 
@@ -97,8 +97,8 @@
 | `PATCH` | `/api/tickets/{ticket_id}/dev-status` | Developer đánh dấu `FIXED_PENDING_RETEST` kèm `fix_note`. |
 | `GET` | `/api/projects/{project_id}/suppressions` | Danh sách quy tắc ẩn cảnh báo (`FP` / `DEFERRED_ACCEPTED`). |
 | `DELETE` | `/api/suppressions/{rule_id}` | Gỡ quy tắc suppression. |
-| `GET` | `/api/projects/{project_id}/report` | Xuất báo cáo dự án (`html` / `markdown` / `json`). |
-| `GET` | `/api/tickets/{ticket_id}/report` | Xuất báo cáo chi tiết một Ticket (`html` / `markdown` / `json`). |
+| `GET` | `/api/projects/{project_id}/report` | Xuất báo cáo dự án (`html` / `md` / `json`). |
+| `GET` | `/api/tickets/{ticket_id}/report` | Xuất báo cáo chi tiết một Ticket (`html` / `md` / `json`). |
 
 ### 5. Thông báo & Periodic Delta Digest (Notifications)
 | Method | Path | Mô tả |
@@ -109,3 +109,13 @@
 | `DELETE` | `/api/notifications/{notif_id}` | Xóa 1 thông báo. |
 | `DELETE` | `/api/notifications` | Xóa toàn bộ thông báo trong phạm vi quyền. |
 | `POST` | `/api/projects/{project_id}/digest/trigger` | Kích hoạt tạo bản tin tổng hợp biến động mới (`Delta-Only Periodic Digest`). |
+
+### Tra cứu và kiểm tra quyền
+Javadoc còn liệt kê kiểu lồng nhau. OpenAPI có 38 operations trên 35 paths, gồm GET /. HTML là danh mục tĩnh. Mở /docs khi dịch vụ chạy để thử API.
+
+| Yêu cầu | Điều kiện | Phản hồi minh họa (trích) |
+|---|---|---|
+| GET /api/projects/1/release-gate | Thành viên hoặc khóa đúng dự án demo | 200 `{"status":"READY","blocking_count":0}` |
+| GET /api/events/stream?once=1 | Thiếu phiên đăng nhập | 401 |
+| GET /api/tickets/2 | dev1 xem NEW_TRIAGE | 403 |
+| GET /api/projects/1/report?format=md | Phiên admin | 200 text/markdown |

@@ -89,8 +89,11 @@ def create_notification(
 
 
 def trigger_periodic_digest(conn: sqlite3.Connection, project_id: int) -> dict[str, Any]:
+    if not conn.in_transaction:
+        conn.execute("BEGIN IMMEDIATE")
     proj_row = conn.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone()
     if proj_row is None:
+        conn.rollback()
         return {"triggered": False, "skipped": True, "reason": "Project not found"}
     project = dict(proj_row)
 
@@ -169,7 +172,7 @@ def trigger_periodic_digest(conn: sqlite3.Connection, project_id: int) -> dict[s
             """
             SELECT t.* FROM tickets t
             WHERE t.project_id = ?
-              AND t.updated_at > ?
+              AND t.status_changed_at > ?
               AND t.status = 'REOPENED'
             ORDER BY t.updated_at DESC
             """,
@@ -179,7 +182,7 @@ def trigger_periodic_digest(conn: sqlite3.Connection, project_id: int) -> dict[s
             """
             SELECT t.* FROM tickets t
             WHERE t.project_id = ?
-              AND t.updated_at > ?
+              AND t.status_changed_at > ?
               AND t.status = 'VERIFIED_FIXED'
             ORDER BY t.updated_at DESC
             """,

@@ -1,0 +1,27 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"DejaVu Sans","fontSize":"19px","primaryColor":"#F8FAFC","primaryTextColor":"#1F2937","primaryBorderColor":"#CBD5E1","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#F8FAFC","titleColor":"#1B365D","edgeLabelBackground":"#F8FAFC","noteBkgColor":"#F8FAFC","noteTextColor":"#1F2937","noteBorderColor":"#B45309"}}}%%
+flowchart TB
+subgraph host["01    Burp Host   /   Montoya API"]
+  P["Burp Proxy<br/>Lịch sử HTTP"]
+  X["ptassistant<br/>Extension"]
+  U["ui<br/>MainTabPanel"]
+  C["collector<br/>HistoryCollector"]
+  E["engine<br/>ScanManager"]
+  M["model<br/>ResultCluster"]
+  I["integration<br/>LiveDashboardBridge<br/>DashboardClient"]
+  P <--> X
+  X <--> U
+  C --> E
+  E --> M
+  P --> C
+  X --> E
+  M --> U
+  E <--> I
+end
+subgraph comp["02   Dashboard tùy chọn"]
+  D["SQLite WAL<br/>Dữ liệu dự án"]
+  API["FastAPI<br/>Companion Dashboard"]
+  W["Trình duyệt<br/>Admin và Dev"]
+  API <--> D
+  API -->|SSE| W
+end
+  I <-->|HTTP / JSON| API

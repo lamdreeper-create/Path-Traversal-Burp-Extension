@@ -116,7 +116,7 @@ class LiveEventBus:
                 continue
             if target_roles is not None and sub.role not in target_roles:
                 continue
-            if target_user_id is not None and sub.role != "ADMIN_LEAD" and sub.user_id != int(target_user_id):
+            if target_user_id is not None and sub.user_id != int(target_user_id):
                 continue
 
             try:

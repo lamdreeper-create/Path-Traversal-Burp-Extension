@@ -27,6 +27,20 @@ class DashboardPayloadBuilderTest {
     }
 
     @Test
+    void targetAndClusterUseOriginalRequestForRetest() {
+        TargetParameter param = new TargetParameter("file", "a", HttpParameterType.URL);
+        HttpRequest base = MontoyaTestSupport.mockRequest("Example.org", 8080, false, "get", "/base", List.of(), Map.of());
+        HttpRequest sent = MontoyaTestSupport.mockRequest("Example.org", 8080, false, "GET", "/changed", List.of(), Map.of());
+        ScanResultItem item = new ScanResultItem("worker", new EndpointTarget(base, List.of(param)), param,
+                "a", sent, MontoyaTestSupport.mockResponse(200, "text/plain", "ok"), 1L);
+        item.setFlag(ScanResultItem.TIER_CONFIRMED);
+        String json = DashboardPayloadBuilder.buildRunPayloadJson("demo", "Staging", "1", "test",
+                1, 1, 0, List.of(), List.of(new ResultCluster(item)), false);
+        assertTrue(json.contains("\"scanned_targets\":[\"example.org:8080|GET /base|file|URL\"]"));
+        assertTrue(json.contains("\"endpoint_label\":\"GET /base\""));
+    }
+
+    @Test
     void buildsValidEscapedTruncatedJsonWithScannedTargetsAndTierFiltering() {
         TargetParameter paramDoc = new TargetParameter("doc", "welcome.txt", HttpParameterType.URL);
         HttpRequest reqViewer = MontoyaTestSupport.mockRequest(

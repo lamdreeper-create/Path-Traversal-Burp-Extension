@@ -47,6 +47,9 @@ public class DashboardClient {
             String body = response.body() != null ? response.body() : "";
             boolean ok = code >= 200 && code < 300;
             return new PushResult(ok, code, body, ok ? "" : ("HTTP " + code + ": " + body));
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return new PushResult(false, 0, "", "Đã ngắt kết nối Dashboard.");
         } catch (Exception ex) {
             return new PushResult(false, 0, "", formatException(ex));
         }
@@ -93,14 +96,12 @@ public class DashboardClient {
             int code = response.statusCode();
             String body = response.body() != null ? response.body() : "";
             boolean ok = code >= 200 && code < 300;
-            String hint = (code == 400) ? " (Gợi ý: URL phải dùng http:// — Dashboard không chạy HTTPS)" : "";
-            return new PushResult(ok, code, body, ok ? "" : ("HTTP " + code + ": " + body + hint));
+            return new PushResult(ok, code, body, ok ? "" : "HTTP " + code);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return new PushResult(false, 0, "", "Đã ngắt kết nối Dashboard.");
         } catch (Exception ex) {
-            String msg = formatException(ex);
-            if (base.startsWith("https://")) {
-                msg += " (Gợi ý: Dashboard chạy HTTP thường, hãy dùng http://127.0.0.1:8787)";
-            }
-            return new PushResult(false, 0, "", msg);
+            return new PushResult(false, 0, "", formatException(ex));
         }
     }
 

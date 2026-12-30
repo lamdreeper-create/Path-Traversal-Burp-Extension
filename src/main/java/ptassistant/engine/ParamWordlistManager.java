@@ -1,27 +1,79 @@
 package ptassistant.engine;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
 /**
- * Quản lý danh sách tên tham số ẩn (wordlist) nạp từ tệp .txt bên ngoài (UTF-8).
+ * Quản lý danh sách tên tham số ẩn (wordlist) nạp từ bộ SecLists burp-parameter-names.txt tích hợp sẵn
+ * hoặc từ tệp .txt bên ngoài (UTF-8).
  * Chuẩn hóa từng dòng (trim, bỏ dòng rỗng/comment '#', gỡ '?'/'&' đầu và '=value' cuối)
  * và khử trùng lặp giữ nguyên thứ tự gốc. An toàn đa luồng.
  */
 public class ParamWordlistManager {
 
     private static final String DEFAULT_NO_SOURCE = "No wordlist loaded";
+    private static final String BUILTIN_RESOURCE_PATH = "/wordlists/burp-parameter-names.txt";
+    private static final String BUILTIN_FILE_NAME = "burp-parameter-names.txt";
+    private static final String BUILTIN_SOURCE_NAME = "Built-in: " + BUILTIN_FILE_NAME;
 
     private List<String> paramNames = List.of();
     private String sourceName = DEFAULT_NO_SOURCE;
     private File lastFile = null;
 
     public ParamWordlistManager() {
+        resetToDefault();
+    }
+
+    /**
+     * Khôi phục về danh sách burp-parameter-names.txt tích hợp sẵn trong Extension
+     * (fallback về Desktop/SecLists-master nếu cần).
+     */
+    public synchronized int resetToDefault() {
+        List<String> loaded = loadBuiltinLines();
+        this.paramNames = loaded;
+        this.lastFile = null;
+        this.sourceName = loaded.isEmpty() ? DEFAULT_NO_SOURCE : BUILTIN_SOURCE_NAME;
+        return this.paramNames.size();
+    }
+
+    private static List<String> loadBuiltinLines() {
+        try (InputStream is = ParamWordlistManager.class.getResourceAsStream(BUILTIN_RESOURCE_PATH)) {
+            if (is != null) {
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+                    List<String> rawLines = new ArrayList<>();
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        rawLines.add(line);
+                    }
+                    return parseLines(rawLines);
+                }
+            }
+        } catch (IOException ignored) {
+            // Fall through to Desktop fallback
+        }
+
+        Path fallback = Path.of(
+                System.getProperty("user.home", "."),
+                "Desktop", "SecLists-master", "Discovery", "Web-Content", BUILTIN_FILE_NAME
+        );
+        if (Files.isRegularFile(fallback)) {
+            try {
+                return parseLines(Files.readAllLines(fallback, StandardCharsets.UTF_8));
+            } catch (IOException ignored) {
+                // Fall through to empty list
+            }
+        }
+        return List.of();
     }
 
     /**
